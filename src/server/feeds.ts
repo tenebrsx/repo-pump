@@ -1,0 +1,1020 @@
+import EventEmitter from 'events';
+import WebSocket from 'ws';
+import type { Candle, ExchangeSource, FeedHealth, Timeframe } from '../shared/types';
+import { clamp } from './indicators';
+
+export interface TickerTick {
+  symbol: string;
+  source: ExchangeSource;
+  price: number;
+  prevPrice: number;
+  priceChange24h: number;
+  quoteVolume24h: number;
+  high24h?: number;
+  low24h?: number;
+  bid?: number;
+  ask?: number;
+  spreadBps: number;
+  timestamp: number;
+}
+
+export interface KlineTick {
+  symbol: string;
+  source: ExchangeSource;
+  timeframe: Timeframe;
+  candle: Candle;
+  closed: boolean;
+  timestamp: number;
+}
+
+export interface WatchSymbol {
+  symbol: string;
+  source: ExchangeSource;
+  isMajor: boolean;
+  quoteVolume24h: number;
+  priceChange24h: number;
+  volatilityPct: number;
+}
+
+const MAJORS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'];
+const EXCLUDED_BASES = new Set([
+  'USDC',
+  'FDUSD',
+  'TUSD',
+  'BUSD',
+  'USDP',
+  'DAI',
+  'EUR',
+  'GBP',
+  'AEUR',
+  'USDS',
+  'EURI',
+  'USD1',
+  'XUSD',
+  'RLUSD',
+  'WBTC',
+  'WBETH',
+  'STETH'
+]);
+const EXCLUDED_SUFFIX_RE = /(UP|DOWN|BULL|BEAR)USDT$/;
+
+function isValidSpotPair(symbol: string): boolean {
+  if (!symbol.endsWith('USDT')) return false;
+  if (EXCLUDED_SUFFIX_RE.test(symbol)) return false;
+  const base = symbol.slice(0, -4);
+  if (EXCLUDED_BASES.has(base)) return false;
+  if (base.length < 2 || !/^[A-Z0-9]+$/.test(base)) return false;
+  return true;
+}
+
+export class MarketFeedManager extends EventEmitter {
+  private binanceWs: WebSocket | null = null;
+  private mexcWs: WebSocket | null = null;
+  private binanceReconnectTimer: NodeJS.Timeout | null = null;
+  private mexcReconnectTimer: NodeJS.Timeout | null = null;
+  private mexcPollTimer: NodeJS.Timeout | null = null;
+  private healthTimer: NodeJS.Timeout | null = null;
+  private discoveryTimer: NodeJS.Timeout | null = null;
+  private binanceBackoff = 1500;
+  private mexcBackoff = 2000;
+  private stopped = false;
+
+  private watchlist: WatchSymbol[] = [];
+  private activeChartSymbol = 'BTCUSDT';
+  private activeChartSource: ExchangeSource = 'binance';
+  private tickers = new Map<string, TickerTick>(); // key `${source}:${symbol}`
+  private klines = new Map<string, Candle[]>(); // key `${source}:${symbol}:${tf}`
+  private lastMexcWsMsgAt = 0;
+
+  private binanceHealth: FeedHealth = {
+    source: 'binance',
+    status: 'disconnected',
+    lastTickAt: null,
+    latencyMs: null,
+    symbolsLive: 0,
+    reconnectCount: 0,
+    lastError: null
+  };
+
+  private mexcHealth: FeedHealth = {
+    source: 'mexc',
+    status: 'disconnected',
+    lastTickAt: null,
+    latencyMs: null,
+    symbolsLive: 0,
+    reconnectCount: 0,
+    lastError: null
+  };
+
+  private customWatchlist: string[] = [];
+
+  setCustomWatchlist(symbols: string[]): void {
+    this.customWatchlist = symbols
+      .map((s) => s.trim().toUpperCase())
+      .filter((s) => s.endsWith('USDT') && s.length >= 5);
+  }
+
+  getWatchlist(): WatchSymbol[] {
+    return this.watchlist;
+  }
+
+  getHealth(): FeedHealth[] {
+    return [{ ...this.binanceHealth }, { ...this.mexcHealth }];
+  }
+
+  isFeedFresh(source: ExchangeSource, maxAgeMs = 18_000): boolean {
+    const h = source === 'binance' ? this.binanceHealth : this.mexcHealth;
+    if (!h.lastTickAt) return false;
+    return Date.now() - h.lastTickAt <= maxAgeMs;
+  }
+
+  getTicker(symbol: string, source?: ExchangeSource): TickerTick | undefined {
+    if (source) return this.tickers.get(`${source}:${symbol}`);
+    return this.tickers.get(`binance:${symbol}`) ?? this.tickers.get(`mexc:${symbol}`);
+  }
+
+  getAllTickers(): TickerTick[] {
+    return Array.from(this.tickers.values());
+  }
+
+  getCandles(symbol: string, timeframe: Timeframe, source?: ExchangeSource): Candle[] {
+    const s = source ?? this.resolveSource(symbol);
+    return this.klines.get(`${s}:${symbol}:${timeframe}`) ?? [];
+  }
+
+  resolveSource(symbol: string): ExchangeSource {
+    const match = this.watchlist.find((w) => w.symbol === symbol);
+    if (match) return match.source;
+    if (this.tickers.has(`binance:${symbol}`)) return 'binance';
+    if (this.tickers.has(`mexc:${symbol}`)) return 'mexc';
+    return 'binance';
+  }
+
+  async discoverUniverse(): Promise<WatchSymbol[]> {
+    const binancePairs: WatchSymbol[] = [];
+    const binanceSet = new Set<string>();
+
+    // 1. Binance 24hr tickers (public, no key)
+    try {
+      const res = await fetch('https://api.binance.com/api/v3/ticker/24hr', {
+        signal: AbortSignal.timeout(10_000)
+      });
+      if (res.ok) {
+        const data = (await res.json()) as Array<{
+          symbol: string;
+          lastPrice: string;
+          priceChangePercent: string;
+          quoteVolume: string;
+          highPrice: string;
+          lowPrice: string;
+          bidPrice: string;
+          askPrice: string;
+        }>;
+        const candidates: WatchSymbol[] = [];
+        for (const t of data) {
+          if (!isValidSpotPair(t.symbol)) continue;
+          const qv = Number(t.quoteVolume);
+          const price = Number(t.lastPrice);
+          const high = Number(t.highPrice);
+          const low = Number(t.lowPrice);
+          const chg = Number(t.priceChangePercent);
+          if (!Number.isFinite(qv) || !Number.isFinite(price) || price <= 0) continue;
+          binanceSet.add(t.symbol);
+
+          const volPct = low > 0 ? ((high - low) / low) * 100 : Math.abs(chg);
+          if (MAJORS.includes(t.symbol) || this.customWatchlist.includes(t.symbol)) {
+            binancePairs.push({
+              symbol: t.symbol,
+              source: 'binance',
+              isMajor: MAJORS.includes(t.symbol),
+              quoteVolume24h: qv,
+              priceChange24h: chg,
+              volatilityPct: volPct
+            });
+            this.seedTicker('binance', t.symbol, price, chg, qv, Number(t.bidPrice), Number(t.askPrice), high, low);
+          } else if (qv >= 1_500_000 && volPct >= 3.5) {
+            candidates.push({
+              symbol: t.symbol,
+              source: 'binance',
+              isMajor: false,
+              quoteVolume24h: qv,
+              priceChange24h: chg,
+              volatilityPct: volPct
+            });
+            this.seedTicker('binance', t.symbol, price, chg, qv, Number(t.bidPrice), Number(t.askPrice), high, low);
+          }
+        }
+        // Rank Binance rotating alt/shitcoin list by volatility * log(volume)
+        candidates.sort((a, b) => {
+          const sa = a.volatilityPct * Math.log10(Math.max(10, a.quoteVolume24h)) + Math.max(0, a.priceChange24h) * 0.6;
+          const sb = b.volatilityPct * Math.log10(Math.max(10, b.quoteVolume24h)) + Math.max(0, b.priceChange24h) * 0.6;
+          return sb - sa;
+        });
+        for (const c of candidates.slice(0, 12)) {
+          if (!binancePairs.some((p) => p.symbol === c.symbol)) {
+            binancePairs.push(c);
+          }
+        }
+      }
+    } catch (err) {
+      this.binanceHealth.lastError = `Discovery error: ${(err as Error).message}`;
+    }
+
+    // Fallback majors if discovery timed out
+    if (!binancePairs.some((p) => p.symbol === 'BTCUSDT')) {
+      for (const m of MAJORS) {
+        binancePairs.push({
+          symbol: m,
+          source: 'binance',
+          isMajor: true,
+          quoteVolume24h: 100_000_000,
+          priceChange24h: 0,
+          volatilityPct: 3
+        });
+      }
+    }
+
+    // 2. MEXC secondary low-cap pairs NOT on Binance
+    const mexcPairs: WatchSymbol[] = [];
+    try {
+      const res = await fetch('https://api.mexc.com/api/v3/ticker/24hr', {
+        signal: AbortSignal.timeout(10_000)
+      });
+      if (res.ok) {
+        const data = (await res.json()) as Array<{
+          symbol: string;
+          lastPrice: string;
+          priceChangePercent: string;
+          quoteVolume: string;
+          highPrice: string;
+          lowPrice: string;
+          bidPrice: string;
+          askPrice: string;
+        }>;
+        const candidates: WatchSymbol[] = [];
+        for (const t of data) {
+          if (!isValidSpotPair(t.symbol)) continue;
+          if (binanceSet.has(t.symbol) && !this.customWatchlist.includes(t.symbol)) continue;
+          const qv = Number(t.quoteVolume);
+          const price = Number(t.lastPrice);
+          const high = Number(t.highPrice);
+          const low = Number(t.lowPrice);
+          // MEXC returns priceChangePercent as decimal (e.g. 0.0163 = 1.63%)
+          let chg = Number(t.priceChangePercent);
+          if (Math.abs(chg) < 3) chg = chg * 100;
+          if (!Number.isFinite(qv) || !Number.isFinite(price) || price <= 0) continue;
+          if (qv < 400_000) continue;
+          const volPct = low > 0 ? ((high - low) / low) * 100 : Math.abs(chg);
+          if (volPct < 4 && !this.customWatchlist.includes(t.symbol)) continue;
+          candidates.push({
+            symbol: t.symbol,
+            source: 'mexc',
+            isMajor: false,
+            quoteVolume24h: qv,
+            priceChange24h: chg,
+            volatilityPct: volPct
+          });
+          this.seedTicker('mexc', t.symbol, price, chg, qv, Number(t.bidPrice), Number(t.askPrice), high, low);
+        }
+        candidates.sort((a, b) => {
+          const sa = a.volatilityPct * Math.log10(Math.max(10, a.quoteVolume24h));
+          const sb = b.volatilityPct * Math.log10(Math.max(10, b.quoteVolume24h));
+          return sb - sa;
+        });
+        for (const c of candidates.slice(0, 5)) {
+          mexcPairs.push(c);
+        }
+      }
+    } catch (err) {
+      this.mexcHealth.lastError = `Discovery error: ${(err as Error).message}`;
+    }
+
+    const merged = [...binancePairs, ...mexcPairs];
+    this.watchlist = merged;
+    this.binanceHealth.symbolsLive = merged.filter((w) => w.source === 'binance').length;
+    this.mexcHealth.symbolsLive = merged.filter((w) => w.source === 'mexc').length;
+    return merged;
+  }
+
+  private seedTicker(
+    source: ExchangeSource,
+    symbol: string,
+    price: number,
+    chg: number,
+    qv: number,
+    bid: number,
+    ask: number,
+    high?: number,
+    low?: number
+  ): void {
+    const key = `${source}:${symbol}`;
+    const existing = this.tickers.get(key);
+    const spreadBps =
+      Number.isFinite(bid) && Number.isFinite(ask) && bid > 0 && ask >= bid
+        ? ((ask - bid) / ((ask + bid) / 2)) * 10_000
+        : 8;
+    const tick: TickerTick = {
+      symbol,
+      source,
+      price,
+      prevPrice: existing?.price ?? price,
+      priceChange24h: Number.isFinite(chg) ? chg : 0,
+      quoteVolume24h: Number.isFinite(qv) ? qv : 0,
+      high24h: high,
+      low24h: low,
+      bid: Number.isFinite(bid) && bid > 0 ? bid : undefined,
+      ask: Number.isFinite(ask) && ask > 0 ? ask : undefined,
+      spreadBps: clamp(spreadBps, 0.5, 250),
+      timestamp: Date.now()
+    };
+    this.tickers.set(key, tick);
+  }
+
+  async fetchHistoricalKlines(
+    symbol: string,
+    source: ExchangeSource,
+    timeframe: Timeframe,
+    limit = 1000,
+    days?: number
+  ): Promise<Candle[]> {
+    const intervalMapBinance: Record<Timeframe, string> = {
+      '1m': '1m',
+      '5m': '5m',
+      '15m': '15m',
+      '1h': '1h'
+    };
+    const intervalMapMexc: Record<Timeframe, string> = {
+      '1m': '1m',
+      '5m': '5m',
+      '15m': '15m',
+      '1h': '60m'
+    };
+
+    const tfSeconds: Record<Timeframe, number> = {
+      '1m': 60,
+      '5m': 300,
+      '15m': 900,
+      '1h': 3600
+    };
+
+    const targetBars = days ? Math.ceil((days * 86400) / tfSeconds[timeframe]) : limit;
+    const collected: Candle[] = [];
+
+    if (source === 'binance') {
+      let endTime: number | undefined;
+      let remaining = targetBars;
+      let guard = 0;
+      while (remaining > 0 && guard < 4) {
+        guard++;
+        const batchSize = Math.min(1000, remaining);
+        const url =
+          `https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${intervalMapBinance[timeframe]}&limit=${batchSize}` +
+          (endTime ? `&endTime=${endTime}` : '');
+        const res = await fetch(url, { signal: AbortSignal.timeout(12_000) });
+        if (!res.ok) break;
+        const rows = (await res.json()) as Array<Array<string | number>>;
+        if (!Array.isArray(rows) || rows.length === 0) break;
+        const parsed = rows.map((r) => ({
+          time: Math.floor(Number(r[0]) / 1000),
+          open: Number(r[1]),
+          high: Number(r[2]),
+          low: Number(r[3]),
+          close: Number(r[4]),
+          volume: Number(r[5]),
+          quoteVolume: Number(r[7]),
+          closed: true
+        }));
+        collected.unshift(...parsed);
+        remaining -= parsed.length;
+        const oldestMs = Number(rows[0][0]);
+        endTime = oldestMs - 1;
+        if (parsed.length < batchSize) break;
+      }
+    } else {
+      const batchSize = Math.min(500, targetBars);
+      const url = `https://api.mexc.com/api/v3/klines?symbol=${symbol}&interval=${intervalMapMexc[timeframe]}&limit=${batchSize}`;
+      const res = await fetch(url, { signal: AbortSignal.timeout(12_000) });
+      if (res.ok) {
+        const rows = (await res.json()) as Array<Array<string | number>>;
+        if (Array.isArray(rows)) {
+          for (const r of rows) {
+            collected.push({
+              time: Math.floor(Number(r[0]) / 1000),
+              open: Number(r[1]),
+              high: Number(r[2]),
+              low: Number(r[3]),
+              close: Number(r[4]),
+              volume: Number(r[5]),
+              quoteVolume: Number(r[7] ?? Number(r[5]) * Number(r[4])),
+              closed: true
+            });
+          }
+        }
+      }
+    }
+
+    // Deduplicate and sort ascending
+    const map = new Map<number, Candle>();
+    for (const c of collected) {
+      if (Number.isFinite(c.time) && Number.isFinite(c.close) && c.close > 0) {
+        map.set(c.time, c);
+      }
+    }
+    const sorted = Array.from(map.values()).sort((a, b) => a.time - b.time);
+    return sorted;
+  }
+
+  async hydrateSymbolKlines(symbol: string, source: ExchangeSource, timeframes: Timeframe[] = ['1m', '5m', '15m', '1h']): Promise<void> {
+    await Promise.all(
+      timeframes.map(async (tf) => {
+        try {
+          const limit = tf === '1h' ? 280 : 180;
+          const candles = await this.fetchHistoricalKlines(symbol, source, tf, limit);
+          if (candles.length > 0) {
+            this.klines.set(`${source}:${symbol}:${tf}`, candles);
+          }
+        } catch {
+          // Non-fatal; live WS will still fill ticks
+        }
+      })
+    );
+  }
+
+  async setActiveChartSymbol(symbol: string, source?: ExchangeSource): Promise<void> {
+    const s = source ?? this.resolveSource(symbol);
+    this.activeChartSymbol = symbol;
+    this.activeChartSource = s;
+    if (this.getCandles(symbol, '1m', s).length < 50) {
+      await this.hydrateSymbolKlines(symbol, s, ['1m', '5m', '15m', '1h']);
+    }
+  }
+
+  async start(): Promise<void> {
+    this.stopped = false;
+    await this.discoverUniverse();
+
+    // Hydrate 1h candles for all watchlist symbols + 1m/5m/15m for majors first
+    const jobs = this.watchlist.map(async (w) => {
+      const tfs: Timeframe[] = w.isMajor ? ['1m', '5m', '15m', '1h'] : ['15m', '1h'];
+      await this.hydrateSymbolKlines(w.symbol, w.source, tfs);
+    });
+    await Promise.allSettled(jobs);
+
+    this.connectBinanceWs();
+    this.connectMexcWs();
+
+    // Health watchdog checks staleness every 3s
+    this.healthTimer = setInterval(() => {
+      const now = Date.now();
+      for (const h of [this.binanceHealth, this.mexcHealth]) {
+        if (h.lastTickAt && now - h.lastTickAt > 20_000 && h.status === 'connected') {
+          h.status = 'stale';
+        }
+      }
+      // If MEXC WS is silent for >6s, poll public REST tickers so low-cap prices stay fresh
+      if (this.mexcHealth.symbolsLive > 0 && now - this.lastMexcWsMsgAt > 6_000) {
+        void this.pollMexcTickers();
+      }
+    }, 3_000);
+
+    // Refresh universe rotation every 15 minutes
+    this.discoveryTimer = setInterval(() => {
+      void this.refreshUniverse();
+    }, 15 * 60_000);
+  }
+
+  private async refreshUniverse(): Promise<void> {
+    if (this.stopped) return;
+    const prevKey = this.watchlist.map((w) => `${w.source}:${w.symbol}`).sort().join(',');
+    await this.discoverUniverse();
+    const nextKey = this.watchlist.map((w) => `${w.source}:${w.symbol}`).sort().join(',');
+    if (prevKey !== nextKey) {
+      for (const w of this.watchlist) {
+        if (!this.klines.has(`${w.source}:${w.symbol}:1h`)) {
+          void this.hydrateSymbolKlines(w.symbol, w.source, ['15m', '1h']);
+        }
+      }
+      this.reconnectBinanceNow();
+    }
+  }
+
+  private reconnectBinanceNow(): void {
+    if (this.binanceWs) {
+      try {
+        this.binanceWs.removeAllListeners();
+        this.binanceWs.close();
+      } catch {
+        // ignore
+      }
+      this.binanceWs = null;
+    }
+    this.connectBinanceWs();
+  }
+
+  private connectBinanceWs(): void {
+    if (this.stopped) return;
+    const binanceSymbols = this.watchlist.filter((w) => w.source === 'binance').map((w) => w.symbol.toLowerCase());
+    if (binanceSymbols.length === 0) return;
+
+    // Subscribe to live mini-tickers + aggTrades + 1m/5m/15m klines for smooth tick-by-tick chart updates
+    const streams: string[] = [];
+    for (const sym of binanceSymbols) {
+      streams.push(`${sym}@miniTicker`);
+      streams.push(`${sym}@kline_1m`);
+      streams.push(`${sym}@kline_5m`);
+      streams.push(`${sym}@kline_15m`);
+    }
+    // Also subscribe bookTicker on top 8 for real bid/ask spread
+    for (const sym of binanceSymbols.slice(0, 8)) {
+      streams.push(`${sym}@bookTicker`);
+    }
+
+    const url = `wss://stream.binance.com:9443/stream?streams=${streams.join('/')}`;
+    this.binanceHealth.status = this.binanceHealth.reconnectCount > 0 ? 'reconnecting' : 'disconnected';
+
+    try {
+      const ws = new WebSocket(url);
+      this.binanceWs = ws;
+
+      ws.on('open', () => {
+        this.binanceBackoff = 1500;
+        this.binanceHealth.status = 'connected';
+        this.binanceHealth.lastError = null;
+      });
+
+      ws.on('message', (raw) => {
+        const now = Date.now();
+        try {
+          const msg = JSON.parse(raw.toString()) as { stream?: string; data?: Record<string, unknown> };
+          const d = msg.data;
+          if (!d) return;
+          const ev = String(d.e ?? '');
+
+          if (ev === '24hrMiniTicker') {
+            const symbol = String(d.s);
+            const price = Number(d.c);
+            const open24 = Number(d.o);
+            const qv = Number(d.q);
+            const eventTime = Number(d.E);
+            if (!Number.isFinite(price) || price <= 0) return;
+
+            this.binanceHealth.lastTickAt = now;
+            this.binanceHealth.status = 'connected';
+            if (Number.isFinite(eventTime)) {
+              this.binanceHealth.latencyMs = clamp(now - eventTime, 0, 15_000);
+            }
+
+            const key = `binance:${symbol}`;
+            const prev = this.tickers.get(key);
+            const chg = open24 > 0 ? ((price - open24) / open24) * 100 : (prev?.priceChange24h ?? 0);
+            const tick: TickerTick = {
+              symbol,
+              source: 'binance',
+              price,
+              prevPrice: prev?.price ?? price,
+              priceChange24h: chg,
+              quoteVolume24h: Number.isFinite(qv) ? qv : (prev?.quoteVolume24h ?? 0),
+              high24h: Number(d.h) || prev?.high24h,
+              low24h: Number(d.l) || prev?.low24h,
+              bid: prev?.bid,
+              ask: prev?.ask,
+              spreadBps: prev?.spreadBps ?? 6,
+              timestamp: now
+            };
+            this.tickers.set(key, tick);
+            this.updateActiveCandleFromTick('binance', symbol, price, now);
+            this.emit('tick', tick);
+          } else if (ev === 'kline') {
+            const symbol = String(d.s);
+            const k = d.k as Record<string, unknown>;
+            if (!k) return;
+            const tf = String(k.i) as Timeframe;
+            if (tf !== '1m' && tf !== '5m' && tf !== '15m') return;
+            const candle: Candle = {
+              time: Math.floor(Number(k.t) / 1000),
+              open: Number(k.o),
+              high: Number(k.h),
+              low: Number(k.l),
+              close: Number(k.c),
+              volume: Number(k.v),
+              quoteVolume: Number(k.q),
+              closed: Boolean(k.x)
+            };
+            if (!Number.isFinite(candle.close) || candle.close <= 0) return;
+
+            this.binanceHealth.lastTickAt = now;
+            this.binanceHealth.status = 'connected';
+            this.upsertCandle(`binance:${symbol}:${tf}`, candle);
+
+            // Also synthesize live price update into ticker for instant chart responsiveness
+            const key = `binance:${symbol}`;
+            const prev = this.tickers.get(key);
+            if (prev && candle.close !== prev.price) {
+              const tick: TickerTick = {
+                ...prev,
+                prevPrice: prev.price,
+                price: candle.close,
+                timestamp: now
+              };
+              this.tickers.set(key, tick);
+              this.emit('tick', tick);
+            }
+
+            this.emit('kline', {
+              symbol,
+              source: 'binance',
+              timeframe: tf,
+              candle,
+              closed: Boolean(k.x),
+              timestamp: now
+            } satisfies KlineTick);
+
+            if (tf === '15m' && Boolean(k.x)) {
+              this.update1hCandleFromTick('binance', symbol, candle.close, now, candle.volume);
+            }
+          } else if (msg.stream?.endsWith('@bookTicker')) {
+            const symbol = String(d.s);
+            const bid = Number(d.b);
+            const ask = Number(d.a);
+            if (Number.isFinite(bid) && Number.isFinite(ask) && bid > 0 && ask >= bid) {
+              const key = `binance:${symbol}`;
+              const prev = this.tickers.get(key);
+              if (prev) {
+                prev.bid = bid;
+                prev.ask = ask;
+                prev.spreadBps = clamp(((ask - bid) / ((ask + bid) / 2)) * 10_000, 0.2, 200);
+              }
+            }
+          }
+        } catch {
+          // ignore malformed frame
+        }
+      });
+
+      ws.on('error', (err) => {
+        this.binanceHealth.lastError = err.message;
+      });
+
+      ws.on('close', () => {
+        if (this.stopped) return;
+        this.binanceHealth.status = 'reconnecting';
+        this.binanceHealth.reconnectCount++;
+        const delay = Math.min(30_000, this.binanceBackoff);
+        this.binanceBackoff = Math.min(30_000, this.binanceBackoff * 1.7);
+        this.binanceReconnectTimer = setTimeout(() => this.connectBinanceWs(), delay);
+      });
+    } catch (err) {
+      this.binanceHealth.lastError = (err as Error).message;
+      this.binanceHealth.status = 'reconnecting';
+      this.binanceReconnectTimer = setTimeout(() => this.connectBinanceWs(), 5_000);
+    }
+  }
+
+  private connectMexcWs(): void {
+    if (this.stopped) return;
+    const mexcSymbols = this.watchlist.filter((w) => w.source === 'mexc').map((w) => w.symbol);
+    if (mexcSymbols.length === 0) return;
+
+    this.mexcHealth.status = this.mexcHealth.reconnectCount > 0 ? 'reconnecting' : 'disconnected';
+    try {
+      const ws = new WebSocket('wss://wbs.mexc.com/ws');
+      this.mexcWs = ws;
+
+      ws.on('open', () => {
+        this.mexcBackoff = 2000;
+        this.mexcHealth.status = 'connected';
+        this.mexcHealth.lastError = null;
+        // Subscribe to public JSON klines/deals where available
+        const params = mexcSymbols.slice(0, 6).flatMap((s) => [
+          `spot@public.kline.v3.api@${s}@Min1`,
+          `spot@public.kline.v3.api@${s}@Min5`,
+          `spot@public.kline.v3.api@${s}@Min15`
+        ]);
+        ws.send(JSON.stringify({ method: 'SUBSCRIPTION', params }));
+      });
+
+      ws.on('message', (raw) => {
+        const now = Date.now();
+        try {
+          const text = raw.toString();
+          if (!text.startsWith('{')) return; // Ignore binary protobuf frames gracefully; REST fallback handles them
+          const msg = JSON.parse(text) as Record<string, unknown>;
+          const d = msg.d as Record<string, unknown> | undefined;
+          const k = d?.k as Record<string, unknown> | undefined;
+          const sym = String(msg.s ?? '');
+          if (k && sym) {
+            this.lastMexcWsMsgAt = now;
+            this.mexcHealth.lastTickAt = now;
+            this.mexcHealth.status = 'connected';
+            const rawTf = String(k.i ?? 'Min1');
+            const tf: Timeframe = rawTf.includes('15') ? '15m' : rawTf.includes('5') ? '5m' : '1m';
+            const candle: Candle = {
+              time: Math.floor(Number(k.t)),
+              open: Number(k.o),
+              high: Number(k.h),
+              low: Number(k.l),
+              close: Number(k.c),
+              volume: Number(k.v),
+              quoteVolume: Number(k.a ?? 0),
+              closed: false
+            };
+            if (!Number.isFinite(candle.close) || candle.close <= 0) return;
+            this.upsertCandle(`mexc:${sym}:${tf}`, candle);
+            const key = `mexc:${sym}`;
+            const prev = this.tickers.get(key);
+            const tick: TickerTick = {
+              symbol: sym,
+              source: 'mexc',
+              price: candle.close,
+              prevPrice: prev?.price ?? candle.close,
+              priceChange24h: prev?.priceChange24h ?? 0,
+              quoteVolume24h: prev?.quoteVolume24h ?? 0,
+              spreadBps: prev?.spreadBps ?? 18,
+              timestamp: now
+            };
+            this.tickers.set(key, tick);
+            this.updateActiveCandleFromTick('mexc', sym, candle.close, now);
+            this.emit('tick', tick);
+            this.emit('kline', {
+              symbol: sym,
+              source: 'mexc',
+              timeframe: tf,
+              candle,
+              closed: false,
+              timestamp: now
+            } satisfies KlineTick);
+          }
+        } catch {
+          // ignore
+        }
+      });
+
+      ws.on('error', (err) => {
+        this.mexcHealth.lastError = err.message;
+      });
+
+      ws.on('close', () => {
+        if (this.stopped) return;
+        this.mexcHealth.reconnectCount++;
+        const delay = Math.min(30_000, this.mexcBackoff);
+        this.mexcBackoff = Math.min(30_000, this.mexcBackoff * 1.7);
+        this.mexcReconnectTimer = setTimeout(() => this.connectMexcWs(), delay);
+      });
+    } catch (err) {
+      this.mexcHealth.lastError = (err as Error).message;
+    }
+
+    // Immediate initial REST snapshot for MEXC pairs
+    void this.pollMexcTickers();
+  }
+
+  private async pollMexcTickers(): Promise<void> {
+    const mexcSymbols = this.watchlist.filter((w) => w.source === 'mexc');
+    if (mexcSymbols.length === 0) return;
+    const t0 = Date.now();
+    await Promise.allSettled(
+      mexcSymbols.map(async (w) => {
+        try {
+          const res = await fetch(`https://api.mexc.com/api/v3/ticker/24hr?symbol=${w.symbol}`, {
+            signal: AbortSignal.timeout(6_000)
+          });
+          if (!res.ok) return;
+          const d = (await res.json()) as {
+            lastPrice: string;
+            priceChangePercent: string;
+            quoteVolume: string;
+            bidPrice: string;
+            askPrice: string;
+          };
+          const price = Number(d.lastPrice);
+          if (!Number.isFinite(price) || price <= 0) return;
+          let chg = Number(d.priceChangePercent);
+          if (Math.abs(chg) < 3) chg *= 100;
+          const qv = Number(d.quoteVolume);
+          const bid = Number(d.bidPrice);
+          const ask = Number(d.askPrice);
+          const now = Date.now();
+
+          this.mexcHealth.lastTickAt = now;
+          this.mexcHealth.latencyMs = now - t0;
+          this.mexcHealth.status = 'connected';
+          this.mexcHealth.lastError = null;
+
+          this.seedTicker('mexc', w.symbol, price, chg, qv, bid, ask);
+          const tick = this.tickers.get(`mexc:${w.symbol}`);
+          if (tick) {
+            this.updateActiveCandleFromTick('mexc', w.symbol, price, now);
+            this.emit('tick', tick);
+          }
+        } catch {
+          // leave status watchdog to mark stale if persistent
+        }
+      })
+    );
+  }
+
+  private upsertCandle(key: string, candle: Candle): void {
+    let arr = this.klines.get(key);
+    if (!arr) {
+      arr = [candle];
+      this.klines.set(key, arr);
+      return;
+    }
+    const last = arr[arr.length - 1];
+    if (!last || candle.time > last.time) {
+      arr.push(candle);
+      if (arr.length > 420) arr.shift();
+    } else if (candle.time === last.time) {
+      arr[arr.length - 1] = candle;
+    }
+  }
+
+  private updateActiveCandleFromTick(source: ExchangeSource, symbol: string, price: number, nowMs: number): void {
+    this.update1hCandleFromTick(source, symbol, price, nowMs, 0);
+    // For active chart symbol on MEXC REST poll, also synthesize 1m candle ticks
+    if (source === 'mexc' || (symbol === this.activeChartSymbol && source === this.activeChartSource)) {
+      const tfSec: Array<[Timeframe, number]> = [
+        ['1m', 60],
+        ['5m', 300],
+        ['15m', 900]
+      ];
+      for (const [tf, sec] of tfSec) {
+        const key = `${source}:${symbol}:${tf}`;
+        const arr = this.klines.get(key);
+        if (!arr || arr.length === 0) continue;
+        const bucket = Math.floor(nowMs / 1000 / sec) * sec;
+        const last = arr[arr.length - 1];
+        if (bucket > last.time) {
+          const next: Candle = {
+            time: bucket,
+            open: last.close,
+            high: Math.max(last.close, price),
+            low: Math.min(last.close, price),
+            close: price,
+            volume: 0,
+            closed: false
+          };
+          arr.push(next);
+          if (arr.length > 420) arr.shift();
+          this.emit('kline', { symbol, source, timeframe: tf, candle: next, closed: false, timestamp: nowMs } satisfies KlineTick);
+        } else if (bucket === last.time && last.close !== price) {
+          last.close = price;
+          if (price > last.high) last.high = price;
+          if (price < last.low) last.low = price;
+          this.emit('kline', { symbol, source, timeframe: tf, candle: { ...last }, closed: false, timestamp: nowMs } satisfies KlineTick);
+        }
+      }
+    }
+  }
+
+  private update1hCandleFromTick(source: ExchangeSource, symbol: string, price: number, nowMs: number, addVol: number): void {
+    const key = `${source}:${symbol}:1h`;
+    const arr = this.klines.get(key);
+    if (!arr || arr.length === 0) return;
+    const bucket = Math.floor(nowMs / 1000 / 3600) * 3600;
+    const last = arr[arr.length - 1];
+    if (bucket > last.time) {
+      arr.push({
+        time: bucket,
+        open: last.close,
+        high: Math.max(last.close, price),
+        low: Math.min(last.close, price),
+        close: price,
+        volume: addVol,
+        closed: false
+      });
+      if (arr.length > 420) arr.shift();
+    } else if (bucket === last.time) {
+      last.close = price;
+      if (price > last.high) last.high = price;
+      if (price < last.low) last.low = price;
+      if (addVol > 0) last.volume += addVol;
+    }
+  }
+
+  stop(): void {
+    this.stopped = true;
+    for (const t of [
+      this.binanceReconnectTimer,
+      this.mexcReconnectTimer,
+      this.mexcPollTimer,
+      this.healthTimer,
+      this.discoveryTimer
+    ]) {
+      if (t) clearTimeout(t);
+    }
+    try {
+      this.binanceWs?.removeAllListeners();
+      this.binanceWs?.close();
+    } catch {
+      // ignore
+    }
+    try {
+      this.mexcWs?.removeAllListeners();
+      this.mexcWs?.close();
+    } catch {
+      // ignore
+    }
+  }
+
+  /**
+   * Read-only public order book lookup for Manual Trading.
+   * Tries MEXC first when preferred (or listed on MEXC), falls back to Binance.
+   */
+  async fetchPublicOrderBook(
+    symbol: string,
+    preferredSource: ExchangeSource = 'mexc',
+    limit = 14
+  ): Promise<{
+    symbol: string;
+    source: ExchangeSource;
+    bids: Array<{ price: number; qty: number; total: number }>;
+    asks: Array<{ price: number; qty: number; total: number }>;
+    timestamp: number;
+  }> {
+    const sym = symbol.toUpperCase();
+    const order: ExchangeSource[] = preferredSource === 'binance' ? ['binance', 'mexc'] : ['mexc', 'binance'];
+    for (const src of order) {
+      try {
+        const url =
+          src === 'mexc'
+            ? `https://api.mexc.com/api/v3/depth?symbol=${sym}&limit=${limit}`
+            : `https://api.binance.com/api/v3/depth?symbol=${sym}&limit=${limit}`;
+        const res = await fetch(url, { signal: AbortSignal.timeout(4_500) });
+        if (!res.ok) continue;
+        const d = (await res.json()) as { bids?: Array<[string, string]>; asks?: Array<[string, string]> };
+        if (!Array.isArray(d.bids) || !Array.isArray(d.asks) || (d.bids.length === 0 && d.asks.length === 0)) continue;
+
+        let bidCum = 0;
+        const bids = d.bids.slice(0, limit).map(([p, q]) => {
+          const price = Number(p);
+          const qty = Number(q);
+          bidCum += qty;
+          return { price, qty, total: bidCum };
+        });
+
+        let askCum = 0;
+        const asksAsc = d.asks.slice(0, limit).map(([p, q]) => {
+          const price = Number(p);
+          const qty = Number(q);
+          askCum += qty;
+          return { price, qty, total: askCum };
+        });
+        return { symbol: sym, source: src, bids, asks: asksAsc.reverse(), timestamp: Date.now() };
+      } catch {
+        // try fallback
+      }
+    }
+    return { symbol: sym, source: preferredSource, bids: [], asks: [], timestamp: Date.now() };
+  }
+
+  /**
+   * Read-only public recent trades lookup for Manual Trading.
+   * Tries MEXC first when preferred, falls back to Binance.
+   */
+  async fetchPublicRecentTrades(
+    symbol: string,
+    preferredSource: ExchangeSource = 'mexc',
+    limit = 22
+  ): Promise<{
+    symbol: string;
+    source: ExchangeSource;
+    trades: Array<{ id: string; price: number; qty: number; side: 'buy' | 'sell'; time: number }>;
+    timestamp: number;
+  }> {
+    const sym = symbol.toUpperCase();
+    const order: ExchangeSource[] = preferredSource === 'binance' ? ['binance', 'mexc'] : ['mexc', 'binance'];
+    for (const src of order) {
+      try {
+        const url =
+          src === 'mexc'
+            ? `https://api.mexc.com/api/v3/trades?symbol=${sym}&limit=${limit}`
+            : `https://api.binance.com/api/v3/trades?symbol=${sym}&limit=${limit}`;
+        const res = await fetch(url, { signal: AbortSignal.timeout(4_500) });
+        if (!res.ok) continue;
+        const rows = (await res.json()) as Array<{
+          id?: number | string | null;
+          price: string;
+          qty: string;
+          time: number;
+          isBuyerMaker?: boolean;
+        }>;
+        if (!Array.isArray(rows) || rows.length === 0) continue;
+        const trades = rows
+          .slice(0, limit)
+          .map((r, i) => ({
+            id: String(r.id ?? `${r.time}-${i}`),
+            price: Number(r.price),
+            qty: Number(r.qty),
+            side: (r.isBuyerMaker ? 'sell' : 'buy') as 'buy' | 'sell',
+            time: Number(r.time)
+          }))
+          .sort((a, b) => b.time - a.time);
+        return { symbol: sym, source: src, trades, timestamp: Date.now() };
+      } catch {
+        // try fallback
+      }
+    }
+    return { symbol: sym, source: preferredSource, trades: [], timestamp: Date.now() };
+  }
+}
