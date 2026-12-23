@@ -12,6 +12,7 @@ import type {
   WeightChangeEntry
 } from '../shared/types';
 import {
+  ALL_STRATEGY_IDS,
   DEFAULT_KRUTONS_WEIGHTS,
   LOSS_TAG_LABELS,
   REGIME_LABELS,
@@ -30,7 +31,7 @@ const WEIGHT_KEYS: Array<keyof KrutonsWeights> = [
   'liquidity'
 ];
 
-const STRATEGY_IDS: StrategyId[] = ['mean_reversion', 'momentum_breakout', 'volatility_scanner'];
+const STRATEGY_IDS: StrategyId[] = ALL_STRATEGY_IDS;
 const ALL_REGIMES: MarketRegime[] = [
   'trending_up',
   'trending_down',

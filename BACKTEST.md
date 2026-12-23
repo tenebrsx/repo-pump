@@ -458,3 +458,201 @@ Rule: A variant is **ENABLED** only if it passes **all 7 locked gates AND all 3/
 - **`mr_fix_1d_hurst_opp_bb`**: REJECTED (regime luck / gate fail): primary failed (agg 2.46%, IS 5.00%, OOS -7.67%, PF 1.00); non-INIT failed (-1.90%, 21t); WF 2/3 folds positive.
 - **`mr_fix_1d_hurst_opp_bb_atr`**: REJECTED (regime luck / gate fail): primary failed (agg 5.84%, IS 8.69%, OOS -6.71%, PF 1.65).
 
+## Round 5 — Disjoint 2022–2024 Fresh Holdout Re-Verification, New Variants & ML (2026-12-23T00:16:27.005Z)
+
+- **Brand-new FRESH holdout (12 disjoint spot coins, EARLIER non-overlapping window `2022-12-20 → 2024-12-20`):** ADAUSDT, LINKUSDT, ATOMUSDT, DOTUSDT, LTCUSDT, BCHUSDT, XRPUSDT, UNIUSDT, AAVEUSDT, OPUSDT, FETUSDT, INJUSDT
+- **Gate (LOCKED):** `0.1%` fee + `10 bps` slippage/side, `65/35` IS/OOS, min `5` trades, non-INIT check, positive expectancy on Primary + Old Holdout + **Fresh 2022–2024 Holdout** (both IS & OOS, PF > 1).
+
+### 1. Re-verification of the 5 distinct enabled squeeze strategies on FRESH 2022–2024 holdout
+
+| Strategy | Prim T | Prim Exp | Prim PF | Old Hold Exp | Fresh 22–24 T | Fresh Exp (IS / OOS) | Fresh PF | Fresh DD | Status |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `squeeze_1d_bb30_atr25` | 93 | +3.13% | 1.78 | +4.40% | 124 | +0.04% (+1.9% / -3.6%) | 1.08 | 31.30% | **FLAG: FAILED FRESH** |
+| `scan_squeeze_vol_1d_125` | 88 | +1.26% | 1.17 | +5.86% | 107 | +2.00% (+3.9% / -2.3%) | 1.51 | 22.06% | **FLAG: FAILED FRESH** |
+| `scan_squeeze_vol_1d_150` | 68 | +1.18% | 1.16 | +5.95% | 92 | +1.43% (+2.9% / -2.3%) | 1.42 | 18.11% | **FLAG: FAILED FRESH** |
+| `squeeze_conf_1d_4h_uptrend` | 41 | +9.46% | 3.06 | +10.69% | 48 | -2.20% (+0.7% / -4.3%) | 0.78 | 30.22% | **FLAG: FAILED FRESH** |
+| `squeeze_conf_1d_4h_up_vol` | 35 | +4.38% | 1.70 | +12.53% | 40 | -0.96% (+1.2% / -2.7%) | 1.03 | 20.69% | **FLAG: FAILED FRESH** |
+
+### 2. Round 5 — All new variants across 7 families (incl. L2 Logistic Regression ML)
+
+| Family | Variant | Prim T | Prim Exp (IS / OOS) | Prim PF | Old Hold Exp | Fresh 22–24 T | Fresh Exp (IS / OOS) | Fresh PF | WF | Verdict |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | --- |
+| Mean reversion | 1d Relative z-score vs BTC (coin/BTC <= -2.5, exit >=0) | 60 | -3.23% (-3.0% / -3.6%) | 0.75 | +0.86% | 96 | +4.04% (+3.5% / +5.9%) | 1.82 | 2/3 | **NEAR** |
+| Mean reversion | 1d 60d z-score<=-2.2 + Hurst<0.5 + ADX<22 | 6 | -9.97% (-9.0% / -14.7%) | 0.49 | -2.67% | 6 | -1.40% (+9.5% / -12.3%) | 1.31 | 0/3 | **FAIL** |
+| Mean reversion | 4h Hurst<0.48 + ADX<18 + rel-BTC z<=-2.5 | 16 | +1.45% (+2.5% / -3.3%) | 2.46 | +0.57% | 10 | +1.38% (+2.2% / -6.0%) | 2.14 | 2/3 | **FAIL** |
+| Momentum breakout | 1d Breakout(20d) -> pullback retest hold (1-7 bars) | 65 | +2.43% (+4.8% / -1.9%) | 1.17 | +2.97% | 151 | +0.83% (+1.3% / -0.0%) | 1.09 | 2/3 | **FAIL** |
+| Momentum breakout | MTF: 1d AND 4h breaking 20-bar high together | 26 | +0.53% (+0.1% / +0.9%) | 0.96 | +6.37% | 63 | -0.72% (-1.9% / -0.2%) | 0.83 | 1/3 | **FAIL** |
+| Momentum breakout | 1d 20d breakout + vol>=1.5x + close>EMA200 | 33 | -3.06% (-0.6% / -5.3%) | 0.61 | +11.54% | 103 | +1.94% (+1.2% / +3.4%) | 1.54 | 3/3 | **NEAR** |
+| Donchian | 1d Donchian(20/10) + 2.5x ATR trail (fresh verify) | 111 | -0.64% (+1.5% / -4.7%) | 0.91 | +5.54% | 195 | +0.40% (+1.5% / -1.3%) | 1.09 | 2/3 | **FAIL** |
+| Donchian | 1d Donchian(20/10) from BB<=30th + close>EMA200 | 18 | +2.62% (+3.9% / +0.7%) | 1.17 | +7.43% | 62 | +0.73% (+0.5% / +1.5%) | 1.43 | 2/3 | **ENABLED** |
+| Donchian | 4h Donchian(20/10) + 1d close>EMA50 filter, 3.0x ATR trail | 205 | +0.70% (+2.2% / -1.2%) | 1.22 | +2.50% | 337 | +0.35% (-0.4% / +1.3%) | 1.12 | 2/3 | **FAIL** |
+| RS rotation | 1d Top-1, 7d mom, weekly rebal, BTC>200d MA | 21 | -3.94% (-11.2% / +2.7%) | 0.64 | +14.09% | 47 | +3.69% (+3.2% / +4.8%) | 1.63 | 3/3 | **NEAR** |
+| RS rotation | 1d Top-1, 14d mom, weekly rebal, BTC>200d MA | 18 | -2.01% (-6.9% / +4.1%) | 0.83 | +34.20% | 26 | +19.07% (+21.4% / +15.4%) | 3.69 | 3/3 | **NEAR** |
+| RS rotation | 1d Top-1, 14d mom, daily rebal, BTC>200d MA | 45 | -2.19% (-1.7% / -2.7%) | 0.65 | +8.22% | 97 | +2.17% (+2.8% / +1.3%) | 1.62 | 3/3 | **NEAR** |
+| Funding carry | Majors-only (BTC/ETH/SOL) 30d hold delta-neutral carry | 15 | -0.21% (-0.2% / -0.3%) | 0.00 | +0.00% | 0 | +0.00% (+0.0% / +0.0%) | 0.00 | 0/3 | **FAIL** |
+| Funding carry | Negative-funding long carry (FR<=-0.02%/8h) | 69 | +1.12% (+2.6% / +0.3%) | 5.93 | +0.46% | 0 | +0.00% (+0.0% / +0.0%) | 0.00 | 2/3 | **FAIL** |
+| Dip-buying | 1d Pullback to 20d EMA (>200d MA) + RSI<=42 bounce | 10 | -6.85% (+2.8% / -13.3%) | 0.37 | -1.53% | 36 | -2.04% (-2.5% / +5.2%) | 0.74 | 0/3 | **FAIL** |
+| Dip-buying | 1d Dip to 20d EMA 5-15d AFTER BB squeeze expansion | 93 | -1.07% (-2.2% / +1.9%) | 0.81 | +1.19% | 129 | +0.54% (+0.4% / +0.8%) | 1.02 | 2/3 | **NEAR** |
+| Dip-buying | 1d Pullback to 20d EMA (>200d MA) + RSI<=45, 2.5x ATR trail | 19 | -2.54% (-2.6% / -2.5%) | 0.26 | -3.66% | 70 | -0.45% (-1.1% / +6.5%) | 1.03 | 1/3 | **FAIL** |
+| ML (Logistic Regression) | 1d L2 Logistic Regression (p>=0.55, 10d fwd label, trained IS only) | 0 | +0.00% (+0.0% / +0.0%) | 0.00 | +0.00% | 0 | +0.00% (+0.0% / +0.0%) | 0.00 | 0/3 | **FAIL** |
+| ML (Logistic Regression) | 1d L2 Logistic Regression (p>=0.60, 10d fwd label, trained IS only) | 0 | +0.00% (+0.0% / +0.0%) | 0.00 | +0.00% | 0 | +0.00% (+0.0% / +0.0%) | 0.00 | 0/3 | **FAIL** |
+
+### 3. Funding carry structural note
+- Majors 8h funding distribution (1500 obs): min -0.0202%, median 0.0045%, p95 0.0100%, max 0.0100%
+- With ~`0.80%` combined two-leg round-trip friction on leg notional, funding carry is **structurally unviable** on this Binance universe in the current regime (max observed majors funding barely touches `+0.01%/8h`).
+
+### 4. Round 5 Scoreboard by Family
+- **Mean reversion**: Still **DISABLED** (0 full passes across Primary + Old Holdout + Fresh 2022–2024 Holdout).
+- **Momentum breakout**: Still **DISABLED** (0 full passes across Primary + Old Holdout + Fresh 2022–2024 Holdout).
+- **Donchian**: **PASS (`don_r5_1d_20_10_bb_ema200`)**
+- **RS rotation**: Still **DISABLED** (0 full passes across Primary + Old Holdout + Fresh 2022–2024 Holdout).
+- **Funding carry**: Still **DISABLED** (0 full passes across Primary + Old Holdout + Fresh 2022–2024 Holdout).
+- **Dip-buying**: Still **DISABLED** (0 full passes across Primary + Old Holdout + Fresh 2022–2024 Holdout).
+- **ML (Logistic Regression)**: Still **DISABLED** (0 full passes across Primary + Old Holdout + Fresh 2022–2024 Holdout).
+
+## Krutons ≥ 80 Re-Validation (5 Wired Daily-Squeeze Strategies)
+
+- **Run timestamp:** `2026-12-23T01:29:04Z` (`src/server/research-k80-reval.ts` → `data/k80_reval_results.json`)
+- **Scoring method:** **Exact causal live `1h` Krutons scorer** — for all `405` unique squeeze entry dates across all 36 coins, fetched the 260-bar `1h` Binance kline window ending at the entry day close and scored `scoreKrutons(ind1h, DEFAULT_KRUTONS_WEIGHTS, 'momentum_breakout')`. Zero proxy approximation (`100%` of candidate entries scored).
+- **Gate (LOCKED):** `0.1%` fee + `10 bps` slippage/side, `65/35` chronological IS/OOS split, min `5` trades, `PF > 1.0`, positive expectancy in aggregate **AND** IS **AND** OOS on **Primary (12 coins)**, **Old Holdout (12 coins)**, and **Fresh 2022–2024 Holdout (12 disjoint coins)**.
+- **Exact `1h` Krutons distribution across all `405` unique squeeze entries:**
+  - `< 40`: `0` (0.0%)
+  - `40–69`: `172` (42.5%)
+  - `70–79`: `185` (45.7%)
+  - `≥ 80`: **`48`** (11.9%)
+  - Median: `71.5` · Max: `87.3`
+
+### Side-by-side results: `K ≥ 40` vs `K ≥ 70` vs `K ≥ 80`
+
+| Strategy | Thr | Prim T | Prim Exp (IS / OOS) | Prim PF | Old Hold T / Exp | Fresh 22–24 T | Fresh Exp (IS / OOS) | Fresh PF | Verdict |
+| --- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `squeeze_conf_1d_4h_uptrend` | K≥40 | 41 | +9.46% (+6.35% / +13.07%) | 3.06 | 34t / +10.69% | 48 | -2.20% (+0.69% / -4.26%) | 0.78 | FAIL (Fresh agg) |
+| `squeeze_conf_1d_4h_uptrend` | K≥70 | 9 | +0.53% (-6.72% / +6.32%) | 1.45 | 18t / +12.98% | 31 | -2.70% (-0.89% / -4.02%) | 0.61 | FAIL |
+| `squeeze_conf_1d_4h_uptrend` | **K≥80** | **3** | +4.40% (-3.17% / +8.18%) | 5.91 | **3t** / -6.98% | **2** | +16.13% (0t / +16.13%) | 5.79 | **FAIL — PAUSED** |
+| `squeeze_1d_bb30_atr25` | K≥40 | 93 | +3.13% (+0.76% / +9.97%) | 1.78 | 95t / +4.40% | 124 | +0.04% (+1.86% / -3.65%) | 1.08 | FAIL (Fresh OOS) |
+| `squeeze_1d_bb30_atr25` | K≥70 | 40 | -0.76% (-1.38% / +1.72%) | 0.93 | 68t / +6.44% | 83 | -3.52% (-2.61% / -4.95%) | 0.36 | FAIL |
+| `squeeze_1d_bb30_atr25` | **K≥80** | **12** | +0.77% (-0.11% / +3.42%) | 1.06 | **10t** / -0.03% | **19** | -1.68% (-4.48% / +3.11%) | 0.60 | **FAIL — PAUSED** |
+| `squeeze_conf_1d_4h_up_vol` | K≥40 | 35 | +4.38% (+6.97% / +1.30%) | 1.70 | 31t / +12.53% | 40 | -0.96% (+1.18% / -2.71%) | 1.03 | FAIL (Fresh agg) |
+| `squeeze_conf_1d_4h_up_vol` | K≥70 | 8 | +1.58% (-6.31% / +6.32%) | 2.00 | 16t / +16.05% | 24 | -1.03% (-0.37% / -1.60%) | 0.92 | FAIL |
+| `squeeze_conf_1d_4h_up_vol` | **K≥80** | **3** | +4.40% (-3.17% / +8.18%) | 5.91 | **3t** / -6.98% | **2** | +16.13% (0t / +16.13%) | 5.79 | **FAIL — PAUSED** |
+| `scan_squeeze_vol_1d_125` | K≥40 | 88 | +1.26% (+1.36% / +0.93%) | 1.17 | 86t / +5.86% | 107 | +2.00% (+3.92% / -2.28%) | 1.51 | FAIL (Fresh OOS) |
+| `scan_squeeze_vol_1d_125` | K≥70 | 36 | -0.69% (-1.37% / +1.72%) | 0.86 | 58t / +8.00% | 69 | -2.94% (-2.77% / -3.27%) | 0.42 | FAIL |
+| `scan_squeeze_vol_1d_125` | **K≥80** | **7** | -0.96% (-4.25% / +3.42%) | 0.80 | **10t** / -0.03% | **16** | -0.56% (-2.71% / +1.59%) | 0.79 | **FAIL — PAUSED** |
+| `scan_squeeze_vol_1d_150` | K≥40 | 68 | +1.18% (+1.19% / +1.16%) | 1.16 | 74t / +5.95% | 92 | +1.43% (+2.92% / -2.35%) | 1.42 | FAIL (Fresh OOS) |
+| `scan_squeeze_vol_1d_150` | K≥70 | 28 | -0.67% (-1.73% / +2.51%) | 1.01 | 50t / +8.08% | 61 | -2.27% (-2.20% / -2.44%) | 0.53 | FAIL |
+| `scan_squeeze_vol_1d_150` | **K≥80** | **8** | +4.31% (+4.85% / +3.42%) | 1.73 | **10t** / -1.57% | **15** | -0.13% (-2.71% / +2.82%) | 0.89 | **FAIL — PAUSED** |
+
+### Verdict & Honest Root Cause
+- **0 of 5** wired daily-squeeze strategies pass the locked honest gate at **`Krutons ≥ 80`**. All 5 have been raised to **`K ≥ 80`** and **auto-paused for new live entries** (existing open positions `BMTUSDT` and `LAYERUSDT` remain open and protected by their existing stop/trail/BB-mid exit rules).
+- **Why `K ≥ 80` degrades the squeeze edge:** The current `1h` Krutons scorer rewards already-elevated hourly momentum and volume surge (which suits `1h` breakout chasing). A daily volatility-compression breakout fires right as a coin emerges from **quiet** `1h` consolidation — typically scoring `40–79` (`88.1%` of all historical squeeze entries). Requiring `K ≥ 80` filters out the quiet-launch winners and concentrates trades in already-hot candles across all three 12-coin universes.
+- Even at `K ≥ 40` (unfiltered), **all 5** already failed the disjoint Fresh 2022–2024 Holdout (either negative aggregate or negative OOS). Note: the Round 5 candidate `don_r5_1d_20_10_bb_ema200` was subsequently wired and re-validated below.
+
+## Donchian Round 5 Live Wiring & Krutons ≥ 80 Re-Validation (`don_r5_1d_20_10_bb_ema200`)
+
+- **Run timestamp:** `2026-12-23T02:00:21Z` (`src/server/research-don-k80-reval.ts` → `data/don_k80_reval_results.json`)
+- **Live spec wired into engine:** `1d` Donchian `20/10` breakout above 20-day high from `BB(20)` compression (`≤ 30th pct` in last 5 bars) + `close > EMA(200)`, `2.0x ATR` initial stop (min `2%`), `2.5x ATR` trailing stop, 10-day low exit. (`hydrateHtfCandles` and on-demand token search bumped to `260` daily bars so `EMA200` runs live.)
+- **Scoring method:** **Exact causal live `1h` Krutons scorer** across all **`98`** unique Donchian entry dates (`18` Primary + `18` Old Holdout + `62` Fresh 2022–2024 Holdout, `100%` scored).
+- **Exact `1h` Krutons distribution:** `< 40`: `0` (`0.0%`), `40–59`: `8` (`8.2%`), `60–69`: `23` (`23.5%`), `70–79`: `50` (`51.0%`), **`≥ 80`: `17` (`17.3%`)** (median `73.0`, max `86.8`).
+- **Gate (LOCKED):** `0.1%` fee + `10 bps` slippage/side, `65/35` IS/OOS, min `5` trades, `PF > 1.0`, positive expectancy agg + IS + OOS on Primary 12 + Old Holdout 12 + Fresh 2022–2024 Holdout 12, plus 3-fold walk-forward.
+
+| Thr | Prim T / Exp (IS / OOS) | Prim PF | Old Hold T / Exp | Old PF | Fresh 22–24 T / Exp (IS / OOS) | Fresh PF | WF | Verdict |
+| :---: | --- | ---: | --- | ---: | --- | ---: | :---: | --- |
+| `K ≥ 0` | 18t / +2.62% (+3.86% / +0.67%) | 1.17 | 18t / +7.43% | 2.66 | 62t / +0.73% (+0.52% / +1.54%) | 1.43 | 2/3 | **PASS** |
+| `K ≥ 40` | 18t / +2.62% (+3.86% / +0.67%) | 1.17 | 18t / +7.43% | 2.66 | 62t / +0.73% (+0.52% / +1.54%) | 1.43 | 2/3 | **PASS** |
+| **`K ≥ 50`** | 18t / +2.62% (+3.86% / +0.67%) | 1.17 | 18t / +7.43% | 2.66 | 62t / +0.73% (+0.52% / +1.54%) | 1.43 | 2/3 | **PASS (highest passing thr)** |
+| `K ≥ 60` | 15t / -2.55% (-6.25% / +3.01%) | 0.65 | 18t / +7.43% | 2.66 | 57t / +0.72% (+0.48% / +1.54%) | 1.44 | 3/3 | FAIL (Primary agg/IS) |
+| `K ≥ 70` | 8t / -0.70% (-3.46% / +2.06%) | 1.14 | 15t / +9.14% | 2.95 | 44t / +0.21% (-0.60% / +3.37%) | 1.21 | 2/3 | FAIL (Primary agg/IS, Fresh IS) |
+| **`K ≥ 80`** | **1t** / +7.74% (0t / +7.74%) | 99.00 | **4t** / +1.00% | 1.17 | 12t / +7.66% (+6.02% / +15.88%) | 2.76 | **3/3** | **FAIL → PAUSED (<5t Primary & Old Holdout)** |
+
+### Honest Verdict
+- **At global `Krutons ≥ 80`: FAIL → PAUSED for live entry.** Although all 17 trades across the combined 36 coins were positive in `3/3` walk-forward folds and strong on the Fresh 2022–2024 Holdout (`12t`, `+7.66%`, PF `2.76`), **Primary only had `1` trade (`0` IS)** and **Old Holdout only had `4` trades** — both below the locked `min 5 trades` gate.
+- **Thresholds where it DOES pass:** **`K ≥ 0`, `K ≥ 40`, and `K ≥ 50`** (highest passing threshold is **`K ≥ 50`**, where all 98 entries qualify; it passes Primary + Old Holdout + Fresh 2022–2024 Holdout in aggregate, IS, and OOS, with `2/3` walk-forward folds).
+- Global live threshold remains locked at **`Krutons ≥ 80`**, all 5 squeeze strategies remain **paused**, and `don_r5_1d_20_10_bb_ema200` is wired and **paused for live entry** until the owner decides whether to run it at a separate threshold (`≤ 50`).
+
+## Krutons ≥ 50 Re-Validation & Live Config Update
+
+- **Run timestamp:** `2026-12-23T02:22:18Z` (`src/server/research-k50-reval.ts` → `data/k50_reval_results.json`, plus `K ≥ 50` slice from `data/don_k80_reval_results.json`)
+- **Live global threshold:** Lowered from `80` → **`Krutons ≥ 50`** (all UI rule lines in Terminal, Strategies, and Settings updated to `50`).
+- **Gate (LOCKED):** `0.1%` fee + `10 bps` slippage/side, `65/35` IS/OOS, min `5` trades, `PF > 1.0`, positive expectancy agg + IS + OOS on Primary 12 + Old Holdout 12 + Fresh 2022–2024 Holdout 12.
+
+| Strategy | Thr | Prim T / Exp (IS / OOS) | Prim PF | Old Hold T / Exp | Fresh 22–24 T / Exp (IS / OOS) | Fresh PF | Live Status |
+| --- | :---: | --- | ---: | --- | --- | ---: | --- |
+| **`don_r5_1d_20_10_bb_ema200`** | **K≥50** | 18t / +2.62% (+3.86% / +0.67%) | 1.17 | 18t / +7.43% | 62t / +0.73% (+0.52% / +1.54%) | 1.43 | **ENABLED** (WF 2/3) |
+| `squeeze_conf_1d_4h_uptrend` | K≥50 | 37t / +9.60% (+5.55% / +13.87%) | 3.21 | 32t / +10.24% | 47t / **-2.14%** (+0.97% / **-4.26%**) | 0.80 | **PAUSED** (Failed Fresh 22–24) |
+| `squeeze_1d_bb30_atr25` | K≥50 | 90t / +3.45% (+0.83% / +11.08%) | 1.83 | 93t / +4.04% | 122t / +0.04% (+1.90% / **-3.65%**) | 1.08 | **PAUSED** (Failed Fresh OOS) |
+| `squeeze_conf_1d_4h_up_vol` | K≥50 | 32t / +3.61% (+5.50% / +1.48%) | 1.63 | 29t / +12.16% | 39t / **-0.86%** (+1.53% / **-2.71%**) | 1.07 | **PAUSED** (Failed Fresh 22–24) |
+| `scan_squeeze_vol_1d_125` | K≥50 | 84t / +0.91% (+0.90% / +0.93%) | 1.13 | 83t / +5.49% | 105t / +2.04% (+4.02% / **-2.28%**) | 1.52 | **PAUSED** (Failed Fresh OOS) |
+| `scan_squeeze_vol_1d_150` | K≥50 | 65t / +0.62% (+0.41% / +1.16%) | 1.11 | 72t / +5.54% | 90t / +1.46% (+3.01% / **-2.35%**) | 1.43 | **PAUSED** (Failed Fresh OOS) |
+
+- **Result:** **`1 of 9`** strategies enabled for live paper trading (**`don_r5_1d_20_10_bb_ema200`**). All 5 daily-squeeze strategies stay paused because every single one fails the disjoint Fresh 2022–2024 Holdout at `K ≥ 50`; all 3 legacy 1h strategies remain disabled.
+
+## Round 6 — New Strategy Families: Squeeze+Donchian, Negative Funding, & VWAP / Volume Profile
+
+- **Run timestamp:** `2026-12-23T03:13:43Z` (`src/server/research-round6.ts` → `data/round6_results.json`)
+- **Legacy three (`mean_reversion`, `momentum_breakout`, `volatility_scanner`):** Not re-tested, not touched.
+- **Gate (LOCKED):** `0.1%` fee + `10 bps` slippage/side, `65/35` IS/OOS split, min `5` trades, `PF > 1.0`, non-INIT check, positive expectancy agg + IS + OOS on **Primary 12**, **Old Holdout 12**, and **Fresh 2022–2024 Holdout 12** (disjoint coins & earlier window), plus 3-fold walk-forward on near-passers.
+- **Live config unchanged:** `Krutons ≥ 50`, **`0 of 13`** Round 6 variants passed → **nothing new wired or enabled**.
+
+### Data reality check for Family (b) — Negative Funding + OI Divergence
+- **Perp funding coverage:** `36/36` bundles, `18,000` 8h observations — `min=-2.0000%`, `p5=-0.0771%`, `med=+0.0050%`, `p95=+0.0100%`, `max=+0.0738%` | `≤ -0.01%/8h`: `2,889` (`16.1%`), `≤ -0.02%/8h`: `2,082` (`11.6%`).
+- **Binance public OI retention limitation:** `fapi/v1/openInterestHist` (`period=1d`) only retains **`30` daily rows** (`2026-11-24 → 2026-12-23`) for `BTCUSDT`, `ETHUSDT`, and `SOLUSDT` — insufficient for a 2-year IS/OOS/holdout backtest without logging live OI going forward.
+- **Funding history window note:** Binance `fundingRate` paginated `2 × 1000` 8h obs (~666d from window end), which populated only the trailing (OOS) half of older 2-year splits (`IS = 0t`). Even on all `180+` executed trades, negative-funding contrarian longs lost heavily (`WF 0/3`).
+
+### All 13 Round 6 Variants
+
+| Family | Variant ID | Prim T / Exp (IS / OOS) | Prim PF | Old Hold T / Exp (PF) | Fresh 22–24 T / Exp (IS / OOS) | Fresh PF | WF | Verdict |
+| --- | --- | --- | ---: | --- | --- | ---: | :---: | --- |
+| Squeeze + Donchian | `sq_don_r6_1d_20_10_4h_up` | 26t / +5.55% (+9.47% / +2.19%) | 1.82 | 26t / +6.78% (2.85) | 41t / **-3.49%** (-1.66% / -4.67%) | 0.55 | 1/3 | **FAIL** (Fresh 22–24) |
+| Squeeze + Donchian | `sq_don_r6_1d_20_10_ema200_4h` | 11t / +8.24% (+21.49% / +0.67%) | 2.08 | 9t / +6.98% (2.95) | 42t / **-2.21%** (-3.90% / +1.54%) | 0.74 | 1/3 | **FAIL** (Fresh 22–24) |
+| Squeeze + Donchian | `sq_don_r6_1d_20_10_vol125` | 39t / +2.63% (+4.92% / **-1.02%**) | 1.31 | 40t / +3.61% (1.85) | 45t / **-2.68%** (-1.80% / -3.17%) | 0.63 | 1/3 | **FAIL** (Prim OOS & Fresh) |
+| Squeeze + Donchian | `sq_don_r6_1d_20_10_bb35_e200` | 13t / +5.48% (+21.49% / **-1.63%**) | 1.49 | 11t / +3.35% (2.17) | 46t / **-0.04%** (-0.15% / +0.19%) | 1.15 | 1/3 | **FAIL** (Prim OOS & Fresh) |
+| Negative Funding | `negfund_r6_1d_standalone_01` | 46t / **-3.85%** (0t / -3.85%) | 0.41 | 50t / **-2.56%** (0.42) | 47t / **-0.68%** (0t / -0.68%) | 0.84 | 0/3 | **FAIL — DROPPED** |
+| Negative Funding | `negfund_r6_1d_standalone_02` | 44t / **-3.98%** (0t / -3.98%) | 0.42 | 32t / **-2.97%** (0.34) | 18t / **-1.89%** (0t / -1.89%) | 0.27 | 0/3 | **FAIL — DROPPED** |
+| Negative Funding | `negfund_r6_1d_squeeze_not_crowded` | 7t / +1.35% (0t / +1.35%) | 2.57 | 9t / **-1.89%** (1.28) | 8t / **-4.79%** (0t / -4.79%) | 0.11 | 0/3 | **FAIL — DROPPED** |
+| Negative Funding | `negfund_r6_1d_squeeze_neg_only` | 2t / +2.69% (0t / +2.69%) | 6.90 | 1t / +18.20% (99.00) | 4t / **-3.65%** (0t / -3.65%) | 0.18 | 1/3 | **FAIL — DROPPED** (<5t) |
+| VWAP / Vol Profile | `vwap_r6_1d_reclaim_vol125` | 64t / **-0.10%** (+0.66% / **-1.02%**) | 1.05 | 59t / +4.66% (2.78) | 103t / **+2.08%** (+2.38% / +1.53%) | 1.80 | **3/3** | **NEAR** (failed Prim agg/OOS) |
+| VWAP / Vol Profile | `vwap_r6_1d_vah_break_vol125` | 127t / **-0.26%** (+2.50% / **-4.10%**) | 1.06 | 140t / +3.56% (1.70) | 211t / **-0.17%** (+0.07% / -0.67%) | 0.98 | **3/3** | **FAIL** (Prim & Fresh) |
+| VWAP / Vol Profile | `vwap_r6_1d_vah_break_ema200` | 30t / **-4.07%** (-5.84% / -2.88%) | 0.50 | 41t / +5.83% (1.86) | 123t / **+2.23%** (+0.77% / +6.76%) | 1.59 | **3/3** | **NEAR** (failed Prim) |
+| VWAP / Vol Profile | `vwap_r6_4h_reclaim_vol150` | 152t / **-1.82%** (-1.40% / -2.54%) | 0.49 | 94t / +2.88% (1.74) | 139t / +0.18% (**-0.56%** / +0.89%) | 1.07 | 1/3 | **FAIL** (Prim & Fresh IS) |
+| VWAP / Vol Profile | `vwap_r6_1d_val_bounce_ema200` | 16t / **-2.60%** (-9.09% / +1.29%) | 0.52 | 7t / **-5.79%** (0.19) | 27t / +2.18% (+1.67% / +3.65%) | 1.94 | 1/3 | **FAIL** (Prim & OldHold) |
+
+### Walk-Forward Folds on Near-Passers (3 Chronological Folds, Combined 36 Coins)
+- **`vwap_r6_1d_reclaim_vol125`** (`WF 3/3`): Fold 1 `69t +2.07%` (PF `1.82`) · Fold 2 `64t +0.99%` (PF `1.39`) · Fold 3 `93t +2.96%` (PF `2.16`) | non-INIT Primary: `-0.64%` | Fresh DD: `20.83%`. **Not enabled** because Primary agg (`-0.10%`) and Primary OOS (`-1.02%`) failed.
+- **`vwap_r6_1d_vah_break_ema200`** (`WF 3/3`): Fold 1 `97t +0.54%` (PF `1.23`) · Fold 2 `43t +6.86%` (PF `2.65`) · Fold 3 `54t +0.82%` (PF `1.13`) | non-INIT Primary: `-6.69%` | Fresh DD: `14.57%`. **Not enabled** because Primary (`30t -4.07%`, PF `0.50`) failed.
+- **`vwap_r6_1d_vah_break_vol125`** (`WF 3/3`): Fold 1 `144t +0.02%` (PF `1.03`) · Fold 2 `131t +0.28%` (PF `1.08`) · Fold 3 `203t +1.93%` (PF `1.41`). **Not enabled** because Primary (`-0.26%`) and Fresh (`-0.17%`) failed.
+
+### Round 6 Per-Family Verdict
+- **(a) Squeeze + Donchian confluence:** **DISABLED (`0/4`)** — layering 4h confirmation and BB-upper-band break on top of Donchian `20/10` hurt performance on the disjoint Fresh 2022–2024 Holdout (`WF 1/3` across all 4).
+- **(b) Negative funding + OI divergence:** **DROPPED (`0/4`)** — contrarian longs on negative funding caught falling knives (`WF 0/3`, `-0.7%` to `-4.8%`/trade); OI history via Binance public REST is limited to `30` days.
+- **(c) VWAP / Volume Profile:** **DISABLED (`0/5`, 2 strong `3/3`-WF near-passers)** — `vwap_r6_1d_reclaim_vol125` and `vwap_r6_1d_vah_break_ema200` both passed Old Holdout + Fresh 2022–2024 Holdout + `3/3` walk-forward folds, but failed the recent Primary 12-coin window. Worth watching/refining (never forced past a failed gate).
+
+## Strategy Planner / Coordinator Validation (Coordinated vs Uncoordinated)
+
+- **Run timestamp:** `2026-12-23T03:26:42Z` (`src/server/research-planner-bt.ts` → `data/planner_bt_results.json`)
+- **Portfolio config:** `$10,000` start, `0.1%` fee + `10 bps` slippage/side, `2%` max risk/trade, `25%` max/coin, `5` max concurrent slots, 5 daily strategies (`don_r5_1d_20_10_bb_ema200`, `squeeze_1d_bb30_atr25`, `scan_squeeze_vol_1d_125`, `scan_squeeze_vol_1d_150`, `squeeze_conf_1d_4h_uptrend`).
+- **Modes tested:**
+  - `uncoordinated`: first-come first-served, allows multiple strategies on the same coin (`76–81` duplicate stacked entries/universe).
+  - `dedup_ev_only`: picks ONE strategy per coin (`expectancy × Krutons`) + global EV slot ranking, no correlation guard.
+  - `coordinated`: `dedup_ev_only` + `30d` return correlation guard (`> 0.80` same-direction blocked) + `35%` correlated cluster exposure cap (`r > 0.70`).
+
+| Universe | Mode | Trades | Return | Expectancy | PF | Max DD | Dedup / Corr / Cluster / SlotCap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Primary 12 | `uncoordinated` | 137 | +113.05% | +6.13% | 2.22 | 39.47% | 0 / 0 / 0 / 283 (80 dup) |
+| Primary 12 | `dedup_ev_only` | 91 | +74.99% | +5.01% | 2.16 | 25.45% | 85 / 0 / 0 / 23 |
+| Primary 12 | **`coordinated`** | 74 | +40.03% | +4.10% | 1.71 | **24.89%** | 101 / 49 / 6 / 10 |
+| Old Holdout 12 | `uncoordinated` | 128 | +329.35% | +8.90% | 2.58 | 24.36% | 0 / 0 / 0 / 331 (81 dup) |
+| Old Holdout 12 | `dedup_ev_only` | 87 | +127.34% | +5.77% | 2.36 | 11.90% | 98 / 0 / 0 / 29 |
+| Old Holdout 12 | **`coordinated`** | 66 | +87.45% | +5.28% | 2.22 | **11.00%** | 116 / 55 / 22 / 3 |
+| Fresh 2022–24 12 | `uncoordinated` | 132 | **-11.24%** | **-0.73%** | **0.93** | **50.93%** | 0 / 0 / 0 / 570 (76 dup) |
+| Fresh 2022–24 12 | `dedup_ev_only` | 102 | **+29.46%** | +1.20% | 1.29 | 24.02% | 126 / 0 / 0 / 63 |
+| Fresh 2022–24 12 | **`coordinated`** | 91 | **+12.49%** | +0.27% | 1.15 | **18.41%** | 138 / 25 / 33 / 38 |
+
+### Verdict — Live Mode: **`ENFORCED`**
+- **Coordination clearly helps risk-adjusted survival out of sample.** Uncoordinated duplicate stacking lost `-11.24%` (`50.93%` max DD) on the disjoint 2022–2024 holdout; coordinated entries flipped it positive (`+12.49%`, PF `1.15`) and cut max drawdown roughly in half across all three universes (`39.5%→24.9%`, `24.4%→11.0%`, `50.9%→18.4%`).
+- Honest nuance: pairwise `>0.80` corr + `35%` cluster cap traded raw return for drawdown protection compared to `dedup_ev_only` (`+12.5%` vs `+29.5%` on Fresh, `+40.0%` vs `+75.0%` on Primary). Wired in **`enforce`** mode in `src/server/planner.ts` + `src/server/engine.ts`, logging every decision to the Lessons tab.
+
+
+
+
+
+

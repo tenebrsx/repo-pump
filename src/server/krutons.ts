@@ -98,12 +98,22 @@ export function computeKrutonsComponents(
     volatilityRegime = clamp(78 - (ind.atrPct - 3.5) * 10, 20, 78);
   }
 
-  // 5. Liquidity (24h quote volume + spread tightness)
+  // 5. Liquidity (24h quote volume + spread tightness + optional spoof-aware ±1% order-book depth)
   const volUsd = Math.max(1, ind.quoteVolume24h);
-  // $500k -> ~40, $5M -> ~66, $25M -> ~82, $100M+ -> 95+
-  const volScore = clamp((Math.log10(volUsd) - 4.5) * 24, 5, 95);
-  const spreadPenalty = clamp((ind.spreadBps - 5) * 1.4, 0, 35);
-  const liquidity = clamp(volScore - spreadPenalty + 5, 5, 100);
+  let liquidity: number;
+  if (typeof ind.depth1PctUsd === 'number' && Number.isFinite(ind.depth1PctUsd) && ind.depth1PctUsd >= 0) {
+    // Rebalanced 3-input liquidity score (0-100): 45% 24h volume, 25% spread tightness, 30% spoof-aware ±1% depth
+    const volScore = clamp((Math.log10(volUsd) - 4.5) * 24, 5, 100);
+    const spreadScore = clamp(100 - Math.max(0, ind.spreadBps - 2) * 2.5, 0, 100);
+    const depthScore =
+      ind.depth1PctUsd > 0 ? clamp((Math.log10(Math.max(1, ind.depth1PctUsd)) - 3.5) * 32, 0, 100) : 0;
+    liquidity = clamp(volScore * 0.45 + spreadScore * 0.25 + depthScore * 0.30, 0, 100);
+  } else {
+    // Legacy 2-input fallback (used by auto-entry gating & historical backtests without depth)
+    const volScore = clamp((Math.log10(volUsd) - 4.5) * 24, 5, 95);
+    const spreadPenalty = clamp((ind.spreadBps - 5) * 1.4, 0, 35);
+    liquidity = clamp(volScore - spreadPenalty + 5, 5, 100);
+  }
 
   return {
     meanReversion: round(clamp(meanReversion, 0, 100), 1),

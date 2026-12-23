@@ -3,7 +3,7 @@ import http from 'http';
 import path from 'path';
 import WebSocket, { WebSocketServer } from 'ws';
 import type { ExchangeSource, RiskSettings, StrategyId, Timeframe } from '../shared/types';
-import { PAPER_ONLY } from '../shared/types';
+import { ALL_STRATEGY_IDS, PAPER_ONLY } from '../shared/types';
 import { PaperDatabase } from './db';
 import { PaperTradingEngine } from './engine';
 import { MarketFeedManager } from './feeds';
@@ -55,6 +55,26 @@ async function main(): Promise<void> {
 
   app.get('/api/snapshot', (_req, res) => {
     res.json(engine.getSnapshot());
+  });
+
+  app.get('/api/token/inspect', async (req, res) => {
+    try {
+      const symbol = String(req.query.symbol ?? '').trim();
+      if (!symbol) {
+        res.status(400).json({ error: 'Enter a token symbol (e.g. PEPE, STRK, ONDO).' });
+        return;
+      }
+      const result = await engine.inspectToken(symbol);
+      if (!result) {
+        const cleaned = symbol.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const pair = cleaned.endsWith('USDT') && cleaned.length > 4 ? cleaned : `${cleaned}USDT`;
+        res.status(404).json({ error: `No active USDT spot pair found for ${pair} on Binance or MEXC.` });
+        return;
+      }
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
   });
 
   app.get('/api/candles', async (req, res) => {
@@ -110,7 +130,7 @@ async function main(): Promise<void> {
 
   app.post('/api/strategies/:id/toggle', (req, res) => {
     const id = req.params.id as StrategyId;
-    if (id !== 'mean_reversion' && id !== 'momentum_breakout' && id !== 'volatility_scanner') {
+    if (!ALL_STRATEGY_IDS.includes(id)) {
       res.status(400).json({ error: 'Invalid strategy id' });
       return;
     }

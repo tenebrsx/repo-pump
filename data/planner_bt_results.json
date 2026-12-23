@@ -1,0 +1,236 @@
+{
+  "runAt": "2026-12-23T03:26:42.328Z",
+  "results": {
+    "Primary 12": {
+      "uncoordinated": {
+        "metrics": {
+          "trades": 137,
+          "wins": 57,
+          "losses": 80,
+          "winRate": 0.4161,
+          "totalReturnPct": 113.05,
+          "totalReturnUsd": 11305.16,
+          "expectancyUsd": 82.52,
+          "expectancyPct": 6.129,
+          "profitFactor": 2.22,
+          "maxDrawdownPct": 39.47,
+          "sharpe": 2.11,
+          "avgHoldingHours": 200.4,
+          "feesPaidUsd": 471.53,
+          "slippagePaidUsd": 471.54
+        },
+        "counts": {
+          "pickedOver": 0,
+          "blockedCorr": 0,
+          "blockedCluster": 0,
+          "slotCapped": 283,
+          "dupOpened": 80
+        }
+      },
+      "dedup_ev_only": {
+        "metrics": {
+          "trades": 91,
+          "wins": 35,
+          "losses": 56,
+          "winRate": 0.3846,
+          "totalReturnPct": 74.99,
+          "totalReturnUsd": 7499.34,
+          "expectancyUsd": 82.41,
+          "expectancyPct": 5.015,
+          "profitFactor": 2.16,
+          "maxDrawdownPct": 25.45,
+          "sharpe": 1.41,
+          "avgHoldingHours": 182,
+          "feesPaidUsd": 329.04,
+          "slippagePaidUsd": 329.05
+        },
+        "counts": {
+          "pickedOver": 85,
+          "blockedCorr": 0,
+          "blockedCluster": 0,
+          "slotCapped": 23,
+          "dupOpened": 0
+        }
+      },
+      "coordinated": {
+        "metrics": {
+          "trades": 74,
+          "wins": 24,
+          "losses": 50,
+          "winRate": 0.3243,
+          "totalReturnPct": 40.03,
+          "totalReturnUsd": 4002.89,
+          "expectancyUsd": 54.09,
+          "expectancyPct": 4.104,
+          "profitFactor": 1.71,
+          "maxDrawdownPct": 24.89,
+          "sharpe": 0.97,
+          "avgHoldingHours": 160.2,
+          "feesPaidUsd": 241.79,
+          "slippagePaidUsd": 241.79
+        },
+        "counts": {
+          "pickedOver": 101,
+          "blockedCorr": 49,
+          "blockedCluster": 6,
+          "slotCapped": 10,
+          "dupOpened": 0
+        }
+      }
+    },
+    "Old Holdout 12": {
+      "uncoordinated": {
+        "metrics": {
+          "trades": 128,
+          "wins": 60,
+          "losses": 68,
+          "winRate": 0.4688,
+          "totalReturnPct": 329.35,
+          "totalReturnUsd": 32935.31,
+          "expectancyUsd": 257.31,
+          "expectancyPct": 8.9,
+          "profitFactor": 2.58,
+          "maxDrawdownPct": 24.36,
+          "sharpe": 3.28,
+          "avgHoldingHours": 194.6,
+          "feesPaidUsd": 792.02,
+          "slippagePaidUsd": 792.06
+        },
+        "counts": {
+          "pickedOver": 0,
+          "blockedCorr": 0,
+          "blockedCluster": 0,
+          "slotCapped": 331,
+          "dupOpened": 81
+        }
+      },
+      "dedup_ev_only": {
+        "metrics": {
+          "trades": 87,
+          "wins": 37,
+          "losses": 50,
+          "winRate": 0.4253,
+          "totalReturnPct": 127.34,
+          "totalReturnUsd": 12733.56,
+          "expectancyUsd": 146.36,
+          "expectancyPct": 5.769,
+          "profitFactor": 2.36,
+          "maxDrawdownPct": 11.9,
+          "sharpe": 2.02,
+          "avgHoldingHours": 184.6,
+          "feesPaidUsd": 394.48,
+          "slippagePaidUsd": 394.49
+        },
+        "counts": {
+          "pickedOver": 98,
+          "blockedCorr": 0,
+          "blockedCluster": 0,
+          "slotCapped": 29,
+          "dupOpened": 0
+        }
+      },
+      "coordinated": {
+        "metrics": {
+          "trades": 66,
+          "wins": 25,
+          "losses": 41,
+          "winRate": 0.3788,
+          "totalReturnPct": 87.45,
+          "totalReturnUsd": 8744.64,
+          "expectancyUsd": 132.49,
+          "expectancyPct": 5.276,
+          "profitFactor": 2.22,
+          "maxDrawdownPct": 11,
+          "sharpe": 1.6,
+          "avgHoldingHours": 169.5,
+          "feesPaidUsd": 280.5,
+          "slippagePaidUsd": 280.51
+        },
+        "counts": {
+          "pickedOver": 116,
+          "blockedCorr": 55,
+          "blockedCluster": 22,
+          "slotCapped": 3,
+          "dupOpened": 0
+        }
+      }
+    },
+    "Fresh 2022-24 12": {
+      "uncoordinated": {
+        "metrics": {
+          "trades": 132,
+          "wins": 40,
+          "losses": 92,
+          "winRate": 0.303,
+          "totalReturnPct": -11.24,
+          "totalReturnUsd": -1124.37,
+          "expectancyUsd": -8.52,
+          "expectancyPct": -0.73,
+          "profitFactor": 0.93,
+          "maxDrawdownPct": 50.93,
+          "sharpe": -0.44,
+          "avgHoldingHours": 237.6,
+          "feesPaidUsd": 528.02,
+          "slippagePaidUsd": 528.02
+        },
+        "counts": {
+          "pickedOver": 0,
+          "blockedCorr": 0,
+          "blockedCluster": 0,
+          "slotCapped": 570,
+          "dupOpened": 76
+        }
+      },
+      "dedup_ev_only": {
+        "metrics": {
+          "trades": 102,
+          "wins": 33,
+          "losses": 69,
+          "winRate": 0.3235,
+          "totalReturnPct": 29.46,
+          "totalReturnUsd": 2945.56,
+          "expectancyUsd": 28.88,
+          "expectancyPct": 1.197,
+          "profitFactor": 1.29,
+          "maxDrawdownPct": 24.02,
+          "sharpe": 0.64,
+          "avgHoldingHours": 203.5,
+          "feesPaidUsd": 455.74,
+          "slippagePaidUsd": 455.74
+        },
+        "counts": {
+          "pickedOver": 126,
+          "blockedCorr": 0,
+          "blockedCluster": 0,
+          "slotCapped": 63,
+          "dupOpened": 0
+        }
+      },
+      "coordinated": {
+        "metrics": {
+          "trades": 91,
+          "wins": 30,
+          "losses": 61,
+          "winRate": 0.3297,
+          "totalReturnPct": 12.49,
+          "totalReturnUsd": 1249.45,
+          "expectancyUsd": 13.73,
+          "expectancyPct": 0.273,
+          "profitFactor": 1.15,
+          "maxDrawdownPct": 18.41,
+          "sharpe": 0.16,
+          "avgHoldingHours": 194.1,
+          "feesPaidUsd": 346.79,
+          "slippagePaidUsd": 346.79
+        },
+        "counts": {
+          "pickedOver": 138,
+          "blockedCorr": 25,
+          "blockedCluster": 33,
+          "slotCapped": 38,
+          "dupOpened": 0
+        }
+      }
+    }
+  }
+}

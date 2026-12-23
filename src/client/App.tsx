@@ -42,8 +42,10 @@ import {
   fmtUsd,
   tierClass
 } from './format';
+import { BotDirectionReadoutBox } from './BotDirectionReadoutBox';
 import { LiveChart } from './LiveChart';
 import { ManualTrading } from './ManualTrading';
+import { TokenSearchPanel } from './TokenSearchPanel';
 
 type TabId = 'terminal' | 'manual' | 'strategies' | 'trades' | 'lessons' | 'settings';
 
@@ -315,6 +317,24 @@ export function App() {
 
   const binanceFeed = snap.engine.feeds.find((f) => f.source === 'binance');
   const mexcFeed = snap.engine.feeds.find((f) => f.source === 'mexc');
+  const feedTitle = (f: typeof binanceFeed, fallback: string) => {
+    if (!f) return fallback;
+    const parts: string[] = [];
+    if (f.refreshFailed) {
+      parts.push(`Universe refresh failed: ${f.lastRefreshError ?? 'unknown error'} (keeping previous list)`);
+    } else if (f.lastError) {
+      parts.push(f.lastError);
+    } else {
+      parts.push(fallback);
+    }
+    parts.push(`Last good refresh: ${f.lastGoodRefreshAt ? fmtTime(f.lastGoodRefreshAt) : 'never'}`);
+    return parts.join(' · ');
+  };
+  const failedRefreshFeeds = [binanceFeed, mexcFeed].filter((f) => f?.refreshFailed);
+  const lastGoodRefreshTimes = [binanceFeed?.lastGoodRefreshAt, mexcFeed?.lastGoodRefreshAt].filter(
+    (t): t is number => typeof t === 'number' && t > 0
+  );
+  const latestGoodRefreshAt = lastGoodRefreshTimes.length > 0 ? Math.max(...lastGoodRefreshTimes) : null;
   const chartLivePrice =
     livePrice ?? displayPrice(selectedSymbol, selectedSource, selectedScanner?.price ?? 0);
 
@@ -332,23 +352,39 @@ export function App() {
             PAPER ONLY
           </span>
           <div className="feed-strip">
-            <span className="feed-pill" title={binanceFeed?.lastError ?? 'Binance public no-key WebSocket'}>
-              <span className={`status-dot ${binanceFeed?.status ?? 'disconnected'}`} />
+            <span
+              className={`feed-pill ${binanceFeed?.refreshFailed ? 'warn' : ''}`}
+              title={feedTitle(binanceFeed, 'Binance public no-key WebSocket')}
+            >
+              <span className={`status-dot ${binanceFeed?.refreshFailed ? 'stale' : (binanceFeed?.status ?? 'disconnected')}`} />
               <span>Binance</span>
               <span className="tabular muted">
                 {binanceFeed?.status === 'connected'
                   ? `${binanceFeed.symbolsLive}p · ${binanceFeed.latencyMs ?? 0}ms`
                   : binanceFeed?.status ?? 'offline'}
               </span>
+              {binanceFeed?.refreshFailed && (
+                <span className="tabular" style={{ color: 'var(--accent-amber)', fontSize: 10.5 }}>
+                  refresh failed
+                </span>
+              )}
             </span>
-            <span className="feed-pill" title={mexcFeed?.lastError ?? 'MEXC public secondary low-cap feed'}>
-              <span className={`status-dot ${mexcFeed?.status ?? 'disconnected'}`} />
+            <span
+              className={`feed-pill ${mexcFeed?.refreshFailed ? 'warn' : ''}`}
+              title={feedTitle(mexcFeed, 'MEXC public secondary low-cap feed')}
+            >
+              <span className={`status-dot ${mexcFeed?.refreshFailed ? 'stale' : (mexcFeed?.status ?? 'disconnected')}`} />
               <span>MEXC</span>
               <span className="tabular muted">
                 {mexcFeed?.status === 'connected'
                   ? `${mexcFeed.symbolsLive}p · ${agoLabel(mexcFeed.lastTickAt)}`
                   : mexcFeed?.status ?? 'offline'}
               </span>
+              {mexcFeed?.refreshFailed && (
+                <span className="tabular" style={{ color: 'var(--accent-amber)', fontSize: 10.5 }}>
+                  refresh failed
+                </span>
+              )}
             </span>
           </div>
         </div>
@@ -497,16 +533,32 @@ export function App() {
       <main className="main">
         {tab === 'terminal' && (
           <div className="stack-14">
+            <TokenSearchPanel scanner={snap.scanner} />
             <div className="terminal-grid">
               {/* Ranked Scanner Sidebar */}
               <section className="panel" aria-label="Opportunity scanner">
                 <div className="panel-header">
                   <div>
                     <h2 className="panel-title">Opportunity scanner</h2>
-                    <div className="panel-sub">{snap.scanner.length} ranked USDT pairs</div>
+                    <div className="panel-sub tabular">
+                      {snap.scanner.length} ranked USDT pairs
+                      {latestGoodRefreshAt ? ` · refreshed ${fmtTime(latestGoodRefreshAt)}` : ''}
+                    </div>
                   </div>
                   <span className="tag amber">Krutons ≥ {snap.risk.defaultKrutonsThreshold}</span>
                 </div>
+                {failedRefreshFeeds.length > 0 && (
+                  <div className="scanner-refresh-warn">
+                    <AlertTriangle size={12} style={{ flexShrink: 0, marginTop: 1 }} />
+                    <span>
+                      {failedRefreshFeeds
+                        .map((f) => (f?.source === 'binance' ? 'Binance' : 'MEXC'))
+                        .join(' & ')}{' '}
+                      refresh failed — keeping last good list
+                      {latestGoodRefreshAt ? ` (last ok ${fmtTime(latestGoodRefreshAt)})` : ''}.
+                    </span>
+                  </div>
+                )}
                 <div className="scanner-list">
                   {snap.scanner.map((row) => {
                     const price = displayPrice(row.symbol, row.source, row.price);
@@ -685,6 +737,21 @@ export function App() {
                           );
                         })}
                       </div>
+                      {selectedScanner.whale && typeof selectedScanner.whale.depth1PctUsd === 'number' && (
+                        <div className="panel-sub tabular" style={{ marginTop: 8, fontSize: 11.5 }}>
+                          Liquidity inputs: 24h vol {fmtCompactUsd(selectedScanner.quoteVolume24h)} (45%) · spread{' '}
+                          {selectedScanner.spreadBps.toFixed(1)} bps (25%) · ±1% depth{' '}
+                          <strong style={{ color: 'var(--ink-primary)' }}>
+                            {fmtCompactUsd(selectedScanner.whale.depth1PctUsd)}
+                          </strong>{' '}
+                          (30%, spoof-aware
+                          {(selectedScanner.whale.spoofExcludedUsd ?? 0) > 0
+                            ? `, excl. ${fmtCompactUsd(selectedScanner.whale.spoofExcludedUsd!)} unconfirmed wall`
+                            : ''}
+                          ) — display only
+                        </div>
+                      )}
+                      <BotDirectionReadoutBox direction={selectedScanner.botDirection} />
                     </div>
                   )}
                 </section>
@@ -859,9 +926,9 @@ export function App() {
                 <div>
                   <h2 className="panel-title">Strategy gating &amp; walk-forward backtests</h2>
                   <div className="panel-sub">
-                    Strategies are only auto-enabled when backtests show positive expectancy net of{' '}
-                    {snap.risk.feeRatePct}% fees + {snap.risk.slippageBps} bps slippage in both aggregate and
-                    out-of-sample windows.
+                    {snap.strategies.filter((s) => s.active).length} of {snap.strategies.length} strategies ENABLED for live
+                    paper trading. Gated net of {snap.risk.feeRatePct}% fees + {snap.risk.slippageBps} bps slippage in
+                    aggregate, IS, OOS, non-INIT, and clean 12-coin holdout.
                   </div>
                 </div>
                 <button
@@ -1589,6 +1656,75 @@ export function App() {
                 </div>
               </section>
             </div>
+
+            {/* Strategy Planner / Coordinator Log */}
+            <section className="panel">
+              <div className="panel-header">
+                <div>
+                  <h3 className="panel-title">Strategy planner &amp; correlation guard log</h3>
+                  <div className="panel-sub">
+                    {snap.planner?.validationSummary ??
+                      'Ranks simultaneous signals by expected value (expectancy × Krutons) and guards 30d correlation.'}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <span className={`tag ${snap.planner?.mode === 'enforce' ? 'up' : 'amber'}`}>
+                    {snap.planner?.mode === 'enforce' ? 'Enforced' : 'Display only'}
+                  </span>
+                  <span className="tag info tabular">
+                    30d corr ≤ {(snap.planner?.correlationLimit ?? 0.8).toFixed(2)} · Cluster ≤{' '}
+                    {snap.planner?.maxClusterExposurePct ?? 35}%
+                  </span>
+                </div>
+              </div>
+              <div className="table-wrap">
+                {!snap.planner || snap.planner.decisions.length === 0 ? (
+                  <div className="empty-state">
+                    No planner coordination decisions logged yet. Whenever enabled strategies fire on the same cycle,
+                    every selection, dedup, slot cap, and correlation block is recorded here.
+                  </div>
+                ) : (
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Action</th>
+                        <th>Pair</th>
+                        <th>Strategy</th>
+                        <th className="num">EV (exp×K)</th>
+                        <th>Detail</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {snap.planner.decisions.map((d) => (
+                        <tr key={d.id}>
+                          <td className="tabular muted">{fmtDateTime(d.timestamp)}</td>
+                          <td>
+                            <span
+                              className={`tag ${
+                                d.action === 'picked'
+                                  ? 'up'
+                                  : d.action === 'picked_over'
+                                    ? 'info'
+                                    : d.action === 'blocked_correlation' || d.action === 'blocked_cluster_cap'
+                                      ? 'down'
+                                      : 'amber'
+                              }`}
+                            >
+                              {d.action.replace('_', ' ')}
+                            </span>
+                          </td>
+                          <td className="tabular" style={{ fontWeight: 500 }}>{d.symbol}</td>
+                          <td>{STRATEGY_META[d.strategy]?.name ?? d.strategy}</td>
+                          <td className="num tabular">{d.evScore.toFixed(1)}</td>
+                          <td className="wrap" style={{ fontSize: 11.5 }}>{d.detail}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+            </section>
           </div>
         )}
 
@@ -1696,7 +1832,7 @@ export function App() {
                         setRiskDraft({ ...riskDraft, defaultKrutonsThreshold: Number(e.target.value) })
                       }
                     />
-                    <span className="hint">Default: 70 (High conviction)</span>
+                    <span className="hint">Default: 50 (Medium+ conviction)</span>
                   </div>
                   <div className="field">
                     <label htmlFor="f-fee">Fee per side (%)</label>

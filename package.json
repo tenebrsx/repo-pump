@@ -8,6 +8,7 @@
     "build:server": "tsc -p tsconfig.server.json",
     "build": "npm run build:client && npm run build:server",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test": "npm run build:server && node --test dist/server/tests/*.test.js",
     "start": "node dist/server/index.js",
     "backtest": "node dist/server/cli-backtest.js",
     "dev:client": "vite",

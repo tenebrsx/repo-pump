@@ -2,7 +2,16 @@ export const PAPER_ONLY = true as const;
 
 export type ExchangeSource = 'binance' | 'mexc';
 export type Timeframe = '1m' | '5m' | '15m' | '1h';
-export type StrategyId = 'mean_reversion' | 'momentum_breakout' | 'volatility_scanner';
+export type StrategyId =
+  | 'mean_reversion'
+  | 'momentum_breakout'
+  | 'volatility_scanner'
+  | 'squeeze_1d_bb30_atr25'
+  | 'scan_squeeze_vol_1d_125'
+  | 'scan_squeeze_vol_1d_150'
+  | 'squeeze_conf_1d_4h_uptrend'
+  | 'squeeze_conf_1d_4h_up_vol'
+  | 'don_r5_1d_20_10_bb_ema200';
 export type MarketRegime =
   | 'trending_up'
   | 'trending_down'
@@ -65,6 +74,7 @@ export interface IndicatorSnapshot {
   low20: number;
   spreadBps: number;
   quoteVolume24h: number;
+  depth1PctUsd?: number;
   priceChange24h: number;
   trendSlopePct: number;
 }
@@ -77,6 +87,9 @@ export interface FeedHealth {
   symbolsLive: number;
   reconnectCount: number;
   lastError: string | null;
+  lastGoodRefreshAt?: number | null;
+  refreshFailed?: boolean;
+  lastRefreshError?: string | null;
 }
 
 export interface WhaleActivity {
@@ -91,7 +104,29 @@ export interface WhaleActivity {
   bigBuyCount: number;
   bigSellCount: number;
   score: number; // informational 0-100 (NOT in Krutons score — see BACKTEST.md A/B)
+  depth1PctUsd?: number; // spoof-aware bid+ask notional within ±1% of mid-price
+  rawDepth1PctUsd?: number; // raw bid+ask notional within ±1% before spoof exclusion
+  spoofExcludedUsd?: number; // unconfirmed/vanishing wall notional excluded
   updatedAt: number;
+}
+
+export interface BotDirectionReadout {
+  direction: 'LONG' | 'SHORT' | 'NONE';
+  label: 'LONG' | 'SHORT' | 'No direction';
+  beta: true;
+  validated: boolean;
+  basis: string;
+  entryPrice: number | null;
+  stopPrice: number | null;
+  targetPrice: number | null;
+  stopDistPct: number | null;
+  expectedR: number | null;
+  krutonsBias: string;
+  upperBand: number | null;
+  lowerBand: number | null;
+  midBand: number | null;
+  compressed: boolean;
+  reasoning: string;
 }
 
 export interface ScannerEntry {
@@ -114,6 +149,7 @@ export interface ScannerEntry {
   bid?: number;
   ask?: number;
   whale?: WhaleActivity | null;
+  botDirection?: BotDirectionReadout | null;
 }
 
 export interface SignalEvent {
@@ -290,7 +326,7 @@ export interface RiskSettings {
   maxDrawdownKillPct: number; // default 15
   feeRatePct: number; // default 0.1 (% per side)
   slippageBps: number; // default 10 (0.10% per side)
-  defaultKrutonsThreshold: number; // default 70
+  defaultKrutonsThreshold: number; // default 50
   maxHoldHours: number; // default 24
   customWatchlist: string[]; // optional pinned symbols
 }
@@ -407,6 +443,86 @@ export interface EngineStatus {
   feeds: FeedHealth[];
 }
 
+export interface TokenPositionCalc {
+  hasSetup: boolean;
+  strategy: StrategyId | null;
+  strategyName: string | null;
+  side: 'long' | null;
+  reasoning: string;
+  entryPrice: number | null;
+  stopPrice: number | null;
+  targetPrice: number | null;
+  stopDistPct: number | null;
+  expectedR: number | null;
+  krutonsThreshold: number | null;
+  sizeUsd: number | null;
+  qty: number | null;
+  riskUsd: number | null;
+  riskPctOfEquity: number | null;
+  maxRiskCapUsd: number;
+  maxAllocCapUsd: number;
+  estimatedEntryFeeUsd: number | null;
+  estimatedSlippageUsd: number | null;
+  cappedBy: 'risk_2pct' | 'alloc_25pct' | 'available_cash' | 'below_min' | null;
+  sizeMultiplier: number;
+  exitNote: string | null;
+  checkedStrategies: Array<{ id: StrategyId; name: string; status: string }>;
+}
+
+export interface TokenInspectResult {
+  query: string;
+  symbol: string;
+  source: ExchangeSource;
+  origin: 'watchlist' | 'on_demand';
+  originLabel: 'Live watchlist' | 'Fetched on demand';
+  price: number;
+  priceChange24h: number;
+  quoteVolume24h: number;
+  spreadBps: number;
+  atr: number;
+  atrPct: number;
+  volumeSurge: number;
+  regime: MarketRegime;
+  krutons: KrutonsScore;
+  whale: WhaleActivity | null;
+  whaleSingleSnapshot: boolean;
+  botDirection?: BotDirectionReadout | null;
+  lowLiquidity: boolean;
+  liquidityReasons: string[];
+  setup: TokenPositionCalc;
+  bestStrategy: StrategyId | null;
+  signalReady: boolean;
+  fetchedAt: number;
+  equitySnapshotUsd: number;
+  cashSnapshotUsd: number;
+  paperOnly: true;
+}
+
+export interface PlannerDecision {
+  id: string;
+  timestamp: number;
+  action: 'picked' | 'picked_over' | 'blocked_correlation' | 'blocked_cluster_cap' | 'slot_capped';
+  symbol: string;
+  strategy: StrategyId;
+  competingStrategies?: StrategyId[];
+  evScore: number;
+  krutons: number;
+  expectancyPct: number;
+  correlatedWith?: string;
+  correlation?: number;
+  detail: string;
+}
+
+export interface PlannerState {
+  mode: 'enforce' | 'display_only';
+  correlationLimit: number; // default 0.8
+  clusterCorrelationThreshold: number; // default 0.7
+  maxClusterExposurePct: number; // default 35
+  lookbackDays: number; // default 30
+  validationSummary: string;
+  decisions: PlannerDecision[];
+}
+
 export interface DashboardSnapshot {
   paperOnly: true;
   engine: EngineStatus;
@@ -420,24 +536,77 @@ export interface DashboardSnapshot {
   equityCurve: Array<{ time: number; equity: number }>;
   learning: LearningState;
   backtests: StrategyBacktestReport[];
+  planner?: PlannerState;
   timestamp: number;
 }
 
+export const ALL_STRATEGY_IDS: StrategyId[] = [
+  'don_r5_1d_20_10_bb_ema200',
+  'squeeze_conf_1d_4h_uptrend',
+  'squeeze_1d_bb30_atr25',
+  'squeeze_conf_1d_4h_up_vol',
+  'scan_squeeze_vol_1d_125',
+  'scan_squeeze_vol_1d_150',
+  'mean_reversion',
+  'momentum_breakout',
+  'volatility_scanner'
+];
+
+export const DAILY_DONCHIAN_STRATEGIES: StrategyId[] = ['don_r5_1d_20_10_bb_ema200'];
+
+export const DAILY_SQUEEZE_STRATEGIES: StrategyId[] = [
+  'squeeze_conf_1d_4h_uptrend',
+  'squeeze_1d_bb30_atr25',
+  'squeeze_conf_1d_4h_up_vol',
+  'scan_squeeze_vol_1d_125',
+  'scan_squeeze_vol_1d_150'
+];
+
 export const STRATEGY_META: Record<StrategyId, { name: string; description: string }> = {
   mean_reversion: {
-    name: 'Mean reversion',
+    name: 'Mean reversion (1h legacy)',
     description:
-      'Buys stretched downside z-score moves below Bollinger Band lower rail with oversold RSI and healthy liquidity; exits at mean or stop/target.'
+      'Legacy 1h z-score dip buyer (hard-paused on majors, ranging only). Kept disabled because net expectancy failed the locked gate.'
   },
   momentum_breakout: {
-    name: 'Momentum breakout',
+    name: 'Momentum breakout (1h legacy)',
     description:
-      'Enters high-volume breakouts above the 20-bar range and VWAP when trend filter (EMA50 > EMA200) confirms upside continuation.'
+      'Legacy 1h high-volume breakout above 20-bar range & VWAP. Kept disabled because net expectancy failed the locked gate.'
   },
   volatility_scanner: {
-    name: 'Volatility / volume scanner',
+    name: 'Volatility scanner (1h legacy)',
     description:
-      'Targets surging low-cap/rotating USDT pairs showing sharp 24h momentum, elevated volume surge vs baseline, and controllable ATR expansion.'
+      'Legacy 1h momentum-chasing scanner. Kept disabled because net expectancy failed the locked gate.'
+  },
+  squeeze_1d_bb30_atr25: {
+    name: 'Squeeze 1d (BB≤30, 2.5x ATR)',
+    description:
+      'Daily BB(20) compression (<=30th pct in last 5 bars) breaking above upper BB. 2.0x ATR initial stop, 2.5x ATR trail, exit below BB(20) mid.'
+  },
+  scan_squeeze_vol_1d_125: {
+    name: 'Squeeze scanner 1d (BB≤35, vol≥1.25x)',
+    description:
+      'Pre-breakout daily compression (<=35th pct) + relative volume >=1.25x 20d avg on upper BB break. 2.0x ATR stop, 2.5x ATR trail.'
+  },
+  scan_squeeze_vol_1d_150: {
+    name: 'Squeeze scanner 1d (BB≤30, vol≥1.5x)',
+    description:
+      'Pre-breakout daily compression (<=30th pct) + relative volume >=1.5x 20d avg on upper BB break. Positive in all 3 walk-forward folds.'
+  },
+  squeeze_conf_1d_4h_uptrend: {
+    name: 'Squeeze 1d + 4h uptrend (#1)',
+    description:
+      'Daily BB compression (<=30th pct) breaking upper BB aligned with 4h uptrend (close > EMA50 > EMA200). 2.0x ATR stop, 2.5x ATR trail.'
+  },
+  squeeze_conf_1d_4h_up_vol: {
+    name: 'Squeeze 1d + 4h uptrend + vol≥1.25x',
+    description:
+      'Daily BB compression (<=30th pct) + 4h uptrend (close > EMA50 > EMA200) + daily rel volume >=1.25x. 2.0x ATR stop, 2.5x ATR trail.'
+  },
+  don_r5_1d_20_10_bb_ema200: {
+    name: 'Donchian 1d (20/10, BB≤30, >EMA200)',
+    description:
+      'Round 5 spec: 1d Donchian 20-day high break from BB(20) compression (<=30th pct in last 5 bars) with close > EMA200. 2.0x ATR initial stop, 2.5x ATR trailing stop, 10-day low exit.'
   }
 };
 
@@ -458,7 +627,7 @@ export const DEFAULT_RISK_SETTINGS: RiskSettings = {
   maxDrawdownKillPct: 15,
   feeRatePct: 0.1,
   slippageBps: 10,
-  defaultKrutonsThreshold: 70,
+  defaultKrutonsThreshold: 50,
   maxHoldHours: 24,
   customWatchlist: []
 };
