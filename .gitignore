@@ -8,3 +8,8 @@ logs/
 .env.*
 .DS_Store
 *.log
+# Large re-downloadable bar archives & live-appending collector file (manifests & results JSONs stay committed)
+data/stage_a/*.ndjson.gz
+data/stage_h/liquidity_snapshots.ndjson
+data/stage_q1m/windows/
+data/stage_q1m/h1/

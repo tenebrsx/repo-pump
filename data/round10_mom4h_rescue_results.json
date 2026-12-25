@@ -1,0 +1,3720 @@
+{
+  "runAt": "2026-12-23T07:01:21.341Z",
+  "round": "Round 10 — Momentum 4h consolidation + EMA200 rescue",
+  "baselineId": "mom_fix_4h_120_ema200",
+  "feeRate": 0.001,
+  "slipRate": 0.001,
+  "validityRule": "80+ coins AND 20+ trades per cell to judge; below that verdict is INSUFFICIENT_DATA.",
+  "universeCounts": {
+    "primary": 12,
+    "oldHoldout": 12,
+    "fresh22_24": 12,
+    "expanded": 94
+  },
+  "results": [
+    {
+      "id": "mom_r10_base",
+      "label": "BASELINE: 4h 120-bar consol (<=35%) + close>EMA200 (2.2x ATR stop, 3.0x trail, 40-bar low exit)",
+      "smallSets": {
+        "primary": {
+          "agg": {
+            "trades": 71,
+            "wins": 20,
+            "losses": 51,
+            "winRate": 0.2817,
+            "totalReturnPct": -2.7,
+            "totalReturnUsd": -270.24,
+            "expectancyUsd": -3.81,
+            "expectancyPct": -0.12,
+            "profitFactor": 0.94,
+            "maxDrawdownPct": 15.07,
+            "sharpe": -0.1,
+            "avgHoldingHours": 44.3,
+            "feesPaidUsd": 344.28,
+            "slippagePaidUsd": 344.28
+          },
+          "is": {
+            "trades": 46,
+            "wins": 13,
+            "losses": 33,
+            "winRate": 0.2826,
+            "totalReturnPct": 4.31,
+            "totalReturnUsd": 431.28,
+            "expectancyUsd": 9.38,
+            "expectancyPct": 0.532,
+            "profitFactor": 1.15,
+            "maxDrawdownPct": 10.24,
+            "sharpe": 0.32,
+            "avgHoldingHours": 44.7,
+            "feesPaidUsd": 222.44,
+            "slippagePaidUsd": 222.44
+          },
+          "oos": {
+            "trades": 25,
+            "wins": 7,
+            "losses": 18,
+            "winRate": 0.28,
+            "totalReturnPct": -7.02,
+            "totalReturnUsd": -701.52,
+            "expectancyUsd": -28.06,
+            "expectancyPct": -1.32,
+            "profitFactor": 0.64,
+            "maxDrawdownPct": 15.65,
+            "sharpe": -1.03,
+            "avgHoldingHours": 43.7,
+            "feesPaidUsd": 121.84,
+            "slippagePaidUsd": 121.84
+          },
+          "niTrades": 67,
+          "niExpPct": 0.148,
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "PNUTUSDT",
+            "top1NetUsd": 1268.26,
+            "top1SharePct": null,
+            "exTop1NetUsd": -1538.5,
+            "top3": [
+              {
+                "symbol": "PNUTUSDT",
+                "trades": 5,
+                "netPnlUsd": 1268.26
+              },
+              {
+                "symbol": "BMTUSDT",
+                "trades": 4,
+                "netPnlUsd": 611.59
+              },
+              {
+                "symbol": "LAYERUSDT",
+                "trades": 4,
+                "netPnlUsd": 79.56
+              }
+            ]
+          },
+          "pass": false
+        },
+        "oldHoldout": {
+          "agg": {
+            "trades": 58,
+            "wins": 18,
+            "losses": 40,
+            "winRate": 0.3103,
+            "totalReturnPct": 23.58,
+            "totalReturnUsd": 2358,
+            "expectancyUsd": 40.66,
+            "expectancyPct": 1.62,
+            "profitFactor": 1.54,
+            "maxDrawdownPct": 12.82,
+            "sharpe": 1.02,
+            "avgHoldingHours": 42.4,
+            "feesPaidUsd": 288.6,
+            "slippagePaidUsd": 288.6
+          },
+          "is": {
+            "trades": 42,
+            "wins": 10,
+            "losses": 32,
+            "winRate": 0.2381,
+            "totalReturnPct": 1.66,
+            "totalReturnUsd": 166.06,
+            "expectancyUsd": 3.95,
+            "expectancyPct": 0.139,
+            "profitFactor": 1.05,
+            "maxDrawdownPct": 12.82,
+            "sharpe": 0.08,
+            "avgHoldingHours": 45.5,
+            "feesPaidUsd": 206.39,
+            "slippagePaidUsd": 206.39
+          },
+          "oos": {
+            "trades": 16,
+            "wins": 8,
+            "losses": 8,
+            "winRate": 0.5,
+            "totalReturnPct": 21.92,
+            "totalReturnUsd": 2191.94,
+            "expectancyUsd": 137,
+            "expectancyPct": 5.507,
+            "profitFactor": 3.97,
+            "maxDrawdownPct": 3.6,
+            "sharpe": 1.72,
+            "avgHoldingHours": 34.3,
+            "feesPaidUsd": 82.21,
+            "slippagePaidUsd": 82.21
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ZECUSDT",
+            "top1NetUsd": 2670.25,
+            "top1SharePct": 113.2,
+            "exTop1NetUsd": -312.25,
+            "top3": [
+              {
+                "symbol": "ZECUSDT",
+                "trades": 3,
+                "netPnlUsd": 2670.25
+              },
+              {
+                "symbol": "EULUSDT",
+                "trades": 2,
+                "netPnlUsd": 832.69
+              },
+              {
+                "symbol": "ZKCUSDT",
+                "trades": 3,
+                "netPnlUsd": 633.11
+              }
+            ]
+          },
+          "pass": true
+        },
+        "fresh22_24": {
+          "agg": {
+            "trades": 113,
+            "wins": 30,
+            "losses": 83,
+            "winRate": 0.2655,
+            "totalReturnPct": 14.49,
+            "totalReturnUsd": 1449.14,
+            "expectancyUsd": 12.82,
+            "expectancyPct": 0.569,
+            "profitFactor": 1.2,
+            "maxDrawdownPct": 33.15,
+            "sharpe": 0.53,
+            "avgHoldingHours": 60.7,
+            "feesPaidUsd": 550.74,
+            "slippagePaidUsd": 550.74
+          },
+          "is": {
+            "trades": 77,
+            "wins": 16,
+            "losses": 61,
+            "winRate": 0.2078,
+            "totalReturnPct": -13.56,
+            "totalReturnUsd": -1356.1,
+            "expectancyUsd": -17.61,
+            "expectancyPct": -0.753,
+            "profitFactor": 0.75,
+            "maxDrawdownPct": 23.39,
+            "sharpe": -0.77,
+            "avgHoldingHours": 56.9,
+            "feesPaidUsd": 370.81,
+            "slippagePaidUsd": 370.81
+          },
+          "oos": {
+            "trades": 36,
+            "wins": 14,
+            "losses": 22,
+            "winRate": 0.3889,
+            "totalReturnPct": 28.05,
+            "totalReturnUsd": 2805.24,
+            "expectancyUsd": 77.92,
+            "expectancyPct": 3.396,
+            "profitFactor": 2.46,
+            "maxDrawdownPct": 11.01,
+            "sharpe": 1.32,
+            "avgHoldingHours": 68.8,
+            "feesPaidUsd": 179.93,
+            "slippagePaidUsd": 179.93
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ADAUSDT",
+            "top1NetUsd": 1980.09,
+            "top1SharePct": 136.6,
+            "exTop1NetUsd": -530.95,
+            "top3": [
+              {
+                "symbol": "ADAUSDT",
+                "trades": 10,
+                "netPnlUsd": 1980.09
+              },
+              {
+                "symbol": "XRPUSDT",
+                "trades": 11,
+                "netPnlUsd": 1218.56
+              },
+              {
+                "symbol": "FETUSDT",
+                "trades": 3,
+                "netPnlUsd": 734.05
+              }
+            ]
+          },
+          "pass": false
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 112,
+            "expPct": 0.271,
+            "pf": 1.11,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 1,
+            "expPct": 33.982,
+            "pf": 99,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 129,
+            "expPct": 0.662,
+            "pf": 1.23,
+            "positive": true
+          }
+        ],
+        "wfPassed": 3,
+        "allPassed": false
+      },
+      "expanded": {
+        "coins": 94,
+        "windowNote": "Up to 3000 4h bars (~500 recent days) per coin",
+        "agg": {
+          "trades": 648,
+          "wins": 210,
+          "losses": 438,
+          "winRate": 0.3241,
+          "totalReturnPct": 78.19,
+          "totalReturnUsd": 7818.99,
+          "expectancyUsd": 12.07,
+          "expectancyPct": 0.482,
+          "profitFactor": 1.18,
+          "maxDrawdownPct": 67.9,
+          "sharpe": 0.57,
+          "avgHoldingHours": 49.9,
+          "feesPaidUsd": 3197.51,
+          "slippagePaidUsd": 3197.52
+        },
+        "is": {
+          "trades": 407,
+          "wins": 119,
+          "losses": 288,
+          "winRate": 0.2924,
+          "totalReturnPct": -43.69,
+          "totalReturnUsd": -4368.96,
+          "expectancyUsd": -10.73,
+          "expectancyPct": -0.46,
+          "profitFactor": 0.85,
+          "maxDrawdownPct": 67.9,
+          "sharpe": -0.79,
+          "avgHoldingHours": 53.7,
+          "feesPaidUsd": 1992.21,
+          "slippagePaidUsd": 1992.21
+        },
+        "oos": {
+          "trades": 241,
+          "wins": 91,
+          "losses": 150,
+          "winRate": 0.3776,
+          "totalReturnPct": 121.88,
+          "totalReturnUsd": 12187.95,
+          "expectancyUsd": 50.57,
+          "expectancyPct": 2.075,
+          "profitFactor": 1.82,
+          "maxDrawdownPct": 22.35,
+          "sharpe": 1.76,
+          "avgHoldingHours": 43.4,
+          "feesPaidUsd": 1205.3,
+          "slippagePaidUsd": 1205.31
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 137,
+            "expPct": -1.061,
+            "pf": 0.66,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 250,
+            "expPct": -0.228,
+            "pf": 0.93,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 261,
+            "expPct": 1.973,
+            "pf": 1.76,
+            "positive": true
+          }
+        ],
+        "wfPassed": 1,
+        "conc": {
+          "uniqueCoins": 94,
+          "top1Symbol": "QNTUSDT",
+          "top1NetUsd": 4745.27,
+          "top1SharePct": 60.7,
+          "exTop1NetUsd": 3073.72,
+          "top3": [
+            {
+              "symbol": "QNTUSDT",
+              "trades": 13,
+              "netPnlUsd": 4745.27
+            },
+            {
+              "symbol": "ZECUSDT",
+              "trades": 5,
+              "netPnlUsd": 2494.62
+            },
+            {
+              "symbol": "PROMUSDT",
+              "trades": 4,
+              "netPnlUsd": 2110.93
+            }
+          ]
+        },
+        "byTier": {
+          "major": {
+            "trades": 65,
+            "expPct": 0.012,
+            "pf": 1.01,
+            "isTrades": 44,
+            "isExpPct": -1.042,
+            "oosTrades": 21,
+            "oosExpPct": 2.221,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 5,
+              "top1Symbol": "XRPUSDT",
+              "top1NetUsd": 921.56,
+              "top1SharePct": 4607.8,
+              "exTop1NetUsd": -901.56,
+              "top3": [
+                {
+                  "symbol": "XRPUSDT",
+                  "trades": 7,
+                  "netPnlUsd": 921.56
+                },
+                {
+                  "symbol": "BNBUSDT",
+                  "trades": 18,
+                  "netPnlUsd": 122.72
+                },
+                {
+                  "symbol": "ETHUSDT",
+                  "trades": 12,
+                  "netPnlUsd": -258.32
+                }
+              ]
+            }
+          },
+          "mid": {
+            "trades": 186,
+            "expPct": 1.889,
+            "pf": 1.74,
+            "isTrades": 117,
+            "isExpPct": -0.352,
+            "oosTrades": 69,
+            "oosExpPct": 5.691,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 27,
+              "top1Symbol": "QNTUSDT",
+              "top1NetUsd": 4745.27,
+              "top1SharePct": 55.3,
+              "exTop1NetUsd": 3832.7,
+              "top3": [
+                {
+                  "symbol": "QNTUSDT",
+                  "trades": 13,
+                  "netPnlUsd": 4745.27
+                },
+                {
+                  "symbol": "ZECUSDT",
+                  "trades": 5,
+                  "netPnlUsd": 2494.62
+                },
+                {
+                  "symbol": "ENAUSDT",
+                  "trades": 6,
+                  "netPnlUsd": 1229.36
+                }
+              ]
+            }
+          },
+          "low_cap": {
+            "trades": 397,
+            "expPct": -0.1,
+            "pf": 0.97,
+            "isTrades": 246,
+            "isExpPct": -0.408,
+            "oosTrades": 151,
+            "oosExpPct": 0.402,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 62,
+              "top1Symbol": "PROMUSDT",
+              "top1NetUsd": 2110.93,
+              "top1SharePct": null,
+              "exTop1NetUsd": -2889.91,
+              "top3": [
+                {
+                  "symbol": "PROMUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 2110.93
+                },
+                {
+                  "symbol": "NIGHTUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 1411.47
+                },
+                {
+                  "symbol": "NILUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 1299.36
+                }
+              ]
+            }
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "id": "mom_r10_fix1_vol150",
+      "label": "FIX 1: + breakout volume >= 1.5x 20-bar avg",
+      "smallSets": {
+        "primary": {
+          "agg": {
+            "trades": 64,
+            "wins": 18,
+            "losses": 46,
+            "winRate": 0.2813,
+            "totalReturnPct": 0.67,
+            "totalReturnUsd": 67.39,
+            "expectancyUsd": 1.05,
+            "expectancyPct": 0.058,
+            "profitFactor": 1.02,
+            "maxDrawdownPct": 13.99,
+            "sharpe": 0.05,
+            "avgHoldingHours": 45.4,
+            "feesPaidUsd": 309.91,
+            "slippagePaidUsd": 309.92
+          },
+          "is": {
+            "trades": 41,
+            "wins": 13,
+            "losses": 28,
+            "winRate": 0.3171,
+            "totalReturnPct": 8.46,
+            "totalReturnUsd": 845.61,
+            "expectancyUsd": 20.62,
+            "expectancyPct": 0.971,
+            "profitFactor": 1.36,
+            "maxDrawdownPct": 8.96,
+            "sharpe": 0.54,
+            "avgHoldingHours": 47,
+            "feesPaidUsd": 198.16,
+            "slippagePaidUsd": 198.16
+          },
+          "oos": {
+            "trades": 23,
+            "wins": 5,
+            "losses": 18,
+            "winRate": 0.2174,
+            "totalReturnPct": -7.78,
+            "totalReturnUsd": -778.22,
+            "expectancyUsd": -33.84,
+            "expectancyPct": -1.569,
+            "profitFactor": 0.59,
+            "maxDrawdownPct": 15.08,
+            "sharpe": -1.16,
+            "avgHoldingHours": 42.4,
+            "feesPaidUsd": 111.75,
+            "slippagePaidUsd": 111.75
+          },
+          "niTrades": 62,
+          "niExpPct": 0.241,
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "PNUTUSDT",
+            "top1NetUsd": 1136.18,
+            "top1SharePct": 1686,
+            "exTop1NetUsd": -1068.79,
+            "top3": [
+              {
+                "symbol": "PNUTUSDT",
+                "trades": 5,
+                "netPnlUsd": 1136.18
+              },
+              {
+                "symbol": "BMTUSDT",
+                "trades": 3,
+                "netPnlUsd": 741.37
+              },
+              {
+                "symbol": "MEMEUSDT",
+                "trades": 4,
+                "netPnlUsd": 15.01
+              }
+            ]
+          },
+          "pass": false
+        },
+        "oldHoldout": {
+          "agg": {
+            "trades": 57,
+            "wins": 17,
+            "losses": 40,
+            "winRate": 0.2982,
+            "totalReturnPct": 16.86,
+            "totalReturnUsd": 1686.49,
+            "expectancyUsd": 29.59,
+            "expectancyPct": 1.177,
+            "profitFactor": 1.37,
+            "maxDrawdownPct": 16.66,
+            "sharpe": 0.76,
+            "avgHoldingHours": 42.5,
+            "feesPaidUsd": 282.71,
+            "slippagePaidUsd": 282.72
+          },
+          "is": {
+            "trades": 41,
+            "wins": 10,
+            "losses": 31,
+            "winRate": 0.2439,
+            "totalReturnPct": -2.25,
+            "totalReturnUsd": -224.64,
+            "expectancyUsd": -5.48,
+            "expectancyPct": -0.237,
+            "profitFactor": 0.94,
+            "maxDrawdownPct": 16.66,
+            "sharpe": -0.14,
+            "avgHoldingHours": 46.1,
+            "feesPaidUsd": 200.95,
+            "slippagePaidUsd": 200.95
+          },
+          "oos": {
+            "trades": 16,
+            "wins": 7,
+            "losses": 9,
+            "winRate": 0.4375,
+            "totalReturnPct": 19.11,
+            "totalReturnUsd": 1911.13,
+            "expectancyUsd": 119.45,
+            "expectancyPct": 4.798,
+            "profitFactor": 2.91,
+            "maxDrawdownPct": 4.83,
+            "sharpe": 1.44,
+            "avgHoldingHours": 33,
+            "feesPaidUsd": 81.76,
+            "slippagePaidUsd": 81.76
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ZECUSDT",
+            "top1NetUsd": 2177.9,
+            "top1SharePct": 129.1,
+            "exTop1NetUsd": -491.41,
+            "top3": [
+              {
+                "symbol": "ZECUSDT",
+                "trades": 3,
+                "netPnlUsd": 2177.9
+              },
+              {
+                "symbol": "EULUSDT",
+                "trades": 2,
+                "netPnlUsd": 832.69
+              },
+              {
+                "symbol": "ZKCUSDT",
+                "trades": 3,
+                "netPnlUsd": 633.11
+              }
+            ]
+          },
+          "pass": false
+        },
+        "fresh22_24": {
+          "agg": {
+            "trades": 102,
+            "wins": 29,
+            "losses": 73,
+            "winRate": 0.2843,
+            "totalReturnPct": 19.68,
+            "totalReturnUsd": 1968.3,
+            "expectancyUsd": 19.3,
+            "expectancyPct": 0.834,
+            "profitFactor": 1.3,
+            "maxDrawdownPct": 28.74,
+            "sharpe": 0.72,
+            "avgHoldingHours": 60.6,
+            "feesPaidUsd": 496.6,
+            "slippagePaidUsd": 496.6
+          },
+          "is": {
+            "trades": 68,
+            "wins": 15,
+            "losses": 53,
+            "winRate": 0.2206,
+            "totalReturnPct": -10.28,
+            "totalReturnUsd": -1027.77,
+            "expectancyUsd": -15.11,
+            "expectancyPct": -0.659,
+            "profitFactor": 0.78,
+            "maxDrawdownPct": 20.69,
+            "sharpe": -0.62,
+            "avgHoldingHours": 55.4,
+            "feesPaidUsd": 326.49,
+            "slippagePaidUsd": 326.49
+          },
+          "oos": {
+            "trades": 34,
+            "wins": 14,
+            "losses": 20,
+            "winRate": 0.4118,
+            "totalReturnPct": 29.96,
+            "totalReturnUsd": 2996.08,
+            "expectancyUsd": 88.12,
+            "expectancyPct": 3.82,
+            "profitFactor": 2.74,
+            "maxDrawdownPct": 9.11,
+            "sharpe": 1.41,
+            "avgHoldingHours": 71.1,
+            "feesPaidUsd": 170.11,
+            "slippagePaidUsd": 170.11
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ADAUSDT",
+            "top1NetUsd": 2026.37,
+            "top1SharePct": 103,
+            "exTop1NetUsd": -58.07,
+            "top3": [
+              {
+                "symbol": "ADAUSDT",
+                "trades": 8,
+                "netPnlUsd": 2026.37
+              },
+              {
+                "symbol": "XRPUSDT",
+                "trades": 11,
+                "netPnlUsd": 1102.56
+              },
+              {
+                "symbol": "FETUSDT",
+                "trades": 3,
+                "netPnlUsd": 662.8
+              }
+            ]
+          },
+          "pass": false
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 101,
+            "expPct": 0.506,
+            "pf": 1.2,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 1,
+            "expPct": 33.982,
+            "pf": 99,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 121,
+            "expPct": 0.585,
+            "pf": 1.2,
+            "positive": true
+          }
+        ],
+        "wfPassed": 3,
+        "allPassed": false
+      },
+      "expanded": {
+        "coins": 94,
+        "windowNote": "Up to 3000 4h bars (~500 recent days) per coin",
+        "agg": {
+          "trades": 573,
+          "wins": 182,
+          "losses": 391,
+          "winRate": 0.3176,
+          "totalReturnPct": 76.45,
+          "totalReturnUsd": 7644.58,
+          "expectancyUsd": 13.34,
+          "expectancyPct": 0.525,
+          "profitFactor": 1.19,
+          "maxDrawdownPct": 63.32,
+          "sharpe": 0.6,
+          "avgHoldingHours": 48.6,
+          "feesPaidUsd": 2824.56,
+          "slippagePaidUsd": 2824.58
+        },
+        "is": {
+          "trades": 358,
+          "wins": 100,
+          "losses": 258,
+          "winRate": 0.2793,
+          "totalReturnPct": -46.86,
+          "totalReturnUsd": -4685.54,
+          "expectancyUsd": -13.09,
+          "expectancyPct": -0.568,
+          "profitFactor": 0.82,
+          "maxDrawdownPct": 56.39,
+          "sharpe": -0.96,
+          "avgHoldingHours": 51.8,
+          "feesPaidUsd": 1749.59,
+          "slippagePaidUsd": 1749.59
+        },
+        "oos": {
+          "trades": 215,
+          "wins": 82,
+          "losses": 133,
+          "winRate": 0.3814,
+          "totalReturnPct": 123.3,
+          "totalReturnUsd": 12330.11,
+          "expectancyUsd": 57.35,
+          "expectancyPct": 2.345,
+          "profitFactor": 1.91,
+          "maxDrawdownPct": 23.51,
+          "sharpe": 1.79,
+          "avgHoldingHours": 43.4,
+          "feesPaidUsd": 1074.98,
+          "slippagePaidUsd": 1074.99
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 118,
+            "expPct": -0.83,
+            "pf": 0.75,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 224,
+            "expPct": -0.407,
+            "pf": 0.87,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 231,
+            "expPct": 2.122,
+            "pf": 1.79,
+            "positive": true
+          }
+        ],
+        "wfPassed": 1,
+        "conc": {
+          "uniqueCoins": 94,
+          "top1Symbol": "QNTUSDT",
+          "top1NetUsd": 5075.72,
+          "top1SharePct": 66.4,
+          "exTop1NetUsd": 2568.86,
+          "top3": [
+            {
+              "symbol": "QNTUSDT",
+              "trades": 10,
+              "netPnlUsd": 5075.72
+            },
+            {
+              "symbol": "PROMUSDT",
+              "trades": 4,
+              "netPnlUsd": 2110.93
+            },
+            {
+              "symbol": "ZECUSDT",
+              "trades": 5,
+              "netPnlUsd": 2002.28
+            }
+          ]
+        },
+        "byTier": {
+          "major": {
+            "trades": 60,
+            "expPct": 0.234,
+            "pf": 1.13,
+            "isTrades": 40,
+            "isExpPct": -0.87,
+            "oosTrades": 20,
+            "oosExpPct": 2.443,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 5,
+              "top1Symbol": "XRPUSDT",
+              "top1NetUsd": 897.55,
+              "top1SharePct": 255.3,
+              "exTop1NetUsd": -545.96,
+              "top3": [
+                {
+                  "symbol": "XRPUSDT",
+                  "trades": 7,
+                  "netPnlUsd": 897.55
+                },
+                {
+                  "symbol": "BNBUSDT",
+                  "trades": 17,
+                  "netPnlUsd": 154.66
+                },
+                {
+                  "symbol": "BTCUSDT",
+                  "trades": 14,
+                  "netPnlUsd": -166.32
+                }
+              ]
+            }
+          },
+          "mid": {
+            "trades": 169,
+            "expPct": 1.7,
+            "pf": 1.64,
+            "isTrades": 101,
+            "isExpPct": -0.877,
+            "oosTrades": 68,
+            "oosExpPct": 5.528,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 27,
+              "top1Symbol": "QNTUSDT",
+              "top1NetUsd": 5075.72,
+              "top1SharePct": 72.9,
+              "exTop1NetUsd": 1882.88,
+              "top3": [
+                {
+                  "symbol": "QNTUSDT",
+                  "trades": 10,
+                  "netPnlUsd": 5075.72
+                },
+                {
+                  "symbol": "ZECUSDT",
+                  "trades": 5,
+                  "netPnlUsd": 2002.28
+                },
+                {
+                  "symbol": "ENAUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 929.2
+                }
+              ]
+            }
+          },
+          "low_cap": {
+            "trades": 344,
+            "expPct": -0.001,
+            "pf": 1.01,
+            "isTrades": 217,
+            "isExpPct": -0.368,
+            "oosTrades": 127,
+            "oosExpPct": 0.626,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 62,
+              "top1Symbol": "PROMUSDT",
+              "top1NetUsd": 2110.93,
+              "top1SharePct": 631.3,
+              "exTop1NetUsd": -1776.55,
+              "top3": [
+                {
+                  "symbol": "PROMUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 2110.93
+                },
+                {
+                  "symbol": "NIGHTUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 1379.87
+                },
+                {
+                  "symbol": "NILUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 1299.36
+                }
+              ]
+            }
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "id": "mom_r10_fix2_btc200",
+      "label": "FIX 2: + macro BTCUSDT > daily SMA200",
+      "smallSets": {
+        "primary": {
+          "agg": {
+            "trades": 25,
+            "wins": 7,
+            "losses": 18,
+            "winRate": 0.28,
+            "totalReturnPct": -7.02,
+            "totalReturnUsd": -701.52,
+            "expectancyUsd": -28.06,
+            "expectancyPct": -1.32,
+            "profitFactor": 0.64,
+            "maxDrawdownPct": 15.65,
+            "sharpe": -1.03,
+            "avgHoldingHours": 43.7,
+            "feesPaidUsd": 121.84,
+            "slippagePaidUsd": 121.84
+          },
+          "is": {
+            "trades": 0,
+            "wins": 0,
+            "losses": 0,
+            "winRate": 0,
+            "totalReturnPct": 0,
+            "totalReturnUsd": 0,
+            "expectancyUsd": 0,
+            "expectancyPct": 0,
+            "profitFactor": 0,
+            "maxDrawdownPct": 0,
+            "sharpe": 0,
+            "avgHoldingHours": 0,
+            "feesPaidUsd": 0,
+            "slippagePaidUsd": 0
+          },
+          "oos": {
+            "trades": 25,
+            "wins": 7,
+            "losses": 18,
+            "winRate": 0.28,
+            "totalReturnPct": -7.02,
+            "totalReturnUsd": -701.52,
+            "expectancyUsd": -28.06,
+            "expectancyPct": -1.32,
+            "profitFactor": 0.64,
+            "maxDrawdownPct": 15.65,
+            "sharpe": -1.03,
+            "avgHoldingHours": 43.7,
+            "feesPaidUsd": 121.84,
+            "slippagePaidUsd": 121.84
+          },
+          "niTrades": 23,
+          "niExpPct": -1.229,
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ETHUSDT",
+            "top1NetUsd": 273.08,
+            "top1SharePct": null,
+            "exTop1NetUsd": -974.6,
+            "top3": [
+              {
+                "symbol": "ETHUSDT",
+                "trades": 2,
+                "netPnlUsd": 273.08
+              },
+              {
+                "symbol": "BTCUSDT",
+                "trades": 3,
+                "netPnlUsd": 212.46
+              },
+              {
+                "symbol": "PNUTUSDT",
+                "trades": 2,
+                "netPnlUsd": 33.12
+              }
+            ]
+          },
+          "pass": false
+        },
+        "oldHoldout": {
+          "agg": {
+            "trades": 17,
+            "wins": 8,
+            "losses": 9,
+            "winRate": 0.4706,
+            "totalReturnPct": 19.67,
+            "totalReturnUsd": 1966.77,
+            "expectancyUsd": 115.69,
+            "expectancyPct": 4.653,
+            "profitFactor": 3.04,
+            "maxDrawdownPct": 3.66,
+            "sharpe": 1.49,
+            "avgHoldingHours": 30.8,
+            "feesPaidUsd": 86.98,
+            "slippagePaidUsd": 86.99
+          },
+          "is": {
+            "trades": 2,
+            "wins": 0,
+            "losses": 2,
+            "winRate": 0,
+            "totalReturnPct": -3.4,
+            "totalReturnUsd": -340.4,
+            "expectancyUsd": -170.2,
+            "expectancyPct": -6.808,
+            "profitFactor": 0,
+            "maxDrawdownPct": 3.4,
+            "sharpe": -7.84,
+            "avgHoldingHours": 4,
+            "feesPaidUsd": 9.67,
+            "slippagePaidUsd": 9.67
+          },
+          "oos": {
+            "trades": 15,
+            "wins": 8,
+            "losses": 7,
+            "winRate": 0.5333,
+            "totalReturnPct": 23.07,
+            "totalReturnUsd": 2307.16,
+            "expectancyUsd": 153.81,
+            "expectancyPct": 6.181,
+            "profitFactor": 4.71,
+            "maxDrawdownPct": 3.56,
+            "sharpe": 1.85,
+            "avgHoldingHours": 34.4,
+            "feesPaidUsd": 77.32,
+            "slippagePaidUsd": 77.32
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ZECUSDT",
+            "top1NetUsd": 849.23,
+            "top1SharePct": 43.2,
+            "exTop1NetUsd": 1117.54,
+            "top3": [
+              {
+                "symbol": "ZECUSDT",
+                "trades": 1,
+                "netPnlUsd": 849.23
+              },
+              {
+                "symbol": "ZKCUSDT",
+                "trades": 2,
+                "netPnlUsd": 727.35
+              },
+              {
+                "symbol": "AVAXUSDT",
+                "trades": 2,
+                "netPnlUsd": 479.48
+              }
+            ]
+          },
+          "pass": false
+        },
+        "fresh22_24": {
+          "agg": {
+            "trades": 103,
+            "wins": 29,
+            "losses": 74,
+            "winRate": 0.2816,
+            "totalReturnPct": 21.25,
+            "totalReturnUsd": 2125.23,
+            "expectancyUsd": 20.63,
+            "expectancyPct": 0.885,
+            "profitFactor": 1.33,
+            "maxDrawdownPct": 27.16,
+            "sharpe": 0.76,
+            "avgHoldingHours": 61.3,
+            "feesPaidUsd": 501.47,
+            "slippagePaidUsd": 501.47
+          },
+          "is": {
+            "trades": 77,
+            "wins": 16,
+            "losses": 61,
+            "winRate": 0.2078,
+            "totalReturnPct": -13.56,
+            "totalReturnUsd": -1356.1,
+            "expectancyUsd": -17.61,
+            "expectancyPct": -0.753,
+            "profitFactor": 0.75,
+            "maxDrawdownPct": 23.39,
+            "sharpe": -0.77,
+            "avgHoldingHours": 56.9,
+            "feesPaidUsd": 370.81,
+            "slippagePaidUsd": 370.81
+          },
+          "oos": {
+            "trades": 26,
+            "wins": 13,
+            "losses": 13,
+            "winRate": 0.5,
+            "totalReturnPct": 34.81,
+            "totalReturnUsd": 3481.33,
+            "expectancyUsd": 133.9,
+            "expectancyPct": 5.735,
+            "profitFactor": 4.4,
+            "maxDrawdownPct": 5.19,
+            "sharpe": 1.67,
+            "avgHoldingHours": 74.3,
+            "feesPaidUsd": 130.66,
+            "slippagePaidUsd": 130.66
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ADAUSDT",
+            "top1NetUsd": 1980.09,
+            "top1SharePct": 93.2,
+            "exTop1NetUsd": 145.14,
+            "top3": [
+              {
+                "symbol": "ADAUSDT",
+                "trades": 10,
+                "netPnlUsd": 1980.09
+              },
+              {
+                "symbol": "XRPUSDT",
+                "trades": 10,
+                "netPnlUsd": 1277.26
+              },
+              {
+                "symbol": "FETUSDT",
+                "trades": 3,
+                "netPnlUsd": 734.05
+              }
+            ]
+          },
+          "pass": false
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 102,
+            "expPct": 0.56,
+            "pf": 1.23,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 1,
+            "expPct": 33.982,
+            "pf": 99,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 42,
+            "expPct": 1.098,
+            "pf": 1.43,
+            "positive": true
+          }
+        ],
+        "wfPassed": 3,
+        "allPassed": false
+      },
+      "expanded": {
+        "coins": 94,
+        "windowNote": "Up to 3000 4h bars (~500 recent days) per coin",
+        "agg": {
+          "trades": 215,
+          "wins": 89,
+          "losses": 126,
+          "winRate": 0.414,
+          "totalReturnPct": 126.81,
+          "totalReturnUsd": 12680.9,
+          "expectancyUsd": 58.98,
+          "expectancyPct": 2.415,
+          "profitFactor": 1.98,
+          "maxDrawdownPct": 22.24,
+          "sharpe": 1.86,
+          "avgHoldingHours": 44.8,
+          "feesPaidUsd": 1073.91,
+          "slippagePaidUsd": 1073.92
+        },
+        "is": {
+          "trades": 34,
+          "wins": 10,
+          "losses": 24,
+          "winRate": 0.2941,
+          "totalReturnPct": -13.39,
+          "totalReturnUsd": -1339.06,
+          "expectancyUsd": -39.38,
+          "expectancyPct": -1.729,
+          "profitFactor": 0.47,
+          "maxDrawdownPct": 15.01,
+          "sharpe": -1.99,
+          "avgHoldingHours": 52.1,
+          "feesPaidUsd": 164.61,
+          "slippagePaidUsd": 164.61
+        },
+        "oos": {
+          "trades": 181,
+          "wins": 79,
+          "losses": 102,
+          "winRate": 0.4365,
+          "totalReturnPct": 140.2,
+          "totalReturnUsd": 14019.96,
+          "expectancyUsd": 77.46,
+          "expectancyPct": 3.193,
+          "profitFactor": 2.35,
+          "maxDrawdownPct": 20.92,
+          "sharpe": 2.09,
+          "avgHoldingHours": 43.4,
+          "feesPaidUsd": 909.29,
+          "slippagePaidUsd": 909.31
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 33,
+            "expPct": -1.627,
+            "pf": 0.49,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 0,
+            "expPct": 0,
+            "pf": 0,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 182,
+            "expPct": 3.147,
+            "pf": 2.32,
+            "positive": true
+          }
+        ],
+        "wfPassed": 1,
+        "conc": {
+          "uniqueCoins": 87,
+          "top1Symbol": "QNTUSDT",
+          "top1NetUsd": 5132.46,
+          "top1SharePct": 40.5,
+          "exTop1NetUsd": 7548.44,
+          "top3": [
+            {
+              "symbol": "QNTUSDT",
+              "trades": 6,
+              "netPnlUsd": 5132.46
+            },
+            {
+              "symbol": "NIGHTUSDT",
+              "trades": 3,
+              "netPnlUsd": 1391.33
+            },
+            {
+              "symbol": "ENAUSDT",
+              "trades": 1,
+              "netPnlUsd": 1218.35
+            }
+          ]
+        },
+        "byTier": {
+          "major": {
+            "trades": 21,
+            "expPct": 3.519,
+            "pf": 3.35,
+            "isTrades": 6,
+            "isExpPct": 2.658,
+            "oosTrades": 15,
+            "oosExpPct": 3.863,
+            "verdict": "PASS",
+            "conc": {
+              "uniqueCoins": 5,
+              "top1Symbol": "XRPUSDT",
+              "top1NetUsd": 827.93,
+              "top1SharePct": 44.8,
+              "exTop1NetUsd": 1019.56,
+              "top3": [
+                {
+                  "symbol": "XRPUSDT",
+                  "trades": 2,
+                  "netPnlUsd": 827.93
+                },
+                {
+                  "symbol": "BNBUSDT",
+                  "trades": 6,
+                  "netPnlUsd": 656.72
+                },
+                {
+                  "symbol": "BTCUSDT",
+                  "trades": 5,
+                  "netPnlUsd": 254.18
+                }
+              ]
+            }
+          },
+          "mid": {
+            "trades": 57,
+            "expPct": 6.646,
+            "pf": 3.96,
+            "isTrades": 10,
+            "isExpPct": -2.624,
+            "oosTrades": 47,
+            "oosExpPct": 8.619,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 25,
+              "top1Symbol": "QNTUSDT",
+              "top1NetUsd": 5132.46,
+              "top1SharePct": 56.6,
+              "exTop1NetUsd": 3939.78,
+              "top3": [
+                {
+                  "symbol": "QNTUSDT",
+                  "trades": 6,
+                  "netPnlUsd": 5132.46
+                },
+                {
+                  "symbol": "ENAUSDT",
+                  "trades": 1,
+                  "netPnlUsd": 1218.35
+                },
+                {
+                  "symbol": "ZECUSDT",
+                  "trades": 3,
+                  "netPnlUsd": 673.61
+                }
+              ]
+            }
+          },
+          "low_cap": {
+            "trades": 137,
+            "expPct": 0.485,
+            "pf": 1.19,
+            "isTrades": 18,
+            "isExpPct": -2.695,
+            "oosTrades": 119,
+            "oosExpPct": 0.965,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 57,
+              "top1Symbol": "NIGHTUSDT",
+              "top1NetUsd": 1391.33,
+              "top1SharePct": 79,
+              "exTop1NetUsd": 369.84,
+              "top3": [
+                {
+                  "symbol": "NIGHTUSDT",
+                  "trades": 3,
+                  "netPnlUsd": 1391.33
+                },
+                {
+                  "symbol": "DASHUSDT",
+                  "trades": 2,
+                  "netPnlUsd": 930.74
+                },
+                {
+                  "symbol": "ZKCUSDT",
+                  "trades": 2,
+                  "netPnlUsd": 727.35
+                }
+              ]
+            }
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "id": "mom_r10_fix3_ema50_200",
+      "label": "FIX 3: + EMA stack (close > EMA50 > EMA200)",
+      "smallSets": {
+        "primary": {
+          "agg": {
+            "trades": 53,
+            "wins": 11,
+            "losses": 42,
+            "winRate": 0.2075,
+            "totalReturnPct": -14.69,
+            "totalReturnUsd": -1469.1,
+            "expectancyUsd": -27.72,
+            "expectancyPct": -1.096,
+            "profitFactor": 0.63,
+            "maxDrawdownPct": 17.77,
+            "sharpe": -1.04,
+            "avgHoldingHours": 40.2,
+            "feesPaidUsd": 260.72,
+            "slippagePaidUsd": 260.72
+          },
+          "is": {
+            "trades": 31,
+            "wins": 5,
+            "losses": 26,
+            "winRate": 0.1613,
+            "totalReturnPct": -7.72,
+            "totalReturnUsd": -772.29,
+            "expectancyUsd": -24.91,
+            "expectancyPct": -0.914,
+            "profitFactor": 0.67,
+            "maxDrawdownPct": 17.77,
+            "sharpe": -0.58,
+            "avgHoldingHours": 37.3,
+            "feesPaidUsd": 152.3,
+            "slippagePaidUsd": 152.3
+          },
+          "oos": {
+            "trades": 22,
+            "wins": 6,
+            "losses": 16,
+            "winRate": 0.2727,
+            "totalReturnPct": -6.97,
+            "totalReturnUsd": -696.8,
+            "expectancyUsd": -31.67,
+            "expectancyPct": -1.353,
+            "profitFactor": 0.59,
+            "maxDrawdownPct": 12.84,
+            "sharpe": -1.08,
+            "avgHoldingHours": 44.2,
+            "feesPaidUsd": 108.41,
+            "slippagePaidUsd": 108.41
+          },
+          "niTrades": 49,
+          "niExpPct": -0.799,
+          "conc": {
+            "uniqueCoins": 11,
+            "top1Symbol": "BMTUSDT",
+            "top1NetUsd": 611.59,
+            "top1SharePct": null,
+            "exTop1NetUsd": -2080.69,
+            "top3": [
+              {
+                "symbol": "BMTUSDT",
+                "trades": 4,
+                "netPnlUsd": 611.59
+              },
+              {
+                "symbol": "BANKUSDT",
+                "trades": 3,
+                "netPnlUsd": 40.78
+              },
+              {
+                "symbol": "PNUTUSDT",
+                "trades": 2,
+                "netPnlUsd": 33.12
+              }
+            ]
+          },
+          "pass": false
+        },
+        "oldHoldout": {
+          "agg": {
+            "trades": 32,
+            "wins": 7,
+            "losses": 25,
+            "winRate": 0.2188,
+            "totalReturnPct": 17.82,
+            "totalReturnUsd": 1782.39,
+            "expectancyUsd": 55.7,
+            "expectancyPct": 2.235,
+            "profitFactor": 1.73,
+            "maxDrawdownPct": 6.69,
+            "sharpe": 0.93,
+            "avgHoldingHours": 39.6,
+            "feesPaidUsd": 161.06,
+            "slippagePaidUsd": 161.06
+          },
+          "is": {
+            "trades": 21,
+            "wins": 4,
+            "losses": 17,
+            "winRate": 0.1905,
+            "totalReturnPct": 5.8,
+            "totalReturnUsd": 579.86,
+            "expectancyUsd": 27.61,
+            "expectancyPct": 1.094,
+            "profitFactor": 1.35,
+            "maxDrawdownPct": 6.69,
+            "sharpe": 0.39,
+            "avgHoldingHours": 45,
+            "feesPaidUsd": 104.87,
+            "slippagePaidUsd": 104.87
+          },
+          "oos": {
+            "trades": 11,
+            "wins": 3,
+            "losses": 8,
+            "winRate": 0.2727,
+            "totalReturnPct": 12.03,
+            "totalReturnUsd": 1202.53,
+            "expectancyUsd": 109.32,
+            "expectancyPct": 4.412,
+            "profitFactor": 2.5,
+            "maxDrawdownPct": 3.63,
+            "sharpe": 0.96,
+            "avgHoldingHours": 29.5,
+            "feesPaidUsd": 56.19,
+            "slippagePaidUsd": 56.19
+          },
+          "conc": {
+            "uniqueCoins": 10,
+            "top1Symbol": "ZECUSDT",
+            "top1NetUsd": 2670.25,
+            "top1SharePct": 149.8,
+            "exTop1NetUsd": -887.86,
+            "top3": [
+              {
+                "symbol": "ZECUSDT",
+                "trades": 3,
+                "netPnlUsd": 2670.25
+              },
+              {
+                "symbol": "ZKCUSDT",
+                "trades": 2,
+                "netPnlUsd": 685.09
+              },
+              {
+                "symbol": "AVAXUSDT",
+                "trades": 4,
+                "netPnlUsd": 200.08
+              }
+            ]
+          },
+          "pass": true
+        },
+        "fresh22_24": {
+          "agg": {
+            "trades": 89,
+            "wins": 25,
+            "losses": 64,
+            "winRate": 0.2809,
+            "totalReturnPct": 16.69,
+            "totalReturnUsd": 1669.46,
+            "expectancyUsd": 18.76,
+            "expectancyPct": 0.821,
+            "profitFactor": 1.27,
+            "maxDrawdownPct": 27.21,
+            "sharpe": 0.64,
+            "avgHoldingHours": 61.2,
+            "feesPaidUsd": 430.84,
+            "slippagePaidUsd": 430.84
+          },
+          "is": {
+            "trades": 60,
+            "wins": 12,
+            "losses": 48,
+            "winRate": 0.2,
+            "totalReturnPct": -11.06,
+            "totalReturnUsd": -1106.21,
+            "expectancyUsd": -18.44,
+            "expectancyPct": -0.8,
+            "profitFactor": 0.77,
+            "maxDrawdownPct": 21.64,
+            "sharpe": -0.67,
+            "avgHoldingHours": 54.7,
+            "feesPaidUsd": 285.98,
+            "slippagePaidUsd": 285.98
+          },
+          "oos": {
+            "trades": 29,
+            "wins": 13,
+            "losses": 16,
+            "winRate": 0.4483,
+            "totalReturnPct": 27.76,
+            "totalReturnUsd": 2775.68,
+            "expectancyUsd": 95.71,
+            "expectancyPct": 4.175,
+            "profitFactor": 3,
+            "maxDrawdownPct": 6.32,
+            "sharpe": 1.39,
+            "avgHoldingHours": 74.5,
+            "feesPaidUsd": 144.86,
+            "slippagePaidUsd": 144.87
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ADAUSDT",
+            "top1NetUsd": 1922.61,
+            "top1SharePct": 115.2,
+            "exTop1NetUsd": -253.15,
+            "top3": [
+              {
+                "symbol": "ADAUSDT",
+                "trades": 7,
+                "netPnlUsd": 1922.61
+              },
+              {
+                "symbol": "XRPUSDT",
+                "trades": 9,
+                "netPnlUsd": 1162.07
+              },
+              {
+                "symbol": "FETUSDT",
+                "trades": 3,
+                "netPnlUsd": 581.78
+              }
+            ]
+          },
+          "pass": false
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 86,
+            "expPct": -0.347,
+            "pf": 0.89,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 3,
+            "expPct": 34.309,
+            "pf": 99,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 85,
+            "expPct": 0.158,
+            "pf": 1.05,
+            "positive": true
+          }
+        ],
+        "wfPassed": 2,
+        "allPassed": false
+      },
+      "expanded": {
+        "coins": 94,
+        "windowNote": "Up to 3000 4h bars (~500 recent days) per coin",
+        "agg": {
+          "trades": 434,
+          "wins": 117,
+          "losses": 317,
+          "winRate": 0.2696,
+          "totalReturnPct": -2.97,
+          "totalReturnUsd": -297.02,
+          "expectancyUsd": -0.68,
+          "expectancyPct": -0.027,
+          "profitFactor": 0.99,
+          "maxDrawdownPct": 77.26,
+          "sharpe": -0.03,
+          "avgHoldingHours": 48.8,
+          "feesPaidUsd": 2138.5,
+          "slippagePaidUsd": 2138.5
+        },
+        "is": {
+          "trades": 241,
+          "wins": 64,
+          "losses": 177,
+          "winRate": 0.2656,
+          "totalReturnPct": -43.05,
+          "totalReturnUsd": -4304.93,
+          "expectancyUsd": -17.86,
+          "expectancyPct": -0.759,
+          "profitFactor": 0.75,
+          "maxDrawdownPct": 77.26,
+          "sharpe": -1.4,
+          "avgHoldingHours": 54,
+          "feesPaidUsd": 1183.54,
+          "slippagePaidUsd": 1183.54
+        },
+        "oos": {
+          "trades": 193,
+          "wins": 53,
+          "losses": 140,
+          "winRate": 0.2746,
+          "totalReturnPct": 40.08,
+          "totalReturnUsd": 4007.91,
+          "expectancyUsd": 20.77,
+          "expectancyPct": 0.887,
+          "profitFactor": 1.28,
+          "maxDrawdownPct": 37.17,
+          "sharpe": 0.62,
+          "avgHoldingHours": 42.2,
+          "feesPaidUsd": 954.95,
+          "slippagePaidUsd": 954.96
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 72,
+            "expPct": -2.06,
+            "pf": 0.31,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 159,
+            "expPct": -0.263,
+            "pf": 0.93,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 203,
+            "expPct": 0.879,
+            "pf": 1.27,
+            "positive": true
+          }
+        ],
+        "wfPassed": 1,
+        "conc": {
+          "uniqueCoins": 91,
+          "top1Symbol": "QNTUSDT",
+          "top1NetUsd": 5501.47,
+          "top1SharePct": null,
+          "exTop1NetUsd": -5798.49,
+          "top3": [
+            {
+              "symbol": "QNTUSDT",
+              "trades": 6,
+              "netPnlUsd": 5501.47
+            },
+            {
+              "symbol": "ZECUSDT",
+              "trades": 5,
+              "netPnlUsd": 2494.62
+            },
+            {
+              "symbol": "NIGHTUSDT",
+              "trades": 3,
+              "netPnlUsd": 1539.29
+            }
+          ]
+        },
+        "byTier": {
+          "major": {
+            "trades": 52,
+            "expPct": -0.741,
+            "pf": 0.64,
+            "isTrades": 34,
+            "isExpPct": -1.458,
+            "oosTrades": 18,
+            "oosExpPct": 0.613,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 5,
+              "top1Symbol": "BNBUSDT",
+              "top1NetUsd": 300.97,
+              "top1SharePct": null,
+              "exTop1NetUsd": -1264.58,
+              "top3": [
+                {
+                  "symbol": "BNBUSDT",
+                  "trades": 14,
+                  "netPnlUsd": 300.97
+                },
+                {
+                  "symbol": "ETHUSDT",
+                  "trades": 10,
+                  "netPnlUsd": -266.98
+                },
+                {
+                  "symbol": "SOLUSDT",
+                  "trades": 9,
+                  "netPnlUsd": -320.35
+                }
+              ]
+            }
+          },
+          "mid": {
+            "trades": 122,
+            "expPct": 3.014,
+            "pf": 2.2,
+            "isTrades": 69,
+            "isExpPct": 0.746,
+            "oosTrades": 53,
+            "oosExpPct": 5.966,
+            "verdict": "PASS",
+            "conc": {
+              "uniqueCoins": 25,
+              "top1Symbol": "QNTUSDT",
+              "top1NetUsd": 5501.47,
+              "top1SharePct": 62.3,
+              "exTop1NetUsd": 3328.3,
+              "top3": [
+                {
+                  "symbol": "QNTUSDT",
+                  "trades": 6,
+                  "netPnlUsd": 5501.47
+                },
+                {
+                  "symbol": "ZECUSDT",
+                  "trades": 5,
+                  "netPnlUsd": 2494.62
+                },
+                {
+                  "symbol": "ENAUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 911.99
+                }
+              ]
+            }
+          },
+          "low_cap": {
+            "trades": 260,
+            "expPct": -1.311,
+            "pf": 0.62,
+            "isTrades": 138,
+            "isExpPct": -1.34,
+            "oosTrades": 122,
+            "oosExpPct": -1.278,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 61,
+              "top1Symbol": "NIGHTUSDT",
+              "top1NetUsd": 1539.29,
+              "top1SharePct": null,
+              "exTop1NetUsd": -9702.47,
+              "top3": [
+                {
+                  "symbol": "NIGHTUSDT",
+                  "trades": 3,
+                  "netPnlUsd": 1539.29
+                },
+                {
+                  "symbol": "NILUSDT",
+                  "trades": 3,
+                  "netPnlUsd": 1052.38
+                },
+                {
+                  "symbol": "ZKCUSDT",
+                  "trades": 2,
+                  "netPnlUsd": 685.09
+                }
+              ]
+            }
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "id": "mom_r10_fix4_tight25",
+      "label": "FIX 4: tighter consolidation (range <= 25% vs 35%)",
+      "smallSets": {
+        "primary": {
+          "agg": {
+            "trades": 48,
+            "wins": 14,
+            "losses": 34,
+            "winRate": 0.2917,
+            "totalReturnPct": -8.58,
+            "totalReturnUsd": -857.92,
+            "expectancyUsd": -17.87,
+            "expectancyPct": -0.74,
+            "profitFactor": 0.68,
+            "maxDrawdownPct": 15.99,
+            "sharpe": -1.06,
+            "avgHoldingHours": 54.1,
+            "feesPaidUsd": 238.14,
+            "slippagePaidUsd": 238.14
+          },
+          "is": {
+            "trades": 35,
+            "wins": 8,
+            "losses": 27,
+            "winRate": 0.2286,
+            "totalReturnPct": -15.55,
+            "totalReturnUsd": -1554.64,
+            "expectancyUsd": -44.42,
+            "expectancyPct": -1.811,
+            "profitFactor": 0.27,
+            "maxDrawdownPct": 15.99,
+            "sharpe": -3.13,
+            "avgHoldingHours": 52.6,
+            "feesPaidUsd": 172.38,
+            "slippagePaidUsd": 172.38
+          },
+          "oos": {
+            "trades": 13,
+            "wins": 6,
+            "losses": 7,
+            "winRate": 0.4615,
+            "totalReturnPct": 6.97,
+            "totalReturnUsd": 696.72,
+            "expectancyUsd": 53.59,
+            "expectancyPct": 2.144,
+            "profitFactor": 2.27,
+            "maxDrawdownPct": 3.57,
+            "sharpe": 1.15,
+            "avgHoldingHours": 58.2,
+            "feesPaidUsd": 65.76,
+            "slippagePaidUsd": 65.76
+          },
+          "niTrades": 47,
+          "niExpPct": -0.641,
+          "conc": {
+            "uniqueCoins": 10,
+            "top1Symbol": "LAYERUSDT",
+            "top1NetUsd": 318.22,
+            "top1SharePct": null,
+            "exTop1NetUsd": -1176.14,
+            "top3": [
+              {
+                "symbol": "LAYERUSDT",
+                "trades": 2,
+                "netPnlUsd": 318.22
+              },
+              {
+                "symbol": "MEMEUSDT",
+                "trades": 2,
+                "netPnlUsd": 210.04
+              },
+              {
+                "symbol": "PNUTUSDT",
+                "trades": 2,
+                "netPnlUsd": 45.38
+              }
+            ]
+          },
+          "pass": false
+        },
+        "oldHoldout": {
+          "agg": {
+            "trades": 38,
+            "wins": 14,
+            "losses": 24,
+            "winRate": 0.3684,
+            "totalReturnPct": 17.55,
+            "totalReturnUsd": 1754.65,
+            "expectancyUsd": 46.17,
+            "expectancyPct": 1.852,
+            "profitFactor": 1.74,
+            "maxDrawdownPct": 8.72,
+            "sharpe": 1.07,
+            "avgHoldingHours": 44.6,
+            "feesPaidUsd": 189.57,
+            "slippagePaidUsd": 189.57
+          },
+          "is": {
+            "trades": 27,
+            "wins": 8,
+            "losses": 19,
+            "winRate": 0.2963,
+            "totalReturnPct": -0.21,
+            "totalReturnUsd": -20.94,
+            "expectancyUsd": -0.78,
+            "expectancyPct": -0.024,
+            "profitFactor": 0.99,
+            "maxDrawdownPct": 8.72,
+            "sharpe": -0.01,
+            "avgHoldingHours": 47.9,
+            "feesPaidUsd": 132.74,
+            "slippagePaidUsd": 132.74
+          },
+          "oos": {
+            "trades": 11,
+            "wins": 6,
+            "losses": 5,
+            "winRate": 0.5455,
+            "totalReturnPct": 17.76,
+            "totalReturnUsd": 1775.59,
+            "expectancyUsd": 161.42,
+            "expectancyPct": 6.457,
+            "profitFactor": 5.95,
+            "maxDrawdownPct": 1.67,
+            "sharpe": 1.82,
+            "avgHoldingHours": 36.7,
+            "feesPaidUsd": 56.83,
+            "slippagePaidUsd": 56.83
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ZECUSDT",
+            "top1NetUsd": 849.23,
+            "top1SharePct": 48.4,
+            "exTop1NetUsd": 905.42,
+            "top3": [
+              {
+                "symbol": "ZECUSDT",
+                "trades": 1,
+                "netPnlUsd": 849.23
+              },
+              {
+                "symbol": "EULUSDT",
+                "trades": 2,
+                "netPnlUsd": 832.69
+              },
+              {
+                "symbol": "SUIUSDT",
+                "trades": 4,
+                "netPnlUsd": 825.1
+              }
+            ]
+          },
+          "pass": false
+        },
+        "fresh22_24": {
+          "agg": {
+            "trades": 61,
+            "wins": 15,
+            "losses": 46,
+            "winRate": 0.2459,
+            "totalReturnPct": 1.01,
+            "totalReturnUsd": 100.98,
+            "expectancyUsd": 1.66,
+            "expectancyPct": 0.065,
+            "profitFactor": 1.03,
+            "maxDrawdownPct": 24.38,
+            "sharpe": 0.05,
+            "avgHoldingHours": 51.8,
+            "feesPaidUsd": 305.09,
+            "slippagePaidUsd": 305.09
+          },
+          "is": {
+            "trades": 39,
+            "wins": 9,
+            "losses": 30,
+            "winRate": 0.2308,
+            "totalReturnPct": -2.31,
+            "totalReturnUsd": -231.2,
+            "expectancyUsd": -5.93,
+            "expectancyPct": -0.24,
+            "profitFactor": 0.9,
+            "maxDrawdownPct": 15.55,
+            "sharpe": -0.2,
+            "avgHoldingHours": 54.9,
+            "feesPaidUsd": 194.65,
+            "slippagePaidUsd": 194.65
+          },
+          "oos": {
+            "trades": 22,
+            "wins": 6,
+            "losses": 16,
+            "winRate": 0.2727,
+            "totalReturnPct": 3.32,
+            "totalReturnUsd": 332.18,
+            "expectancyUsd": 15.1,
+            "expectancyPct": 0.604,
+            "profitFactor": 1.22,
+            "maxDrawdownPct": 10.21,
+            "sharpe": 0.23,
+            "avgHoldingHours": 46.4,
+            "feesPaidUsd": 110.44,
+            "slippagePaidUsd": 110.44
+          },
+          "conc": {
+            "uniqueCoins": 11,
+            "top1Symbol": "ADAUSDT",
+            "top1NetUsd": 2079.77,
+            "top1SharePct": 2059.6,
+            "exTop1NetUsd": -1978.79,
+            "top3": [
+              {
+                "symbol": "ADAUSDT",
+                "trades": 7,
+                "netPnlUsd": 2079.77
+              },
+              {
+                "symbol": "OPUSDT",
+                "trades": 1,
+                "netPnlUsd": 178.87
+              },
+              {
+                "symbol": "LINKUSDT",
+                "trades": 7,
+                "netPnlUsd": 6.9
+              }
+            ]
+          },
+          "pass": false
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 58,
+            "expPct": -0.018,
+            "pf": 0.99,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 3,
+            "expPct": 1.665,
+            "pf": 1.84,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 86,
+            "expPct": 0.405,
+            "pf": 1.18,
+            "positive": true
+          }
+        ],
+        "wfPassed": 2,
+        "allPassed": false
+      },
+      "expanded": {
+        "coins": 94,
+        "windowNote": "Up to 3000 4h bars (~500 recent days) per coin",
+        "agg": {
+          "trades": 421,
+          "wins": 159,
+          "losses": 262,
+          "winRate": 0.3777,
+          "totalReturnPct": 71.95,
+          "totalReturnUsd": 7195.2,
+          "expectancyUsd": 17.09,
+          "expectancyPct": 0.664,
+          "profitFactor": 1.32,
+          "maxDrawdownPct": 49.77,
+          "sharpe": 1.36,
+          "avgHoldingHours": 53.2,
+          "feesPaidUsd": 2105.74,
+          "slippagePaidUsd": 2105.75
+        },
+        "is": {
+          "trades": 274,
+          "wins": 91,
+          "losses": 183,
+          "winRate": 0.3321,
+          "totalReturnPct": -22.19,
+          "totalReturnUsd": -2218.73,
+          "expectancyUsd": -8.1,
+          "expectancyPct": -0.352,
+          "profitFactor": 0.87,
+          "maxDrawdownPct": 49.77,
+          "sharpe": -0.81,
+          "avgHoldingHours": 56.7,
+          "feesPaidUsd": 1361.49,
+          "slippagePaidUsd": 1361.5
+        },
+        "oos": {
+          "trades": 147,
+          "wins": 68,
+          "losses": 79,
+          "winRate": 0.4626,
+          "totalReturnPct": 94.14,
+          "totalReturnUsd": 9413.93,
+          "expectancyUsd": 64.04,
+          "expectancyPct": 2.559,
+          "profitFactor": 2.61,
+          "maxDrawdownPct": 15.76,
+          "sharpe": 3.55,
+          "avgHoldingHours": 46.6,
+          "feesPaidUsd": 744.24,
+          "slippagePaidUsd": 744.26
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 86,
+            "expPct": -0.704,
+            "pf": 0.72,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 174,
+            "expPct": -0.274,
+            "pf": 0.9,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 161,
+            "expPct": 2.409,
+            "pf": 2.39,
+            "positive": true
+          }
+        ],
+        "wfPassed": 1,
+        "conc": {
+          "uniqueCoins": 89,
+          "top1Symbol": "DASHUSDT",
+          "top1NetUsd": 1095.36,
+          "top1SharePct": 15.2,
+          "exTop1NetUsd": 6099.84,
+          "top3": [
+            {
+              "symbol": "DASHUSDT",
+              "trades": 2,
+              "netPnlUsd": 1095.36
+            },
+            {
+              "symbol": "ENAUSDT",
+              "trades": 3,
+              "netPnlUsd": 1053.46
+            },
+            {
+              "symbol": "STXUSDT",
+              "trades": 4,
+              "netPnlUsd": 922.14
+            }
+          ]
+        },
+        "byTier": {
+          "major": {
+            "trades": 62,
+            "expPct": 0.166,
+            "pf": 1.09,
+            "isTrades": 43,
+            "isExpPct": -0.967,
+            "oosTrades": 19,
+            "oosExpPct": 2.73,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 5,
+              "top1Symbol": "XRPUSDT",
+              "top1NetUsd": 921.56,
+              "top1SharePct": 358.5,
+              "exTop1NetUsd": -664.52,
+              "top3": [
+                {
+                  "symbol": "XRPUSDT",
+                  "trades": 7,
+                  "netPnlUsd": 921.56
+                },
+                {
+                  "symbol": "BNBUSDT",
+                  "trades": 18,
+                  "netPnlUsd": 122.72
+                },
+                {
+                  "symbol": "BTCUSDT",
+                  "trades": 15,
+                  "netPnlUsd": -213.85
+                }
+              ]
+            }
+          },
+          "mid": {
+            "trades": 126,
+            "expPct": 0.775,
+            "pf": 1.4,
+            "isTrades": 80,
+            "isExpPct": -0.891,
+            "oosTrades": 46,
+            "oosExpPct": 3.673,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 26,
+              "top1Symbol": "ENAUSDT",
+              "top1NetUsd": 1053.46,
+              "top1SharePct": 42.2,
+              "exTop1NetUsd": 1444.14,
+              "top3": [
+                {
+                  "symbol": "ENAUSDT",
+                  "trades": 3,
+                  "netPnlUsd": 1053.46
+                },
+                {
+                  "symbol": "ZECUSDT",
+                  "trades": 1,
+                  "netPnlUsd": 849.23
+                },
+                {
+                  "symbol": "SUIUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 825.1
+                }
+              ]
+            }
+          },
+          "low_cap": {
+            "trades": 233,
+            "expPct": 0.737,
+            "pf": 1.33,
+            "isTrades": 151,
+            "isExpPct": 0.109,
+            "oosTrades": 82,
+            "oosExpPct": 1.894,
+            "verdict": "PASS",
+            "conc": {
+              "uniqueCoins": 58,
+              "top1Symbol": "DASHUSDT",
+              "top1NetUsd": 1095.36,
+              "top1SharePct": 24.7,
+              "exTop1NetUsd": 3345.2,
+              "top3": [
+                {
+                  "symbol": "DASHUSDT",
+                  "trades": 2,
+                  "netPnlUsd": 1095.36
+                },
+                {
+                  "symbol": "STXUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 922.14
+                },
+                {
+                  "symbol": "EULUSDT",
+                  "trades": 2,
+                  "netPnlUsd": 832.69
+                }
+              ]
+            }
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "id": "mom_r10_fix5_trail20",
+      "label": "FIX 5: tighter trailing stop (2.0x ATR vs 3.0x)",
+      "smallSets": {
+        "primary": {
+          "agg": {
+            "trades": 82,
+            "wins": 24,
+            "losses": 58,
+            "winRate": 0.2927,
+            "totalReturnPct": 0,
+            "totalReturnUsd": 0.35,
+            "expectancyUsd": 0,
+            "expectancyPct": 0.112,
+            "profitFactor": 1,
+            "maxDrawdownPct": 12.51,
+            "sharpe": 0.14,
+            "avgHoldingHours": 22.4,
+            "feesPaidUsd": 399.61,
+            "slippagePaidUsd": 399.61
+          },
+          "is": {
+            "trades": 53,
+            "wins": 13,
+            "losses": 40,
+            "winRate": 0.2453,
+            "totalReturnPct": 2.02,
+            "totalReturnUsd": 202.24,
+            "expectancyUsd": 3.82,
+            "expectancyPct": 0.383,
+            "profitFactor": 1.08,
+            "maxDrawdownPct": 12.51,
+            "sharpe": 0.33,
+            "avgHoldingHours": 21.5,
+            "feesPaidUsd": 257.25,
+            "slippagePaidUsd": 257.25
+          },
+          "oos": {
+            "trades": 29,
+            "wins": 11,
+            "losses": 18,
+            "winRate": 0.3793,
+            "totalReturnPct": -2.02,
+            "totalReturnUsd": -201.89,
+            "expectancyUsd": -6.96,
+            "expectancyPct": -0.383,
+            "profitFactor": 0.87,
+            "maxDrawdownPct": 9.38,
+            "sharpe": -0.39,
+            "avgHoldingHours": 24,
+            "feesPaidUsd": 142.36,
+            "slippagePaidUsd": 142.36
+          },
+          "niTrades": 77,
+          "niExpPct": 0.371,
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "BMTUSDT",
+            "top1NetUsd": 924.92,
+            "top1SharePct": 264262.9,
+            "exTop1NetUsd": -924.57,
+            "top3": [
+              {
+                "symbol": "BMTUSDT",
+                "trades": 4,
+                "netPnlUsd": 924.92
+              },
+              {
+                "symbol": "PNUTUSDT",
+                "trades": 5,
+                "netPnlUsd": 586.59
+              },
+              {
+                "symbol": "MEMEUSDT",
+                "trades": 4,
+                "netPnlUsd": 359.65
+              }
+            ]
+          },
+          "pass": false
+        },
+        "oldHoldout": {
+          "agg": {
+            "trades": 67,
+            "wins": 30,
+            "losses": 37,
+            "winRate": 0.4478,
+            "totalReturnPct": 7.26,
+            "totalReturnUsd": 726.44,
+            "expectancyUsd": 10.84,
+            "expectancyPct": 0.466,
+            "profitFactor": 1.21,
+            "maxDrawdownPct": 9.45,
+            "sharpe": 0.57,
+            "avgHoldingHours": 21.1,
+            "feesPaidUsd": 332.01,
+            "slippagePaidUsd": 332.01
+          },
+          "is": {
+            "trades": 48,
+            "wins": 16,
+            "losses": 32,
+            "winRate": 0.3333,
+            "totalReturnPct": -10.88,
+            "totalReturnUsd": -1088.31,
+            "expectancyUsd": -22.67,
+            "expectancyPct": -0.865,
+            "profitFactor": 0.65,
+            "maxDrawdownPct": 11.12,
+            "sharpe": -0.98,
+            "avgHoldingHours": 21.2,
+            "feesPaidUsd": 235.16,
+            "slippagePaidUsd": 235.16
+          },
+          "oos": {
+            "trades": 19,
+            "wins": 14,
+            "losses": 5,
+            "winRate": 0.7368,
+            "totalReturnPct": 18.15,
+            "totalReturnUsd": 1814.75,
+            "expectancyUsd": 95.51,
+            "expectancyPct": 3.829,
+            "profitFactor": 6.2,
+            "maxDrawdownPct": 1.34,
+            "sharpe": 2.39,
+            "avgHoldingHours": 21.1,
+            "feesPaidUsd": 96.84,
+            "slippagePaidUsd": 96.84
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ZECUSDT",
+            "top1NetUsd": 912.59,
+            "top1SharePct": 125.6,
+            "exTop1NetUsd": -186.15,
+            "top3": [
+              {
+                "symbol": "ZECUSDT",
+                "trades": 4,
+                "netPnlUsd": 912.59
+              },
+              {
+                "symbol": "SUIUSDT",
+                "trades": 8,
+                "netPnlUsd": 498.49
+              },
+              {
+                "symbol": "RESOLVUSDT",
+                "trades": 4,
+                "netPnlUsd": 302.11
+              }
+            ]
+          },
+          "pass": false
+        },
+        "fresh22_24": {
+          "agg": {
+            "trades": 125,
+            "wins": 44,
+            "losses": 81,
+            "winRate": 0.352,
+            "totalReturnPct": -3.95,
+            "totalReturnUsd": -395.44,
+            "expectancyUsd": -3.16,
+            "expectancyPct": -0.159,
+            "profitFactor": 0.93,
+            "maxDrawdownPct": 28.42,
+            "sharpe": -0.34,
+            "avgHoldingHours": 30.4,
+            "feesPaidUsd": 607.19,
+            "slippagePaidUsd": 607.19
+          },
+          "is": {
+            "trades": 87,
+            "wins": 28,
+            "losses": 59,
+            "winRate": 0.3218,
+            "totalReturnPct": -8.04,
+            "totalReturnUsd": -804.25,
+            "expectancyUsd": -9.24,
+            "expectancyPct": -0.43,
+            "profitFactor": 0.81,
+            "maxDrawdownPct": 21.85,
+            "sharpe": -0.72,
+            "avgHoldingHours": 30.7,
+            "feesPaidUsd": 419.65,
+            "slippagePaidUsd": 419.65
+          },
+          "oos": {
+            "trades": 38,
+            "wins": 16,
+            "losses": 22,
+            "winRate": 0.4211,
+            "totalReturnPct": 4.09,
+            "totalReturnUsd": 408.81,
+            "expectancyUsd": 10.76,
+            "expectancyPct": 0.46,
+            "profitFactor": 1.32,
+            "maxDrawdownPct": 8.02,
+            "sharpe": 0.63,
+            "avgHoldingHours": 29.7,
+            "feesPaidUsd": 187.54,
+            "slippagePaidUsd": 187.54
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ADAUSDT",
+            "top1NetUsd": 948.57,
+            "top1SharePct": null,
+            "exTop1NetUsd": -1344.01,
+            "top3": [
+              {
+                "symbol": "ADAUSDT",
+                "trades": 13,
+                "netPnlUsd": 948.57
+              },
+              {
+                "symbol": "DOTUSDT",
+                "trades": 12,
+                "netPnlUsd": 305.23
+              },
+              {
+                "symbol": "XRPUSDT",
+                "trades": 11,
+                "netPnlUsd": 225.42
+              }
+            ]
+          },
+          "pass": false
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 124,
+            "expPct": -0.125,
+            "pf": 0.94,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 1,
+            "expPct": -4.355,
+            "pf": 0,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 149,
+            "expPct": 0.271,
+            "pf": 1.1,
+            "positive": true
+          }
+        ],
+        "wfPassed": 1,
+        "allPassed": false
+      },
+      "expanded": {
+        "coins": 94,
+        "windowNote": "Up to 3000 4h bars (~500 recent days) per coin",
+        "agg": {
+          "trades": 756,
+          "wins": 270,
+          "losses": 486,
+          "winRate": 0.3571,
+          "totalReturnPct": 20.92,
+          "totalReturnUsd": 2092.07,
+          "expectancyUsd": 2.77,
+          "expectancyPct": 0.09,
+          "profitFactor": 1.06,
+          "maxDrawdownPct": 79.71,
+          "sharpe": 0.22,
+          "avgHoldingHours": 24.3,
+          "feesPaidUsd": 3727.03,
+          "slippagePaidUsd": 3727.04
+        },
+        "is": {
+          "trades": 484,
+          "wins": 152,
+          "losses": 332,
+          "winRate": 0.314,
+          "totalReturnPct": -65.37,
+          "totalReturnUsd": -6537.23,
+          "expectancyUsd": -13.51,
+          "expectancyPct": -0.564,
+          "profitFactor": 0.73,
+          "maxDrawdownPct": 74.81,
+          "sharpe": -1.6,
+          "avgHoldingHours": 24.8,
+          "feesPaidUsd": 2372.26,
+          "slippagePaidUsd": 2372.26
+        },
+        "oos": {
+          "trades": 272,
+          "wins": 118,
+          "losses": 154,
+          "winRate": 0.4338,
+          "totalReturnPct": 86.29,
+          "totalReturnUsd": 8629.3,
+          "expectancyUsd": 31.73,
+          "expectancyPct": 1.253,
+          "profitFactor": 1.68,
+          "maxDrawdownPct": 17.41,
+          "sharpe": 2.54,
+          "avgHoldingHours": 23.3,
+          "feesPaidUsd": 1354.77,
+          "slippagePaidUsd": 1354.78
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 164,
+            "expPct": -0.281,
+            "pf": 0.87,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 300,
+            "expPct": -0.818,
+            "pf": 0.63,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 292,
+            "expPct": 1.231,
+            "pf": 1.65,
+            "positive": true
+          }
+        ],
+        "wfPassed": 1,
+        "conc": {
+          "uniqueCoins": 94,
+          "top1Symbol": "DASHUSDT",
+          "top1NetUsd": 1501.06,
+          "top1SharePct": 71.7,
+          "exTop1NetUsd": 591.01,
+          "top3": [
+            {
+              "symbol": "DASHUSDT",
+              "trades": 5,
+              "netPnlUsd": 1501.06
+            },
+            {
+              "symbol": "ENAUSDT",
+              "trades": 7,
+              "netPnlUsd": 1194.76
+            },
+            {
+              "symbol": "RENDERUSDT",
+              "trades": 8,
+              "netPnlUsd": 1068.17
+            }
+          ]
+        },
+        "byTier": {
+          "major": {
+            "trades": 83,
+            "expPct": -0.368,
+            "pf": 0.74,
+            "isTrades": 56,
+            "isExpPct": -0.688,
+            "oosTrades": 27,
+            "oosExpPct": 0.294,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 5,
+              "top1Symbol": "XRPUSDT",
+              "top1NetUsd": 270.99,
+              "top1SharePct": null,
+              "exTop1NetUsd": -1035.35,
+              "top3": [
+                {
+                  "symbol": "XRPUSDT",
+                  "trades": 9,
+                  "netPnlUsd": 270.99
+                },
+                {
+                  "symbol": "BNBUSDT",
+                  "trades": 24,
+                  "netPnlUsd": -51.83
+                },
+                {
+                  "symbol": "SOLUSDT",
+                  "trades": 15,
+                  "netPnlUsd": -304.55
+                }
+              ]
+            }
+          },
+          "mid": {
+            "trades": 220,
+            "expPct": 0.476,
+            "pf": 1.29,
+            "isTrades": 143,
+            "isExpPct": -0.758,
+            "oosTrades": 77,
+            "oosExpPct": 2.769,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 27,
+              "top1Symbol": "ENAUSDT",
+              "top1NetUsd": 1194.76,
+              "top1SharePct": 43.9,
+              "exTop1NetUsd": 1528.7,
+              "top3": [
+                {
+                  "symbol": "ENAUSDT",
+                  "trades": 7,
+                  "netPnlUsd": 1194.76
+                },
+                {
+                  "symbol": "BMTUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 924.92
+                },
+                {
+                  "symbol": "ZECUSDT",
+                  "trades": 6,
+                  "netPnlUsd": 849.1
+                }
+              ]
+            }
+          },
+          "low_cap": {
+            "trades": 453,
+            "expPct": -0.014,
+            "pf": 1.01,
+            "isTrades": 285,
+            "isExpPct": -0.442,
+            "oosTrades": 168,
+            "oosExpPct": 0.712,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 62,
+              "top1Symbol": "DASHUSDT",
+              "top1NetUsd": 1501.06,
+              "top1SharePct": 1128.9,
+              "exTop1NetUsd": -1368.09,
+              "top3": [
+                {
+                  "symbol": "DASHUSDT",
+                  "trades": 5,
+                  "netPnlUsd": 1501.06
+                },
+                {
+                  "symbol": "RENDERUSDT",
+                  "trades": 8,
+                  "netPnlUsd": 1068.17
+                },
+                {
+                  "symbol": "XECUSDT",
+                  "trades": 8,
+                  "netPnlUsd": 977.48
+                }
+              ]
+            }
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "id": "mom_r10_fix6_exit20",
+      "label": "FIX 6: faster channel exit (20-bar low vs 40-bar)",
+      "smallSets": {
+        "primary": {
+          "agg": {
+            "trades": 71,
+            "wins": 20,
+            "losses": 51,
+            "winRate": 0.2817,
+            "totalReturnPct": -2.7,
+            "totalReturnUsd": -270.24,
+            "expectancyUsd": -3.81,
+            "expectancyPct": -0.12,
+            "profitFactor": 0.94,
+            "maxDrawdownPct": 15.07,
+            "sharpe": -0.1,
+            "avgHoldingHours": 44.3,
+            "feesPaidUsd": 344.28,
+            "slippagePaidUsd": 344.28
+          },
+          "is": {
+            "trades": 46,
+            "wins": 13,
+            "losses": 33,
+            "winRate": 0.2826,
+            "totalReturnPct": 4.31,
+            "totalReturnUsd": 431.28,
+            "expectancyUsd": 9.38,
+            "expectancyPct": 0.532,
+            "profitFactor": 1.15,
+            "maxDrawdownPct": 10.24,
+            "sharpe": 0.32,
+            "avgHoldingHours": 44.7,
+            "feesPaidUsd": 222.44,
+            "slippagePaidUsd": 222.44
+          },
+          "oos": {
+            "trades": 25,
+            "wins": 7,
+            "losses": 18,
+            "winRate": 0.28,
+            "totalReturnPct": -7.02,
+            "totalReturnUsd": -701.52,
+            "expectancyUsd": -28.06,
+            "expectancyPct": -1.32,
+            "profitFactor": 0.64,
+            "maxDrawdownPct": 15.65,
+            "sharpe": -1.03,
+            "avgHoldingHours": 43.7,
+            "feesPaidUsd": 121.84,
+            "slippagePaidUsd": 121.84
+          },
+          "niTrades": 67,
+          "niExpPct": 0.148,
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "PNUTUSDT",
+            "top1NetUsd": 1268.26,
+            "top1SharePct": null,
+            "exTop1NetUsd": -1538.5,
+            "top3": [
+              {
+                "symbol": "PNUTUSDT",
+                "trades": 5,
+                "netPnlUsd": 1268.26
+              },
+              {
+                "symbol": "BMTUSDT",
+                "trades": 4,
+                "netPnlUsd": 611.59
+              },
+              {
+                "symbol": "LAYERUSDT",
+                "trades": 4,
+                "netPnlUsd": 79.56
+              }
+            ]
+          },
+          "pass": false
+        },
+        "oldHoldout": {
+          "agg": {
+            "trades": 58,
+            "wins": 18,
+            "losses": 40,
+            "winRate": 0.3103,
+            "totalReturnPct": 23.69,
+            "totalReturnUsd": 2369.3,
+            "expectancyUsd": 40.85,
+            "expectancyPct": 1.628,
+            "profitFactor": 1.54,
+            "maxDrawdownPct": 12.71,
+            "sharpe": 1.02,
+            "avgHoldingHours": 42.3,
+            "feesPaidUsd": 288.61,
+            "slippagePaidUsd": 288.61
+          },
+          "is": {
+            "trades": 42,
+            "wins": 10,
+            "losses": 32,
+            "winRate": 0.2381,
+            "totalReturnPct": 1.77,
+            "totalReturnUsd": 177.36,
+            "expectancyUsd": 4.22,
+            "expectancyPct": 0.15,
+            "profitFactor": 1.05,
+            "maxDrawdownPct": 12.71,
+            "sharpe": 0.08,
+            "avgHoldingHours": 45.4,
+            "feesPaidUsd": 206.4,
+            "slippagePaidUsd": 206.4
+          },
+          "oos": {
+            "trades": 16,
+            "wins": 8,
+            "losses": 8,
+            "winRate": 0.5,
+            "totalReturnPct": 21.92,
+            "totalReturnUsd": 2191.94,
+            "expectancyUsd": 137,
+            "expectancyPct": 5.507,
+            "profitFactor": 3.97,
+            "maxDrawdownPct": 3.6,
+            "sharpe": 1.72,
+            "avgHoldingHours": 34.3,
+            "feesPaidUsd": 82.21,
+            "slippagePaidUsd": 82.21
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ZECUSDT",
+            "top1NetUsd": 2670.25,
+            "top1SharePct": 112.7,
+            "exTop1NetUsd": -300.95,
+            "top3": [
+              {
+                "symbol": "ZECUSDT",
+                "trades": 3,
+                "netPnlUsd": 2670.25
+              },
+              {
+                "symbol": "EULUSDT",
+                "trades": 2,
+                "netPnlUsd": 832.69
+              },
+              {
+                "symbol": "ZKCUSDT",
+                "trades": 3,
+                "netPnlUsd": 633.11
+              }
+            ]
+          },
+          "pass": true
+        },
+        "fresh22_24": {
+          "agg": {
+            "trades": 113,
+            "wins": 30,
+            "losses": 83,
+            "winRate": 0.2655,
+            "totalReturnPct": 14.49,
+            "totalReturnUsd": 1449.14,
+            "expectancyUsd": 12.82,
+            "expectancyPct": 0.569,
+            "profitFactor": 1.2,
+            "maxDrawdownPct": 33.15,
+            "sharpe": 0.53,
+            "avgHoldingHours": 60.7,
+            "feesPaidUsd": 550.74,
+            "slippagePaidUsd": 550.74
+          },
+          "is": {
+            "trades": 77,
+            "wins": 16,
+            "losses": 61,
+            "winRate": 0.2078,
+            "totalReturnPct": -13.56,
+            "totalReturnUsd": -1356.1,
+            "expectancyUsd": -17.61,
+            "expectancyPct": -0.753,
+            "profitFactor": 0.75,
+            "maxDrawdownPct": 23.39,
+            "sharpe": -0.77,
+            "avgHoldingHours": 56.9,
+            "feesPaidUsd": 370.81,
+            "slippagePaidUsd": 370.81
+          },
+          "oos": {
+            "trades": 36,
+            "wins": 14,
+            "losses": 22,
+            "winRate": 0.3889,
+            "totalReturnPct": 28.05,
+            "totalReturnUsd": 2805.24,
+            "expectancyUsd": 77.92,
+            "expectancyPct": 3.396,
+            "profitFactor": 2.46,
+            "maxDrawdownPct": 11.01,
+            "sharpe": 1.32,
+            "avgHoldingHours": 68.8,
+            "feesPaidUsd": 179.93,
+            "slippagePaidUsd": 179.93
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ADAUSDT",
+            "top1NetUsd": 1980.09,
+            "top1SharePct": 136.6,
+            "exTop1NetUsd": -530.95,
+            "top3": [
+              {
+                "symbol": "ADAUSDT",
+                "trades": 10,
+                "netPnlUsd": 1980.09
+              },
+              {
+                "symbol": "XRPUSDT",
+                "trades": 11,
+                "netPnlUsd": 1218.56
+              },
+              {
+                "symbol": "FETUSDT",
+                "trades": 3,
+                "netPnlUsd": 734.05
+              }
+            ]
+          },
+          "pass": false
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 112,
+            "expPct": 0.271,
+            "pf": 1.11,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 1,
+            "expPct": 33.982,
+            "pf": 99,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 129,
+            "expPct": 0.666,
+            "pf": 1.23,
+            "positive": true
+          }
+        ],
+        "wfPassed": 3,
+        "allPassed": false
+      },
+      "expanded": {
+        "coins": 94,
+        "windowNote": "Up to 3000 4h bars (~500 recent days) per coin",
+        "agg": {
+          "trades": 648,
+          "wins": 210,
+          "losses": 438,
+          "winRate": 0.3241,
+          "totalReturnPct": 78.81,
+          "totalReturnUsd": 7880.84,
+          "expectancyUsd": 12.16,
+          "expectancyPct": 0.486,
+          "profitFactor": 1.18,
+          "maxDrawdownPct": 67.53,
+          "sharpe": 0.58,
+          "avgHoldingHours": 49.9,
+          "feesPaidUsd": 3197.57,
+          "slippagePaidUsd": 3197.58
+        },
+        "is": {
+          "trades": 407,
+          "wins": 119,
+          "losses": 288,
+          "winRate": 0.2924,
+          "totalReturnPct": -43.07,
+          "totalReturnUsd": -4307.11,
+          "expectancyUsd": -10.58,
+          "expectancyPct": -0.454,
+          "profitFactor": 0.85,
+          "maxDrawdownPct": 67.53,
+          "sharpe": -0.78,
+          "avgHoldingHours": 53.7,
+          "feesPaidUsd": 1992.27,
+          "slippagePaidUsd": 1992.27
+        },
+        "oos": {
+          "trades": 241,
+          "wins": 91,
+          "losses": 150,
+          "winRate": 0.3776,
+          "totalReturnPct": 121.88,
+          "totalReturnUsd": 12187.95,
+          "expectancyUsd": 50.57,
+          "expectancyPct": 2.075,
+          "profitFactor": 1.82,
+          "maxDrawdownPct": 22.35,
+          "sharpe": 1.76,
+          "avgHoldingHours": 43.4,
+          "feesPaidUsd": 1205.3,
+          "slippagePaidUsd": 1205.31
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 137,
+            "expPct": -1.049,
+            "pf": 0.66,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 250,
+            "expPct": -0.224,
+            "pf": 0.93,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 261,
+            "expPct": 1.973,
+            "pf": 1.76,
+            "positive": true
+          }
+        ],
+        "wfPassed": 1,
+        "conc": {
+          "uniqueCoins": 94,
+          "top1Symbol": "QNTUSDT",
+          "top1NetUsd": 4745.27,
+          "top1SharePct": 60.2,
+          "exTop1NetUsd": 3135.57,
+          "top3": [
+            {
+              "symbol": "QNTUSDT",
+              "trades": 13,
+              "netPnlUsd": 4745.27
+            },
+            {
+              "symbol": "ZECUSDT",
+              "trades": 5,
+              "netPnlUsd": 2494.62
+            },
+            {
+              "symbol": "PROMUSDT",
+              "trades": 4,
+              "netPnlUsd": 2110.93
+            }
+          ]
+        },
+        "byTier": {
+          "major": {
+            "trades": 65,
+            "expPct": 0.012,
+            "pf": 1.01,
+            "isTrades": 44,
+            "isExpPct": -1.042,
+            "oosTrades": 21,
+            "oosExpPct": 2.221,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 5,
+              "top1Symbol": "XRPUSDT",
+              "top1NetUsd": 921.56,
+              "top1SharePct": 4607.8,
+              "exTop1NetUsd": -901.56,
+              "top3": [
+                {
+                  "symbol": "XRPUSDT",
+                  "trades": 7,
+                  "netPnlUsd": 921.56
+                },
+                {
+                  "symbol": "BNBUSDT",
+                  "trades": 18,
+                  "netPnlUsd": 122.72
+                },
+                {
+                  "symbol": "ETHUSDT",
+                  "trades": 12,
+                  "netPnlUsd": -258.32
+                }
+              ]
+            }
+          },
+          "mid": {
+            "trades": 186,
+            "expPct": 1.892,
+            "pf": 1.75,
+            "isTrades": 117,
+            "isExpPct": -0.348,
+            "oosTrades": 69,
+            "oosExpPct": 5.691,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 27,
+              "top1Symbol": "QNTUSDT",
+              "top1NetUsd": 4745.27,
+              "top1SharePct": 55.2,
+              "exTop1NetUsd": 3844.01,
+              "top3": [
+                {
+                  "symbol": "QNTUSDT",
+                  "trades": 13,
+                  "netPnlUsd": 4745.27
+                },
+                {
+                  "symbol": "ZECUSDT",
+                  "trades": 5,
+                  "netPnlUsd": 2494.62
+                },
+                {
+                  "symbol": "ENAUSDT",
+                  "trades": 6,
+                  "netPnlUsd": 1229.36
+                }
+              ]
+            }
+          },
+          "low_cap": {
+            "trades": 397,
+            "expPct": -0.094,
+            "pf": 0.98,
+            "isTrades": 246,
+            "isExpPct": -0.399,
+            "oosTrades": 151,
+            "oosExpPct": 0.402,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 62,
+              "top1Symbol": "PROMUSDT",
+              "top1NetUsd": 2110.93,
+              "top1SharePct": null,
+              "exTop1NetUsd": -2839.36,
+              "top3": [
+                {
+                  "symbol": "PROMUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 2110.93
+                },
+                {
+                  "symbol": "NIGHTUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 1411.47
+                },
+                {
+                  "symbol": "NILUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 1299.36
+                }
+              ]
+            }
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "id": "mom_r10_fix7_strongbar",
+      "label": "FIX 7: + strong breakout bar (bull body>=50%, close top 25%)",
+      "smallSets": {
+        "primary": {
+          "agg": {
+            "trades": 54,
+            "wins": 12,
+            "losses": 42,
+            "winRate": 0.2222,
+            "totalReturnPct": -2.61,
+            "totalReturnUsd": -261.09,
+            "expectancyUsd": -4.84,
+            "expectancyPct": -0.119,
+            "profitFactor": 0.94,
+            "maxDrawdownPct": 12.29,
+            "sharpe": -0.08,
+            "avgHoldingHours": 43.3,
+            "feesPaidUsd": 269.64,
+            "slippagePaidUsd": 269.64
+          },
+          "is": {
+            "trades": 35,
+            "wins": 7,
+            "losses": 28,
+            "winRate": 0.2,
+            "totalReturnPct": -0.26,
+            "totalReturnUsd": -25.94,
+            "expectancyUsd": -0.74,
+            "expectancyPct": 0.086,
+            "profitFactor": 0.99,
+            "maxDrawdownPct": 12.29,
+            "sharpe": 0.04,
+            "avgHoldingHours": 41.1,
+            "feesPaidUsd": 174.78,
+            "slippagePaidUsd": 174.78
+          },
+          "oos": {
+            "trades": 19,
+            "wins": 5,
+            "losses": 14,
+            "winRate": 0.2632,
+            "totalReturnPct": -2.35,
+            "totalReturnUsd": -235.15,
+            "expectancyUsd": -12.38,
+            "expectancyPct": -0.495,
+            "profitFactor": 0.84,
+            "maxDrawdownPct": 11.42,
+            "sharpe": -0.32,
+            "avgHoldingHours": 47.4,
+            "feesPaidUsd": 94.86,
+            "slippagePaidUsd": 94.86
+          },
+          "niTrades": 50,
+          "niExpPct": 0.283,
+          "conc": {
+            "uniqueCoins": 11,
+            "top1Symbol": "PNUTUSDT",
+            "top1NetUsd": 1133.84,
+            "top1SharePct": null,
+            "exTop1NetUsd": -1394.93,
+            "top3": [
+              {
+                "symbol": "PNUTUSDT",
+                "trades": 4,
+                "netPnlUsd": 1133.84
+              },
+              {
+                "symbol": "BMTUSDT",
+                "trades": 4,
+                "netPnlUsd": 611.59
+              },
+              {
+                "symbol": "MEMEUSDT",
+                "trades": 3,
+                "netPnlUsd": 67.46
+              }
+            ]
+          },
+          "pass": false
+        },
+        "oldHoldout": {
+          "agg": {
+            "trades": 46,
+            "wins": 15,
+            "losses": 31,
+            "winRate": 0.3261,
+            "totalReturnPct": 18.66,
+            "totalReturnUsd": 1866.13,
+            "expectancyUsd": 40.57,
+            "expectancyPct": 1.61,
+            "profitFactor": 1.52,
+            "maxDrawdownPct": 10.46,
+            "sharpe": 0.88,
+            "avgHoldingHours": 41.7,
+            "feesPaidUsd": 228.92,
+            "slippagePaidUsd": 228.93
+          },
+          "is": {
+            "trades": 32,
+            "wins": 9,
+            "losses": 23,
+            "winRate": 0.2813,
+            "totalReturnPct": 7.54,
+            "totalReturnUsd": 754.36,
+            "expectancyUsd": 23.57,
+            "expectancyPct": 0.924,
+            "profitFactor": 1.27,
+            "maxDrawdownPct": 10.46,
+            "sharpe": 0.4,
+            "avgHoldingHours": 45.1,
+            "feesPaidUsd": 157.74,
+            "slippagePaidUsd": 157.74
+          },
+          "oos": {
+            "trades": 14,
+            "wins": 6,
+            "losses": 8,
+            "winRate": 0.4286,
+            "totalReturnPct": 11.12,
+            "totalReturnUsd": 1111.78,
+            "expectancyUsd": 79.41,
+            "expectancyPct": 3.177,
+            "profitFactor": 2.49,
+            "maxDrawdownPct": 3.66,
+            "sharpe": 1.06,
+            "avgHoldingHours": 34,
+            "feesPaidUsd": 71.18,
+            "slippagePaidUsd": 71.18
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ZECUSDT",
+            "top1NetUsd": 2670.25,
+            "top1SharePct": 143.1,
+            "exTop1NetUsd": -804.12,
+            "top3": [
+              {
+                "symbol": "ZECUSDT",
+                "trades": 3,
+                "netPnlUsd": 2670.25
+              },
+              {
+                "symbol": "EULUSDT",
+                "trades": 2,
+                "netPnlUsd": 832.69
+              },
+              {
+                "symbol": "SUIUSDT",
+                "trades": 6,
+                "netPnlUsd": 395.99
+              }
+            ]
+          },
+          "pass": true
+        },
+        "fresh22_24": {
+          "agg": {
+            "trades": 88,
+            "wins": 22,
+            "losses": 66,
+            "winRate": 0.25,
+            "totalReturnPct": 2.81,
+            "totalReturnUsd": 281.17,
+            "expectancyUsd": 3.2,
+            "expectancyPct": 0.15,
+            "profitFactor": 1.05,
+            "maxDrawdownPct": 28.2,
+            "sharpe": 0.15,
+            "avgHoldingHours": 60.5,
+            "feesPaidUsd": 426.41,
+            "slippagePaidUsd": 426.41
+          },
+          "is": {
+            "trades": 61,
+            "wins": 11,
+            "losses": 50,
+            "winRate": 0.1803,
+            "totalReturnPct": -9.87,
+            "totalReturnUsd": -986.76,
+            "expectancyUsd": -16.18,
+            "expectancyPct": -0.776,
+            "profitFactor": 0.76,
+            "maxDrawdownPct": 20.17,
+            "sharpe": -0.77,
+            "avgHoldingHours": 57.4,
+            "feesPaidUsd": 292.96,
+            "slippagePaidUsd": 292.96
+          },
+          "oos": {
+            "trades": 27,
+            "wins": 11,
+            "losses": 16,
+            "winRate": 0.4074,
+            "totalReturnPct": 12.68,
+            "totalReturnUsd": 1267.93,
+            "expectancyUsd": 46.96,
+            "expectancyPct": 2.244,
+            "profitFactor": 1.86,
+            "maxDrawdownPct": 9.06,
+            "sharpe": 0.98,
+            "avgHoldingHours": 67.4,
+            "feesPaidUsd": 133.45,
+            "slippagePaidUsd": 133.45
+          },
+          "conc": {
+            "uniqueCoins": 12,
+            "top1Symbol": "ADAUSDT",
+            "top1NetUsd": 1726.9,
+            "top1SharePct": 614.2,
+            "exTop1NetUsd": -1445.73,
+            "top3": [
+              {
+                "symbol": "ADAUSDT",
+                "trades": 10,
+                "netPnlUsd": 1726.9
+              },
+              {
+                "symbol": "FETUSDT",
+                "trades": 2,
+                "netPnlUsd": 940.62
+              },
+              {
+                "symbol": "DOTUSDT",
+                "trades": 7,
+                "netPnlUsd": 269.37
+              }
+            ]
+          },
+          "pass": false
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 82,
+            "expPct": -0.453,
+            "pf": 0.86,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 6,
+            "expPct": 8.392,
+            "pf": 7.79,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 100,
+            "expPct": 0.676,
+            "pf": 1.21,
+            "positive": true
+          }
+        ],
+        "wfPassed": 2,
+        "allPassed": false
+      },
+      "expanded": {
+        "coins": 94,
+        "windowNote": "Up to 3000 4h bars (~500 recent days) per coin",
+        "agg": {
+          "trades": 485,
+          "wins": 157,
+          "losses": 328,
+          "winRate": 0.3237,
+          "totalReturnPct": 91.94,
+          "totalReturnUsd": 9193.66,
+          "expectancyUsd": 18.96,
+          "expectancyPct": 0.808,
+          "profitFactor": 1.28,
+          "maxDrawdownPct": 37.18,
+          "sharpe": 0.88,
+          "avgHoldingHours": 50.4,
+          "feesPaidUsd": 2412.34,
+          "slippagePaidUsd": 2412.35
+        },
+        "is": {
+          "trades": 302,
+          "wins": 92,
+          "losses": 210,
+          "winRate": 0.3046,
+          "totalReturnPct": -2.03,
+          "totalReturnUsd": -202.64,
+          "expectancyUsd": -0.67,
+          "expectancyPct": 0.012,
+          "profitFactor": 0.99,
+          "maxDrawdownPct": 37.18,
+          "sharpe": 0.02,
+          "avgHoldingHours": 55.5,
+          "feesPaidUsd": 1492.56,
+          "slippagePaidUsd": 1492.56
+        },
+        "oos": {
+          "trades": 183,
+          "wins": 65,
+          "losses": 118,
+          "winRate": 0.3552,
+          "totalReturnPct": 93.96,
+          "totalReturnUsd": 9396.3,
+          "expectancyUsd": 51.35,
+          "expectancyPct": 2.121,
+          "profitFactor": 1.86,
+          "maxDrawdownPct": 19.1,
+          "sharpe": 1.46,
+          "avgHoldingHours": 41.9,
+          "feesPaidUsd": 919.78,
+          "slippagePaidUsd": 919.79
+        },
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 105,
+            "expPct": -0.659,
+            "pf": 0.79,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 183,
+            "expPct": 0.253,
+            "pf": 1.06,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 197,
+            "expPct": 2.105,
+            "pf": 1.83,
+            "positive": true
+          }
+        ],
+        "wfPassed": 2,
+        "conc": {
+          "uniqueCoins": 91,
+          "top1Symbol": "QNTUSDT",
+          "top1NetUsd": 4633.84,
+          "top1SharePct": 50.4,
+          "exTop1NetUsd": 4559.82,
+          "top3": [
+            {
+              "symbol": "QNTUSDT",
+              "trades": 10,
+              "netPnlUsd": 4633.84
+            },
+            {
+              "symbol": "ZECUSDT",
+              "trades": 4,
+              "netPnlUsd": 2584.43
+            },
+            {
+              "symbol": "PROMUSDT",
+              "trades": 2,
+              "netPnlUsd": 2387.64
+            }
+          ]
+        },
+        "byTier": {
+          "major": {
+            "trades": 53,
+            "expPct": -0.048,
+            "pf": 0.98,
+            "isTrades": 34,
+            "isExpPct": -0.985,
+            "oosTrades": 19,
+            "oosExpPct": 1.629,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 5,
+              "top1Symbol": "XRPUSDT",
+              "top1NetUsd": 764.35,
+              "top1SharePct": null,
+              "exTop1NetUsd": -827.64,
+              "top3": [
+                {
+                  "symbol": "XRPUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 764.35
+                },
+                {
+                  "symbol": "BNBUSDT",
+                  "trades": 14,
+                  "netPnlUsd": 183.88
+                },
+                {
+                  "symbol": "ETHUSDT",
+                  "trades": 11,
+                  "netPnlUsd": -263.65
+                }
+              ]
+            }
+          },
+          "mid": {
+            "trades": 146,
+            "expPct": 2.481,
+            "pf": 1.98,
+            "isTrades": 91,
+            "isExpPct": -0.465,
+            "oosTrades": 55,
+            "oosExpPct": 7.355,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 27,
+              "top1Symbol": "QNTUSDT",
+              "top1NetUsd": 4633.84,
+              "top1SharePct": 52.8,
+              "exTop1NetUsd": 4144.83,
+              "top3": [
+                {
+                  "symbol": "QNTUSDT",
+                  "trades": 10,
+                  "netPnlUsd": 4633.84
+                },
+                {
+                  "symbol": "ZECUSDT",
+                  "trades": 4,
+                  "netPnlUsd": 2584.43
+                },
+                {
+                  "symbol": "ENAUSDT",
+                  "trades": 5,
+                  "netPnlUsd": 1372.43
+                }
+              ]
+            }
+          },
+          "low_cap": {
+            "trades": 286,
+            "expPct": 0.113,
+            "pf": 1.02,
+            "isTrades": 177,
+            "isExpPct": 0.449,
+            "oosTrades": 109,
+            "oosExpPct": -0.434,
+            "verdict": "FAIL",
+            "conc": {
+              "uniqueCoins": 59,
+              "top1Symbol": "PROMUSDT",
+              "top1NetUsd": 2387.64,
+              "top1SharePct": 499.2,
+              "exTop1NetUsd": -1909.36,
+              "top3": [
+                {
+                  "symbol": "PROMUSDT",
+                  "trades": 2,
+                  "netPnlUsd": 2387.64
+                },
+                {
+                  "symbol": "NILUSDT",
+                  "trades": 2,
+                  "netPnlUsd": 1210.07
+                },
+                {
+                  "symbol": "EULUSDT",
+                  "trades": 2,
+                  "netPnlUsd": 832.69
+                }
+              ]
+            }
+          }
+        },
+        "verdict": "PASS"
+      }
+    }
+  ]
+}

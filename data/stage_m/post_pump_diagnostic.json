@@ -1,0 +1,1448 @@
+{
+  "stage": "Stage M — Post-Pump Continuation Diagnostic (DIAGNOSTIC ONLY)",
+  "runAt": "2026-12-24T06:07:35.749Z",
+  "sourceFiles": [
+    "data/stage_l/pump_candidates_15m.ndjson.gz",
+    "data/stage_l/stage_l_results.json"
+  ],
+  "zeroDownloads": true,
+  "totalPumps": 2718,
+  "horizonVerification": {
+    "stageL_15m_median": 0.685,
+    "stageL_1h_median": 0.023,
+    "stageL_2h_median": 0.848,
+    "recomputed_15m_median": 0.685,
+    "recomputed_1h_median": 0.023,
+    "recomputed_2h_median": 0.848,
+    "belongsToHorizon": "next_2h (+8 x 15m bars = P+8 close vs P close)"
+  },
+  "horizons": {
+    "next_15m": {
+      "overall": {
+        "n": 2718,
+        "meanPct": 1.482,
+        "medianPct": 0.685,
+        "pctNegative": 46,
+        "pctGt5Pct": 29.7,
+        "totalSumPct": 4028.82,
+        "top1SharePct": 2.4,
+        "top5SharePct": 9.1,
+        "top10SharePct": 16.4,
+        "exTop10MeanPct": 1.244,
+        "exTop10MedianPct": 0.645,
+        "netMeanAfter040Pct": 1.082,
+        "netMedianAfter040Pct": 0.285,
+        "top10Pumps": [
+          {
+            "symbol": "XNYUSDT",
+            "date": "2025-12-04",
+            "retPct": 96.73
+          },
+          {
+            "symbol": "LSKUSDT",
+            "date": "2026-09-13",
+            "retPct": 75.94
+          },
+          {
+            "symbol": "UAIUSDT",
+            "date": "2025-11-06",
+            "retPct": 70.73
+          },
+          {
+            "symbol": "MMTUSDT",
+            "date": "2025-11-04",
+            "retPct": 62.4
+          },
+          {
+            "symbol": "NKNUSDT",
+            "date": "2021-05-19",
+            "retPct": 61.65
+          },
+          {
+            "symbol": "STBLUSDT",
+            "date": "2026-10-15",
+            "retPct": 61.49
+          },
+          {
+            "symbol": "ALPACAUSDT",
+            "date": "2025-04-30",
+            "retPct": 60.42
+          },
+          {
+            "symbol": "UNFIUSDT",
+            "date": "2022-06-07",
+            "retPct": 59
+          },
+          {
+            "symbol": "ALPACAUSDT",
+            "date": "2025-04-24",
+            "retPct": 58.02
+          },
+          {
+            "symbol": "VELVETUSDT",
+            "date": "2026-08-24",
+            "retPct": 54.77
+          }
+        ]
+      },
+      "byTier": {
+        "major": {
+          "n": 11,
+          "meanPct": 2.625,
+          "medianPct": 4.061,
+          "pctNegative": 18.2,
+          "pctGt5Pct": 36.4,
+          "totalSumPct": 28.87,
+          "top1SharePct": 44.3,
+          "top5SharePct": 139.2,
+          "top10SharePct": 149.1,
+          "exTop10MeanPct": -14.162,
+          "exTop10MedianPct": -14.162,
+          "netMeanAfter040Pct": 2.225,
+          "netMedianAfter040Pct": 3.661,
+          "top10Pumps": [
+            {
+              "symbol": "XRPUSDT",
+              "date": "2023-07-13",
+              "retPct": 12.79
+            },
+            {
+              "symbol": "DOGEUSDT",
+              "date": "2021-04-16",
+              "retPct": 8.25
+            },
+            {
+              "symbol": "1000PEPEUSDT",
+              "date": "2025-10-10",
+              "retPct": 7.28
+            },
+            {
+              "symbol": "UNIUSDT",
+              "date": "2025-10-10",
+              "retPct": 7.28
+            },
+            {
+              "symbol": "LINKUSDT",
+              "date": "2025-10-10",
+              "retPct": 4.59
+            },
+            {
+              "symbol": "1000SHIBUSDT",
+              "date": "2025-10-10",
+              "retPct": 4.06
+            },
+            {
+              "symbol": "ADAUSDT",
+              "date": "2025-10-10",
+              "retPct": 3.6
+            },
+            {
+              "symbol": "XRPUSDT",
+              "date": "2025-10-10",
+              "retPct": 1.73
+            },
+            {
+              "symbol": "LTCUSDT",
+              "date": "2025-10-10",
+              "retPct": 1.51
+            },
+            {
+              "symbol": "BTCUSDT",
+              "date": "2020-03-13",
+              "retPct": -8.07
+            }
+          ]
+        },
+        "mid": {
+          "n": 377,
+          "meanPct": 1.071,
+          "medianPct": 0.735,
+          "pctNegative": 45.1,
+          "pctGt5Pct": 28.9,
+          "totalSumPct": 403.58,
+          "top1SharePct": 10.1,
+          "top5SharePct": 46.1,
+          "top10SharePct": 79.7,
+          "exTop10MeanPct": 0.223,
+          "exTop10MedianPct": 0.439,
+          "netMeanAfter040Pct": 0.671,
+          "netMedianAfter040Pct": 0.335,
+          "top10Pumps": [
+            {
+              "symbol": "AINUSDT",
+              "date": "2025-10-10",
+              "retPct": 40.75
+            },
+            {
+              "symbol": "BLUAIUSDT",
+              "date": "2026-01-23",
+              "retPct": 40.17
+            },
+            {
+              "symbol": "ICNTUSDT",
+              "date": "2025-10-10",
+              "retPct": 39.68
+            },
+            {
+              "symbol": "OMUSDT",
+              "date": "2025-04-13",
+              "retPct": 34.84
+            },
+            {
+              "symbol": "PIPPINUSDT",
+              "date": "2025-10-25",
+              "retPct": 30.7
+            },
+            {
+              "symbol": "OMUSDT",
+              "date": "2025-10-10",
+              "retPct": 30.47
+            },
+            {
+              "symbol": "MAVUSDT",
+              "date": "2025-10-10",
+              "retPct": 29.72
+            },
+            {
+              "symbol": "PIPPINUSDT",
+              "date": "2025-10-25",
+              "retPct": 26.96
+            },
+            {
+              "symbol": "ZEREBROUSDT",
+              "date": "2025-10-11",
+              "retPct": 24.83
+            },
+            {
+              "symbol": "FUNUSDT",
+              "date": "2025-10-10",
+              "retPct": 23.57
+            }
+          ]
+        },
+        "low_cap": {
+          "n": 2330,
+          "meanPct": 1.544,
+          "medianPct": 0.647,
+          "pctNegative": 46.3,
+          "pctGt5Pct": 29.7,
+          "totalSumPct": 3596.37,
+          "top1SharePct": 2.7,
+          "top5SharePct": 10.2,
+          "top10SharePct": 18.4,
+          "exTop10MeanPct": 1.265,
+          "exTop10MedianPct": 0.615,
+          "netMeanAfter040Pct": 1.144,
+          "netMedianAfter040Pct": 0.247,
+          "top10Pumps": [
+            {
+              "symbol": "XNYUSDT",
+              "date": "2025-12-04",
+              "retPct": 96.73
+            },
+            {
+              "symbol": "LSKUSDT",
+              "date": "2026-09-13",
+              "retPct": 75.94
+            },
+            {
+              "symbol": "UAIUSDT",
+              "date": "2025-11-06",
+              "retPct": 70.73
+            },
+            {
+              "symbol": "MMTUSDT",
+              "date": "2025-11-04",
+              "retPct": 62.4
+            },
+            {
+              "symbol": "NKNUSDT",
+              "date": "2021-05-19",
+              "retPct": 61.65
+            },
+            {
+              "symbol": "STBLUSDT",
+              "date": "2026-10-15",
+              "retPct": 61.49
+            },
+            {
+              "symbol": "ALPACAUSDT",
+              "date": "2025-04-30",
+              "retPct": 60.42
+            },
+            {
+              "symbol": "UNFIUSDT",
+              "date": "2022-06-07",
+              "retPct": 59
+            },
+            {
+              "symbol": "ALPACAUSDT",
+              "date": "2025-04-24",
+              "retPct": 58.02
+            },
+            {
+              "symbol": "VELVETUSDT",
+              "date": "2026-08-24",
+              "retPct": 54.77
+            }
+          ]
+        }
+      },
+      "byRegime": {
+        "trending": {
+          "n": 1216,
+          "meanPct": 1.115,
+          "medianPct": 0.393,
+          "pctNegative": 48,
+          "pctGt5Pct": 27.8,
+          "totalSumPct": 1356.26,
+          "top1SharePct": 5.6,
+          "top5SharePct": 22.7,
+          "top10SharePct": 40.2,
+          "exTop10MeanPct": 0.673,
+          "exTop10MedianPct": 0.339,
+          "netMeanAfter040Pct": 0.715,
+          "netMedianAfter040Pct": -0.007,
+          "top10Pumps": [
+            {
+              "symbol": "LSKUSDT",
+              "date": "2026-09-13",
+              "retPct": 75.94
+            },
+            {
+              "symbol": "ALPACAUSDT",
+              "date": "2025-04-30",
+              "retPct": 60.42
+            },
+            {
+              "symbol": "UNFIUSDT",
+              "date": "2022-06-07",
+              "retPct": 59
+            },
+            {
+              "symbol": "ALPACAUSDT",
+              "date": "2025-04-24",
+              "retPct": 58.02
+            },
+            {
+              "symbol": "VELVETUSDT",
+              "date": "2026-08-24",
+              "retPct": 54.77
+            },
+            {
+              "symbol": "HIFIUSDT",
+              "date": "2025-09-12",
+              "retPct": 54.27
+            },
+            {
+              "symbol": "ARIAUSDT",
+              "date": "2026-04-14",
+              "retPct": 53.81
+            },
+            {
+              "symbol": "IRYSUSDT",
+              "date": "2026-10-23",
+              "retPct": 48.09
+            },
+            {
+              "symbol": "BULLAUSDT",
+              "date": "2026-11-27",
+              "retPct": 41.22
+            },
+            {
+              "symbol": "LABUSDT",
+              "date": "2026-06-02",
+              "retPct": 39.16
+            }
+          ]
+        },
+        "ranging": {
+          "n": 1502,
+          "meanPct": 1.779,
+          "medianPct": 0.959,
+          "pctNegative": 44.4,
+          "pctGt5Pct": 31.2,
+          "totalSumPct": 2672.56,
+          "top1SharePct": 3.6,
+          "top5SharePct": 13.2,
+          "top10SharePct": 21.3,
+          "exTop10MeanPct": 1.41,
+          "exTop10MedianPct": 0.89,
+          "netMeanAfter040Pct": 1.379,
+          "netMedianAfter040Pct": 0.559,
+          "top10Pumps": [
+            {
+              "symbol": "XNYUSDT",
+              "date": "2025-12-04",
+              "retPct": 96.73
+            },
+            {
+              "symbol": "UAIUSDT",
+              "date": "2025-11-06",
+              "retPct": 70.73
+            },
+            {
+              "symbol": "MMTUSDT",
+              "date": "2025-11-04",
+              "retPct": 62.4
+            },
+            {
+              "symbol": "NKNUSDT",
+              "date": "2021-05-19",
+              "retPct": 61.65
+            },
+            {
+              "symbol": "STBLUSDT",
+              "date": "2026-10-15",
+              "retPct": 61.49
+            },
+            {
+              "symbol": "1INCHUSDT",
+              "date": "2021-05-19",
+              "retPct": 48.5
+            },
+            {
+              "symbol": "PEOPLEUSDT",
+              "date": "2024-01-03",
+              "retPct": 43.8
+            },
+            {
+              "symbol": "XTZUSDT",
+              "date": "2021-05-19",
+              "retPct": 42.24
+            },
+            {
+              "symbol": "AINUSDT",
+              "date": "2025-10-10",
+              "retPct": 40.75
+            },
+            {
+              "symbol": "BLUAIUSDT",
+              "date": "2026-01-23",
+              "retPct": 40.17
+            }
+          ]
+        }
+      }
+    },
+    "next_1h": {
+      "overall": {
+        "n": 2718,
+        "meanPct": 1.263,
+        "medianPct": 0.023,
+        "pctNegative": 49.8,
+        "pctGt5Pct": 32.6,
+        "totalSumPct": 3432.33,
+        "top1SharePct": 5.6,
+        "top5SharePct": 20.6,
+        "top10SharePct": 35,
+        "exTop10MeanPct": 0.824,
+        "exTop10MedianPct": -0.017,
+        "netMeanAfter040Pct": 0.863,
+        "netMedianAfter040Pct": -0.377,
+        "top10Pumps": [
+          {
+            "symbol": "UNFIUSDT",
+            "date": "2022-06-07",
+            "retPct": 193.1
+          },
+          {
+            "symbol": "BROCCOLI714USDT",
+            "date": "2025-12-31",
+            "retPct": 142.75
+          },
+          {
+            "symbol": "HIPPOUSDT",
+            "date": "2025-11-06",
+            "retPct": 136.08
+          },
+          {
+            "symbol": "UAIUSDT",
+            "date": "2025-11-06",
+            "retPct": 123.38
+          },
+          {
+            "symbol": "BLESSUSDT",
+            "date": "2025-10-15",
+            "retPct": 111.57
+          },
+          {
+            "symbol": "SOONUSDT",
+            "date": "2025-11-05",
+            "retPct": 108.24
+          },
+          {
+            "symbol": "UNFIUSDT",
+            "date": "2022-06-07",
+            "retPct": 105.51
+          },
+          {
+            "symbol": "HIPPOUSDT",
+            "date": "2025-11-06",
+            "retPct": 97.83
+          },
+          {
+            "symbol": "SIRENUSDT",
+            "date": "2026-02-07",
+            "retPct": 91.45
+          },
+          {
+            "symbol": "PEOPLEUSDT",
+            "date": "2024-01-03",
+            "retPct": 89.87
+          }
+        ]
+      },
+      "byTier": {
+        "major": {
+          "n": 11,
+          "meanPct": 0.756,
+          "medianPct": 0.839,
+          "pctNegative": 45.5,
+          "pctGt5Pct": 18.2,
+          "totalSumPct": 8.31,
+          "top1SharePct": 140,
+          "top5SharePct": 359.4,
+          "top10SharePct": 296.3,
+          "exTop10MeanPct": -16.316,
+          "exTop10MedianPct": -16.316,
+          "netMeanAfter040Pct": 0.356,
+          "netMedianAfter040Pct": 0.439,
+          "top10Pumps": [
+            {
+              "symbol": "XRPUSDT",
+              "date": "2023-07-13",
+              "retPct": 11.64
+            },
+            {
+              "symbol": "UNIUSDT",
+              "date": "2025-10-10",
+              "retPct": 8.2
+            },
+            {
+              "symbol": "1000SHIBUSDT",
+              "date": "2025-10-10",
+              "retPct": 4.66
+            },
+            {
+              "symbol": "1000PEPEUSDT",
+              "date": "2025-10-10",
+              "retPct": 3.76
+            },
+            {
+              "symbol": "DOGEUSDT",
+              "date": "2021-04-16",
+              "retPct": 1.61
+            },
+            {
+              "symbol": "XRPUSDT",
+              "date": "2025-10-10",
+              "retPct": 0.84
+            },
+            {
+              "symbol": "LINKUSDT",
+              "date": "2025-10-10",
+              "retPct": -0.12
+            },
+            {
+              "symbol": "BTCUSDT",
+              "date": "2020-03-13",
+              "retPct": -1.21
+            },
+            {
+              "symbol": "ADAUSDT",
+              "date": "2025-10-10",
+              "retPct": -1.91
+            },
+            {
+              "symbol": "LTCUSDT",
+              "date": "2025-10-10",
+              "retPct": -2.83
+            }
+          ]
+        },
+        "mid": {
+          "n": 377,
+          "meanPct": 0.722,
+          "medianPct": 0.901,
+          "pctNegative": 46.2,
+          "pctGt5Pct": 32.1,
+          "totalSumPct": 272.25,
+          "top1SharePct": 22.9,
+          "top5SharePct": 93.9,
+          "top10SharePct": 157.1,
+          "exTop10MeanPct": -0.424,
+          "exTop10MedianPct": 0.602,
+          "netMeanAfter040Pct": 0.322,
+          "netMedianAfter040Pct": 0.501,
+          "top10Pumps": [
+            {
+              "symbol": "PIPPINUSDT",
+              "date": "2025-10-25",
+              "retPct": 62.41
+            },
+            {
+              "symbol": "ICNTUSDT",
+              "date": "2025-10-10",
+              "retPct": 52.12
+            },
+            {
+              "symbol": "AINUSDT",
+              "date": "2025-10-10",
+              "retPct": 49.77
+            },
+            {
+              "symbol": "ZEREBROUSDT",
+              "date": "2025-10-11",
+              "retPct": 46.95
+            },
+            {
+              "symbol": "OMUSDT",
+              "date": "2025-04-13",
+              "retPct": 44.29
+            },
+            {
+              "symbol": "OMUSDT",
+              "date": "2025-04-13",
+              "retPct": 42.95
+            },
+            {
+              "symbol": "UNIUSDT",
+              "date": "2024-02-23",
+              "retPct": 37.86
+            },
+            {
+              "symbol": "RAVEUSDT",
+              "date": "2026-04-20",
+              "retPct": 31.72
+            },
+            {
+              "symbol": "PIPPINUSDT",
+              "date": "2025-10-25",
+              "retPct": 30.88
+            },
+            {
+              "symbol": "CROSSUSDT",
+              "date": "2025-10-10",
+              "retPct": 28.86
+            }
+          ]
+        },
+        "low_cap": {
+          "n": 2330,
+          "meanPct": 1.353,
+          "medianPct": -0.168,
+          "pctNegative": 50.4,
+          "pctGt5Pct": 32.7,
+          "totalSumPct": 3151.77,
+          "top1SharePct": 6.1,
+          "top5SharePct": 22.4,
+          "top10SharePct": 38.1,
+          "exTop10MeanPct": 0.841,
+          "exTop10MedianPct": -0.258,
+          "netMeanAfter040Pct": 0.953,
+          "netMedianAfter040Pct": -0.568,
+          "top10Pumps": [
+            {
+              "symbol": "UNFIUSDT",
+              "date": "2022-06-07",
+              "retPct": 193.1
+            },
+            {
+              "symbol": "BROCCOLI714USDT",
+              "date": "2025-12-31",
+              "retPct": 142.75
+            },
+            {
+              "symbol": "HIPPOUSDT",
+              "date": "2025-11-06",
+              "retPct": 136.08
+            },
+            {
+              "symbol": "UAIUSDT",
+              "date": "2025-11-06",
+              "retPct": 123.38
+            },
+            {
+              "symbol": "BLESSUSDT",
+              "date": "2025-10-15",
+              "retPct": 111.57
+            },
+            {
+              "symbol": "SOONUSDT",
+              "date": "2025-11-05",
+              "retPct": 108.24
+            },
+            {
+              "symbol": "UNFIUSDT",
+              "date": "2022-06-07",
+              "retPct": 105.51
+            },
+            {
+              "symbol": "HIPPOUSDT",
+              "date": "2025-11-06",
+              "retPct": 97.83
+            },
+            {
+              "symbol": "SIRENUSDT",
+              "date": "2026-02-07",
+              "retPct": 91.45
+            },
+            {
+              "symbol": "PEOPLEUSDT",
+              "date": "2024-01-03",
+              "retPct": 89.87
+            }
+          ]
+        }
+      },
+      "byRegime": {
+        "trending": {
+          "n": 1216,
+          "meanPct": 0.632,
+          "medianPct": -0.711,
+          "pctNegative": 51.6,
+          "pctGt5Pct": 32,
+          "totalSumPct": 768.4,
+          "top1SharePct": 25.1,
+          "top5SharePct": 87.9,
+          "top10SharePct": 132.5,
+          "exTop10MeanPct": -0.207,
+          "exTop10MedianPct": -0.807,
+          "netMeanAfter040Pct": 0.232,
+          "netMedianAfter040Pct": -1.111,
+          "top10Pumps": [
+            {
+              "symbol": "UNFIUSDT",
+              "date": "2022-06-07",
+              "retPct": 193.1
+            },
+            {
+              "symbol": "BROCCOLI714USDT",
+              "date": "2025-12-31",
+              "retPct": 142.75
+            },
+            {
+              "symbol": "HIPPOUSDT",
+              "date": "2025-11-06",
+              "retPct": 136.08
+            },
+            {
+              "symbol": "UNFIUSDT",
+              "date": "2022-06-07",
+              "retPct": 105.51
+            },
+            {
+              "symbol": "HIPPOUSDT",
+              "date": "2025-11-06",
+              "retPct": 97.83
+            },
+            {
+              "symbol": "ALPACAUSDT",
+              "date": "2025-04-24",
+              "retPct": 76.13
+            },
+            {
+              "symbol": "AKEUSDT",
+              "date": "2026-09-02",
+              "retPct": 70.8
+            },
+            {
+              "symbol": "BRUSDT",
+              "date": "2026-03-22",
+              "retPct": 67.56
+            },
+            {
+              "symbol": "AGTUSDT",
+              "date": "2026-11-11",
+              "retPct": 65.82
+            },
+            {
+              "symbol": "PIPPINUSDT",
+              "date": "2025-10-25",
+              "retPct": 62.41
+            }
+          ]
+        },
+        "ranging": {
+          "n": 1502,
+          "meanPct": 1.774,
+          "medianPct": 0.418,
+          "pctNegative": 48.3,
+          "pctGt5Pct": 33.1,
+          "totalSumPct": 2663.94,
+          "top1SharePct": 4.6,
+          "top5SharePct": 19.7,
+          "top10SharePct": 35.1,
+          "exTop10MeanPct": 1.159,
+          "exTop10MedianPct": 0.332,
+          "netMeanAfter040Pct": 1.374,
+          "netMedianAfter040Pct": 0.018,
+          "top10Pumps": [
+            {
+              "symbol": "UAIUSDT",
+              "date": "2025-11-06",
+              "retPct": 123.38
+            },
+            {
+              "symbol": "BLESSUSDT",
+              "date": "2025-10-15",
+              "retPct": 111.57
+            },
+            {
+              "symbol": "SOONUSDT",
+              "date": "2025-11-05",
+              "retPct": 108.24
+            },
+            {
+              "symbol": "SIRENUSDT",
+              "date": "2026-02-07",
+              "retPct": 91.45
+            },
+            {
+              "symbol": "PEOPLEUSDT",
+              "date": "2024-01-03",
+              "retPct": 89.87
+            },
+            {
+              "symbol": "COAIUSDT",
+              "date": "2025-10-06",
+              "retPct": 85.36
+            },
+            {
+              "symbol": "SUSHIUSDT",
+              "date": "2020-09-06",
+              "retPct": 83.87
+            },
+            {
+              "symbol": "BLESSUSDT",
+              "date": "2025-10-15",
+              "retPct": 83.4
+            },
+            {
+              "symbol": "CLOUSDT",
+              "date": "2025-10-14",
+              "retPct": 82.55
+            },
+            {
+              "symbol": "UAIUSDT",
+              "date": "2025-11-06",
+              "retPct": 74.47
+            }
+          ]
+        }
+      }
+    },
+    "next_2h": {
+      "overall": {
+        "n": 2718,
+        "meanPct": 3.061,
+        "medianPct": 0.848,
+        "pctNegative": 47.8,
+        "pctGt5Pct": 39.4,
+        "totalSumPct": 8320.52,
+        "top1SharePct": 6,
+        "top5SharePct": 12.9,
+        "top10SharePct": 19.9,
+        "exTop10MeanPct": 2.463,
+        "exTop10MedianPct": 0.807,
+        "netMeanAfter040Pct": 2.661,
+        "netMedianAfter040Pct": 0.448,
+        "top10Pumps": [
+          {
+            "symbol": "UNFIUSDT",
+            "date": "2022-06-07",
+            "retPct": 502.37
+          },
+          {
+            "symbol": "COAIUSDT",
+            "date": "2025-10-06",
+            "retPct": 150.55
+          },
+          {
+            "symbol": "UAIUSDT",
+            "date": "2025-11-06",
+            "retPct": 150.42
+          },
+          {
+            "symbol": "BLESSUSDT",
+            "date": "2025-10-15",
+            "retPct": 139.9
+          },
+          {
+            "symbol": "IRYSUSDT",
+            "date": "2026-10-23",
+            "retPct": 133.67
+          },
+          {
+            "symbol": "UNFIUSDT",
+            "date": "2022-06-07",
+            "retPct": 123.39
+          },
+          {
+            "symbol": "MOVRUSDT",
+            "date": "2026-04-17",
+            "retPct": 116.35
+          },
+          {
+            "symbol": "ZEREBROUSDT",
+            "date": "2025-10-11",
+            "retPct": 115.43
+          },
+          {
+            "symbol": "COAIUSDT",
+            "date": "2025-10-06",
+            "retPct": 112.42
+          },
+          {
+            "symbol": "JCTUSDT",
+            "date": "2026-11-08",
+            "retPct": 107.15
+          }
+        ]
+      },
+      "byTier": {
+        "major": {
+          "n": 11,
+          "meanPct": 5.825,
+          "medianPct": 9.111,
+          "pctNegative": 27.3,
+          "pctGt5Pct": 63.6,
+          "totalSumPct": 64.07,
+          "top1SharePct": 29.6,
+          "top5SharePct": 108.3,
+          "top10SharePct": 120.2,
+          "exTop10MeanPct": -12.914,
+          "exTop10MedianPct": -12.914,
+          "netMeanAfter040Pct": 5.425,
+          "netMedianAfter040Pct": 8.711,
+          "top10Pumps": [
+            {
+              "symbol": "XRPUSDT",
+              "date": "2023-07-13",
+              "retPct": 18.94
+            },
+            {
+              "symbol": "UNIUSDT",
+              "date": "2025-10-10",
+              "retPct": 17.03
+            },
+            {
+              "symbol": "1000SHIBUSDT",
+              "date": "2025-10-10",
+              "retPct": 13.22
+            },
+            {
+              "symbol": "LINKUSDT",
+              "date": "2025-10-10",
+              "retPct": 10.11
+            },
+            {
+              "symbol": "1000PEPEUSDT",
+              "date": "2025-10-10",
+              "retPct": 10.07
+            },
+            {
+              "symbol": "ADAUSDT",
+              "date": "2025-10-10",
+              "retPct": 9.11
+            },
+            {
+              "symbol": "XRPUSDT",
+              "date": "2025-10-10",
+              "retPct": 6.39
+            },
+            {
+              "symbol": "LTCUSDT",
+              "date": "2025-10-10",
+              "retPct": 3.17
+            },
+            {
+              "symbol": "DOGEUSDT",
+              "date": "2021-04-16",
+              "retPct": -3.25
+            },
+            {
+              "symbol": "BTCUSDT",
+              "date": "2020-03-13",
+              "retPct": -7.8
+            }
+          ]
+        },
+        "mid": {
+          "n": 377,
+          "meanPct": 3.366,
+          "medianPct": 2.598,
+          "pctNegative": 42.2,
+          "pctGt5Pct": 43.2,
+          "totalSumPct": 1268.96,
+          "top1SharePct": 9.1,
+          "top5SharePct": 28.9,
+          "top10SharePct": 43.3,
+          "exTop10MeanPct": 1.961,
+          "exTop10MedianPct": 2.368,
+          "netMeanAfter040Pct": 2.966,
+          "netMedianAfter040Pct": 2.198,
+          "top10Pumps": [
+            {
+              "symbol": "ZEREBROUSDT",
+              "date": "2025-10-11",
+              "retPct": 115.43
+            },
+            {
+              "symbol": "OMUSDT",
+              "date": "2025-04-13",
+              "retPct": 75.97
+            },
+            {
+              "symbol": "PIPPINUSDT",
+              "date": "2025-10-25",
+              "retPct": 63.9
+            },
+            {
+              "symbol": "ICNTUSDT",
+              "date": "2025-10-10",
+              "retPct": 58.63
+            },
+            {
+              "symbol": "AINUSDT",
+              "date": "2025-10-10",
+              "retPct": 52.97
+            },
+            {
+              "symbol": "OMUSDT",
+              "date": "2025-04-13",
+              "retPct": 46.73
+            },
+            {
+              "symbol": "ZEREBROUSDT",
+              "date": "2025-10-11",
+              "retPct": 35.34
+            },
+            {
+              "symbol": "CROSSUSDT",
+              "date": "2025-10-10",
+              "retPct": 33.6
+            },
+            {
+              "symbol": "1000LUNCUSDT",
+              "date": "2025-10-10",
+              "retPct": 33.57
+            },
+            {
+              "symbol": "AIXBTUSDT",
+              "date": "2025-10-10",
+              "retPct": 33.01
+            }
+          ]
+        },
+        "low_cap": {
+          "n": 2330,
+          "meanPct": 2.999,
+          "medianPct": 0.478,
+          "pctNegative": 48.8,
+          "pctGt5Pct": 38.6,
+          "totalSumPct": 6987.48,
+          "top1SharePct": 7.2,
+          "top5SharePct": 15.4,
+          "top10SharePct": 23.5,
+          "exTop10MeanPct": 2.304,
+          "exTop10MedianPct": 0.379,
+          "netMeanAfter040Pct": 2.599,
+          "netMedianAfter040Pct": 0.078,
+          "top10Pumps": [
+            {
+              "symbol": "UNFIUSDT",
+              "date": "2022-06-07",
+              "retPct": 502.37
+            },
+            {
+              "symbol": "COAIUSDT",
+              "date": "2025-10-06",
+              "retPct": 150.55
+            },
+            {
+              "symbol": "UAIUSDT",
+              "date": "2025-11-06",
+              "retPct": 150.42
+            },
+            {
+              "symbol": "BLESSUSDT",
+              "date": "2025-10-15",
+              "retPct": 139.9
+            },
+            {
+              "symbol": "IRYSUSDT",
+              "date": "2026-10-23",
+              "retPct": 133.67
+            },
+            {
+              "symbol": "UNFIUSDT",
+              "date": "2022-06-07",
+              "retPct": 123.39
+            },
+            {
+              "symbol": "MOVRUSDT",
+              "date": "2026-04-17",
+              "retPct": 116.35
+            },
+            {
+              "symbol": "COAIUSDT",
+              "date": "2025-10-06",
+              "retPct": 112.42
+            },
+            {
+              "symbol": "JCTUSDT",
+              "date": "2026-11-08",
+              "retPct": 107.15
+            },
+            {
+              "symbol": "EVAAUSDT",
+              "date": "2026-07-12",
+              "retPct": 106.72
+            }
+          ]
+        }
+      },
+      "byRegime": {
+        "trending": {
+          "n": 1216,
+          "meanPct": 1.925,
+          "medianPct": -0.356,
+          "pctNegative": 50.7,
+          "pctGt5Pct": 37.7,
+          "totalSumPct": 2340.4,
+          "top1SharePct": 21.5,
+          "top5SharePct": 40.9,
+          "top10SharePct": 58.7,
+          "exTop10MeanPct": 0.802,
+          "exTop10MedianPct": -0.484,
+          "netMeanAfter040Pct": 1.525,
+          "netMedianAfter040Pct": -0.756,
+          "top10Pumps": [
+            {
+              "symbol": "UNFIUSDT",
+              "date": "2022-06-07",
+              "retPct": 502.37
+            },
+            {
+              "symbol": "IRYSUSDT",
+              "date": "2026-10-23",
+              "retPct": 133.67
+            },
+            {
+              "symbol": "UNFIUSDT",
+              "date": "2022-06-07",
+              "retPct": 123.39
+            },
+            {
+              "symbol": "EVAAUSDT",
+              "date": "2026-07-12",
+              "retPct": 106.72
+            },
+            {
+              "symbol": "ALPACAUSDT",
+              "date": "2025-04-30",
+              "retPct": 91.03
+            },
+            {
+              "symbol": "ALPACAUSDT",
+              "date": "2025-04-30",
+              "retPct": 89.65
+            },
+            {
+              "symbol": "AGTUSDT",
+              "date": "2026-11-11",
+              "retPct": 89.57
+            },
+            {
+              "symbol": "AGTUSDT",
+              "date": "2026-10-15",
+              "retPct": 79.45
+            },
+            {
+              "symbol": "HIPPOUSDT",
+              "date": "2025-11-06",
+              "retPct": 78.75
+            },
+            {
+              "symbol": "ALPACAUSDT",
+              "date": "2025-04-24",
+              "retPct": 78.07
+            }
+          ]
+        },
+        "ranging": {
+          "n": 1502,
+          "meanPct": 3.981,
+          "medianPct": 1.488,
+          "pctNegative": 45.4,
+          "pctGt5Pct": 40.7,
+          "totalSumPct": 5980.12,
+          "top1SharePct": 2.5,
+          "top5SharePct": 11.2,
+          "top10SharePct": 20.2,
+          "exTop10MeanPct": 3.2,
+          "exTop10MedianPct": 1.345,
+          "netMeanAfter040Pct": 3.581,
+          "netMedianAfter040Pct": 1.088,
+          "top10Pumps": [
+            {
+              "symbol": "COAIUSDT",
+              "date": "2025-10-06",
+              "retPct": 150.55
+            },
+            {
+              "symbol": "UAIUSDT",
+              "date": "2025-11-06",
+              "retPct": 150.42
+            },
+            {
+              "symbol": "BLESSUSDT",
+              "date": "2025-10-15",
+              "retPct": 139.9
+            },
+            {
+              "symbol": "MOVRUSDT",
+              "date": "2026-04-17",
+              "retPct": 116.35
+            },
+            {
+              "symbol": "ZEREBROUSDT",
+              "date": "2025-10-11",
+              "retPct": 115.43
+            },
+            {
+              "symbol": "COAIUSDT",
+              "date": "2025-10-06",
+              "retPct": 112.42
+            },
+            {
+              "symbol": "JCTUSDT",
+              "date": "2026-11-08",
+              "retPct": 107.15
+            },
+            {
+              "symbol": "TAKEUSDT",
+              "date": "2026-09-23",
+              "retPct": 106.03
+            },
+            {
+              "symbol": "BLESSUSDT",
+              "date": "2025-10-15",
+              "retPct": 104.92
+            },
+            {
+              "symbol": "SIRENUSDT",
+              "date": "2026-02-07",
+              "retPct": 102.57
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sanity2hFromEOpen": {
+    "n": 2718,
+    "meanPct": 3.034,
+    "medianPct": 0.811,
+    "pctNegative": 47.9,
+    "pctGt5Pct": 39.3,
+    "totalSumPct": 8245.39,
+    "top1SharePct": 6.1,
+    "top5SharePct": 13.1,
+    "top10SharePct": 20,
+    "exTop10MeanPct": 2.435,
+    "exTop10MedianPct": 0.777,
+    "netMeanAfter040Pct": 2.634,
+    "netMedianAfter040Pct": 0.411,
+    "top10Pumps": [
+      {
+        "symbol": "UNFIUSDT",
+        "date": "2022-06-07",
+        "retPct": 502.86
+      },
+      {
+        "symbol": "COAIUSDT",
+        "date": "2025-10-06",
+        "retPct": 150.22
+      },
+      {
+        "symbol": "UAIUSDT",
+        "date": "2025-11-06",
+        "retPct": 149.72
+      },
+      {
+        "symbol": "BLESSUSDT",
+        "date": "2025-10-15",
+        "retPct": 139.96
+      },
+      {
+        "symbol": "IRYSUSDT",
+        "date": "2026-10-23",
+        "retPct": 133.71
+      },
+      {
+        "symbol": "UNFIUSDT",
+        "date": "2022-06-07",
+        "retPct": 122.89
+      },
+      {
+        "symbol": "MOVRUSDT",
+        "date": "2026-04-17",
+        "retPct": 116.59
+      },
+      {
+        "symbol": "ZEREBROUSDT",
+        "date": "2025-10-11",
+        "retPct": 115.43
+      },
+      {
+        "symbol": "COAIUSDT",
+        "date": "2025-10-06",
+        "retPct": 112.42
+      },
+      {
+        "symbol": "JCTUSDT",
+        "date": "2026-11-08",
+        "retPct": 107.19
+      }
+    ]
+  },
+  "splitCheck2h": {
+    "pre2024": {
+      "n": 394,
+      "meanPct": 5.624,
+      "medianPct": 0.735,
+      "pctNegative": 48,
+      "pctGt5Pct": 38.3,
+      "totalSumPct": 2215.8,
+      "top1SharePct": 22.7,
+      "top5SharePct": 38.8,
+      "top10SharePct": 52.1,
+      "exTop10MeanPct": 2.762,
+      "exTop10MedianPct": 0.249,
+      "netMeanAfter040Pct": 5.224,
+      "netMedianAfter040Pct": 0.335,
+      "top10Pumps": [
+        {
+          "symbol": "UNFIUSDT",
+          "date": "2022-06-07",
+          "retPct": 502.37
+        },
+        {
+          "symbol": "UNFIUSDT",
+          "date": "2022-06-07",
+          "retPct": 123.39
+        },
+        {
+          "symbol": "NKNUSDT",
+          "date": "2021-05-19",
+          "retPct": 81.01
+        },
+        {
+          "symbol": "MANAUSDT",
+          "date": "2021-05-19",
+          "retPct": 77.28
+        },
+        {
+          "symbol": "1INCHUSDT",
+          "date": "2021-05-19",
+          "retPct": 76.55
+        },
+        {
+          "symbol": "DENTUSDT",
+          "date": "2021-05-19",
+          "retPct": 62.41
+        },
+        {
+          "symbol": "XEMUSDT",
+          "date": "2021-05-19",
+          "retPct": 60.95
+        },
+        {
+          "symbol": "RVNUSDT",
+          "date": "2021-05-19",
+          "retPct": 57.47
+        },
+        {
+          "symbol": "OGNUSDT",
+          "date": "2021-05-19",
+          "retPct": 57.09
+        },
+        {
+          "symbol": "ONEUSDT",
+          "date": "2021-05-19",
+          "retPct": 56.8
+        }
+      ]
+    },
+    "fresh2024_2026": {
+      "n": 2324,
+      "meanPct": 2.627,
+      "medianPct": 0.866,
+      "pctNegative": 47.8,
+      "pctGt5Pct": 39.5,
+      "totalSumPct": 6104.71,
+      "top1SharePct": 2.5,
+      "top5SharePct": 11.3,
+      "top10SharePct": 20.3,
+      "exTop10MeanPct": 2.103,
+      "exTop10MedianPct": 0.833,
+      "netMeanAfter040Pct": 2.227,
+      "netMedianAfter040Pct": 0.466,
+      "top10Pumps": [
+        {
+          "symbol": "COAIUSDT",
+          "date": "2025-10-06",
+          "retPct": 150.55
+        },
+        {
+          "symbol": "UAIUSDT",
+          "date": "2025-11-06",
+          "retPct": 150.42
+        },
+        {
+          "symbol": "BLESSUSDT",
+          "date": "2025-10-15",
+          "retPct": 139.9
+        },
+        {
+          "symbol": "IRYSUSDT",
+          "date": "2026-10-23",
+          "retPct": 133.67
+        },
+        {
+          "symbol": "MOVRUSDT",
+          "date": "2026-04-17",
+          "retPct": 116.35
+        },
+        {
+          "symbol": "ZEREBROUSDT",
+          "date": "2025-10-11",
+          "retPct": 115.43
+        },
+        {
+          "symbol": "COAIUSDT",
+          "date": "2025-10-06",
+          "retPct": 112.42
+        },
+        {
+          "symbol": "JCTUSDT",
+          "date": "2026-11-08",
+          "retPct": 107.15
+        },
+        {
+          "symbol": "EVAAUSDT",
+          "date": "2026-07-12",
+          "retPct": 106.72
+        },
+        {
+          "symbol": "TAKEUSDT",
+          "date": "2026-09-23",
+          "retPct": 106.03
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6683 @@
+{
+  "runAt": "2026-12-23T05:29:34.195Z",
+  "specFrozenAt": "2026-12-23T00:51:00-04:00",
+  "dataFloor": "2018-01-01T00:00:00Z (strict NO 2017)",
+  "any2017BarIncluded": false,
+  "legacy1hNote": "Legacy 1h strategies (mean_reversion, momentum_breakout, volatility_scanner) were NOT re-run back to 2018 (full 2018–26 1h history would require ~7.4M bars). Stage 3.5 covers the 6 daily/4h strategies on full 2018–2026 history.",
+  "universeCount": 94,
+  "coinsWith2018Count": 9,
+  "yearCoverageCounts": {
+    "2018": 9,
+    "2019": 19,
+    "2020": 30,
+    "2021": 39,
+    "2022": 41,
+    "2023": 51,
+    "2024": 61,
+    "2025": 91,
+    "2026": 94
+  },
+  "bear2018Proof": [
+    {
+      "symbol": "ETHUSDT",
+      "bars2018": 365,
+      "open2018": 733.01,
+      "high2018": 1440,
+      "low2018": 81.79,
+      "close2018": 131.45,
+      "drawdownPct": -94.3
+    },
+    {
+      "symbol": "ADAUSDT",
+      "bars2018": 259,
+      "open2018": 0.25551,
+      "high2018": 0.3885,
+      "low2018": 0.02708,
+      "close2018": 0.04054,
+      "drawdownPct": -93
+    },
+    {
+      "symbol": "LTCUSDT",
+      "bars2018": 365,
+      "open2018": 223.69,
+      "high2018": 315,
+      "low2018": 22.32,
+      "close2018": 29.9,
+      "drawdownPct": -92.9
+    },
+    {
+      "symbol": "ETCUSDT",
+      "bars2018": 203,
+      "open2018": 16.2,
+      "high2018": 20.8016,
+      "low2018": 3.2638,
+      "close2018": 4.9798,
+      "drawdownPct": -84.3
+    },
+    {
+      "symbol": "XRPUSDT",
+      "bars2018": 242,
+      "open2018": 0.5,
+      "high2018": 1.5,
+      "low2018": 0.24672,
+      "close2018": 0.34849,
+      "drawdownPct": -83.6
+    },
+    {
+      "symbol": "BNBUSDT",
+      "bars2018": 365,
+      "open2018": 8.5478,
+      "high2018": 25.18,
+      "low2018": 4.12,
+      "close2018": 6.1111,
+      "drawdownPct": -83.6
+    },
+    {
+      "symbol": "BTCUSDT",
+      "bars2018": 365,
+      "open2018": 13715.65,
+      "high2018": 17176.24,
+      "low2018": 3156.26,
+      "close2018": 3702.9,
+      "drawdownPct": -81.6
+    },
+    {
+      "symbol": "TRXUSDT",
+      "bars2018": 204,
+      "open2018": 0.05,
+      "high2018": 0.05216,
+      "low2018": 0.01107,
+      "close2018": 0.01868,
+      "drawdownPct": -78.8
+    },
+    {
+      "symbol": "XLMUSDT",
+      "bars2018": 215,
+      "open2018": 0.28021,
+      "high2018": 0.35254,
+      "low2018": 0.09175,
+      "close2018": 0.11002,
+      "drawdownPct": -74
+    }
+  ],
+  "coverage": [
+    {
+      "symbol": "BNBUSDT",
+      "tier": "major",
+      "bars": 3279,
+      "firstDate": "2018-01-01",
+      "lastDate": "2026-12-23",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": true,
+      "has2017": false
+    },
+    {
+      "symbol": "BTCUSDT",
+      "tier": "major",
+      "bars": 3279,
+      "firstDate": "2018-01-01",
+      "lastDate": "2026-12-23",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": true,
+      "has2017": false
+    },
+    {
+      "symbol": "ETHUSDT",
+      "tier": "major",
+      "bars": 3279,
+      "firstDate": "2018-01-01",
+      "lastDate": "2026-12-23",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": true,
+      "has2017": false
+    },
+    {
+      "symbol": "LTCUSDT",
+      "tier": "mid",
+      "bars": 3279,
+      "firstDate": "2018-01-01",
+      "lastDate": "2026-12-23",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": true,
+      "has2017": false
+    },
+    {
+      "symbol": "ADAUSDT",
+      "tier": "mid",
+      "bars": 3173,
+      "firstDate": "2018-04-17",
+      "lastDate": "2026-12-23",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": true,
+      "has2017": false
+    },
+    {
+      "symbol": "XRPUSDT",
+      "tier": "major",
+      "bars": 3156,
+      "firstDate": "2018-05-04",
+      "lastDate": "2026-12-23",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": true,
+      "has2017": false
+    },
+    {
+      "symbol": "XLMUSDT",
+      "tier": "low_cap",
+      "bars": 3129,
+      "firstDate": "2018-05-31",
+      "lastDate": "2026-12-23",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": true,
+      "has2017": false
+    },
+    {
+      "symbol": "TRXUSDT",
+      "tier": "mid",
+      "bars": 3118,
+      "firstDate": "2018-06-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": true,
+      "has2017": false
+    },
+    {
+      "symbol": "ETCUSDT",
+      "tier": "low_cap",
+      "bars": 3117,
+      "firstDate": "2018-06-12",
+      "lastDate": "2026-12-23",
+      "years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": true,
+      "has2017": false
+    },
+    {
+      "symbol": "LINKUSDT",
+      "tier": "mid",
+      "bars": 2899,
+      "firstDate": "2019-01-16",
+      "lastDate": "2026-12-23",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "FETUSDT",
+      "tier": "mid",
+      "bars": 2856,
+      "firstDate": "2019-02-28",
+      "lastDate": "2026-12-23",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ZECUSDT",
+      "tier": "mid",
+      "bars": 2835,
+      "firstDate": "2019-03-21",
+      "lastDate": "2026-12-23",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "DASHUSDT",
+      "tier": "low_cap",
+      "bars": 2828,
+      "firstDate": "2019-03-28",
+      "lastDate": "2026-12-23",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ATOMUSDT",
+      "tier": "low_cap",
+      "bars": 2796,
+      "firstDate": "2019-04-29",
+      "lastDate": "2026-12-23",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ALGOUSDT",
+      "tier": "mid",
+      "bars": 2742,
+      "firstDate": "2019-06-22",
+      "lastDate": "2026-12-23",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "tier": "mid",
+      "bars": 2729,
+      "firstDate": "2019-07-05",
+      "lastDate": "2026-12-23",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "HBARUSDT",
+      "tier": "mid",
+      "bars": 2643,
+      "firstDate": "2019-09-29",
+      "lastDate": "2026-12-23",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "STXUSDT",
+      "tier": "low_cap",
+      "bars": 2617,
+      "firstDate": "2019-10-25",
+      "lastDate": "2026-12-23",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "BCHUSDT",
+      "tier": "mid",
+      "bars": 2583,
+      "firstDate": "2019-11-28",
+      "lastDate": "2026-12-23",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "JSTUSDT",
+      "tier": "low_cap",
+      "bars": 2326,
+      "firstDate": "2020-08-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "SOLUSDT",
+      "tier": "major",
+      "bars": 2326,
+      "firstDate": "2020-08-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "CRVUSDT",
+      "tier": "low_cap",
+      "bars": 2322,
+      "firstDate": "2020-08-15",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "DOTUSDT",
+      "tier": "low_cap",
+      "bars": 2319,
+      "firstDate": "2020-08-18",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "EGLDUSDT",
+      "tier": "low_cap",
+      "bars": 2303,
+      "firstDate": "2020-09-03",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "UNIUSDT",
+      "tier": "mid",
+      "bars": 2289,
+      "firstDate": "2020-09-17",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "tier": "mid",
+      "bars": 2284,
+      "firstDate": "2020-09-22",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "NEARUSDT",
+      "tier": "mid",
+      "bars": 2262,
+      "firstDate": "2020-10-14",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "AAVEUSDT",
+      "tier": "mid",
+      "bars": 2261,
+      "firstDate": "2020-10-15",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "FILUSDT",
+      "tier": "low_cap",
+      "bars": 2261,
+      "firstDate": "2020-10-15",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "INJUSDT",
+      "tier": "mid",
+      "bars": 2255,
+      "firstDate": "2020-10-21",
+      "lastDate": "2026-12-23",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "CKBUSDT",
+      "tier": "low_cap",
+      "bars": 2158,
+      "firstDate": "2021-01-26",
+      "lastDate": "2026-12-23",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "CAKEUSDT",
+      "tier": "low_cap",
+      "bars": 2134,
+      "firstDate": "2021-02-19",
+      "lastDate": "2026-12-23",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ICPUSDT",
+      "tier": "low_cap",
+      "bars": 2053,
+      "firstDate": "2021-05-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ARUSDT",
+      "tier": "low_cap",
+      "bars": 2050,
+      "firstDate": "2021-05-14",
+      "lastDate": "2026-12-23",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "GTCUSDT",
+      "tier": "low_cap",
+      "bars": 2023,
+      "firstDate": "2021-06-10",
+      "lastDate": "2026-12-23",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "QNTUSDT",
+      "tier": "mid",
+      "bars": 1974,
+      "firstDate": "2021-07-29",
+      "lastDate": "2026-12-23",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "XECUSDT",
+      "tier": "low_cap",
+      "bars": 1938,
+      "firstDate": "2021-09-03",
+      "lastDate": "2026-12-23",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "GALAUSDT",
+      "tier": "low_cap",
+      "bars": 1928,
+      "firstDate": "2021-09-13",
+      "lastDate": "2026-12-23",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "SPELLUSDT",
+      "tier": "low_cap",
+      "bars": 1826,
+      "firstDate": "2021-12-24",
+      "lastDate": "2026-12-23",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "OPUSDT",
+      "tier": "low_cap",
+      "bars": 1667,
+      "firstDate": "2022-06-01",
+      "lastDate": "2026-12-23",
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "APTUSDT",
+      "tier": "low_cap",
+      "bars": 1527,
+      "firstDate": "2022-10-19",
+      "lastDate": "2026-12-23",
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "PROMUSDT",
+      "tier": "low_cap",
+      "bars": 1378,
+      "firstDate": "2023-03-17",
+      "lastDate": "2026-12-23",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ARBUSDT",
+      "tier": "mid",
+      "bars": 1372,
+      "firstDate": "2023-03-23",
+      "lastDate": "2026-12-23",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "SUIUSDT",
+      "tier": "mid",
+      "bars": 1331,
+      "firstDate": "2023-05-03",
+      "lastDate": "2026-12-23",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "tier": "low_cap",
+      "bars": 1329,
+      "firstDate": "2023-05-05",
+      "lastDate": "2026-12-23",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "PENDLEUSDT",
+      "tier": "low_cap",
+      "bars": 1270,
+      "firstDate": "2023-07-03",
+      "lastDate": "2026-12-23",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "WLDUSDT",
+      "tier": "mid",
+      "bars": 1249,
+      "firstDate": "2023-07-24",
+      "lastDate": "2026-12-23",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "SEIUSDT",
+      "tier": "low_cap",
+      "bars": 1227,
+      "firstDate": "2023-08-15",
+      "lastDate": "2026-12-23",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ARKUSDT",
+      "tier": "low_cap",
+      "bars": 1189,
+      "firstDate": "2023-09-22",
+      "lastDate": "2026-12-23",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "TIAUSDT",
+      "tier": "low_cap",
+      "bars": 1150,
+      "firstDate": "2023-10-31",
+      "lastDate": "2026-12-23",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "MEMEUSDT",
+      "tier": "low_cap",
+      "bars": 1147,
+      "firstDate": "2023-11-03",
+      "lastDate": "2026-12-23",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "STRKUSDT",
+      "tier": "low_cap",
+      "bars": 1038,
+      "firstDate": "2024-02-20",
+      "lastDate": "2026-12-23",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ETHFIUSDT",
+      "tier": "low_cap",
+      "bars": 1011,
+      "firstDate": "2024-03-18",
+      "lastDate": "2026-12-23",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ENAUSDT",
+      "tier": "mid",
+      "bars": 996,
+      "firstDate": "2024-04-02",
+      "lastDate": "2026-12-23",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "TAOUSDT",
+      "tier": "mid",
+      "bars": 987,
+      "firstDate": "2024-04-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ZKUSDT",
+      "tier": "low_cap",
+      "bars": 920,
+      "firstDate": "2024-06-17",
+      "lastDate": "2026-12-23",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ZROUSDT",
+      "tier": "low_cap",
+      "bars": 917,
+      "firstDate": "2024-06-20",
+      "lastDate": "2026-12-23",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "RENDERUSDT",
+      "tier": "low_cap",
+      "bars": 881,
+      "firstDate": "2024-07-26",
+      "lastDate": "2026-12-23",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "POLUSDT",
+      "tier": "low_cap",
+      "bars": 832,
+      "firstDate": "2024-09-13",
+      "lastDate": "2026-12-23",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "EIGENUSDT",
+      "tier": "low_cap",
+      "bars": 814,
+      "firstDate": "2024-10-01",
+      "lastDate": "2026-12-23",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "PENGUUSDT",
+      "tier": "low_cap",
+      "bars": 737,
+      "firstDate": "2024-12-17",
+      "lastDate": "2026-12-23",
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "COOKIEUSDT",
+      "tier": "low_cap",
+      "bars": 713,
+      "firstDate": "2025-01-10",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "TRUMPUSDT",
+      "tier": "mid",
+      "bars": 704,
+      "firstDate": "2025-01-19",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "BERAUSDT",
+      "tier": "low_cap",
+      "bars": 686,
+      "firstDate": "2025-02-06",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "LAYERUSDT",
+      "tier": "low_cap",
+      "bars": 681,
+      "firstDate": "2025-02-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "BMTUSDT",
+      "tier": "mid",
+      "bars": 646,
+      "firstDate": "2025-03-18",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "FORMUSDT",
+      "tier": "low_cap",
+      "bars": 645,
+      "firstDate": "2025-03-19",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "NILUSDT",
+      "tier": "low_cap",
+      "bars": 640,
+      "firstDate": "2025-03-24",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "MUBARAKUSDT",
+      "tier": "low_cap",
+      "bars": 637,
+      "firstDate": "2025-03-27",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ONDOUSDT",
+      "tier": "mid",
+      "bars": 622,
+      "firstDate": "2025-04-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "VIRTUALUSDT",
+      "tier": "low_cap",
+      "bars": 622,
+      "firstDate": "2025-04-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "INITUSDT",
+      "tier": "low_cap",
+      "bars": 609,
+      "firstDate": "2025-04-24",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "HUMAUSDT",
+      "tier": "low_cap",
+      "bars": 577,
+      "firstDate": "2025-05-26",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "RESOLVUSDT",
+      "tier": "low_cap",
+      "bars": 561,
+      "firstDate": "2025-06-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "HOMEUSDT",
+      "tier": "mid",
+      "bars": 560,
+      "firstDate": "2025-06-12",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "TOWNSUSDT",
+      "tier": "low_cap",
+      "bars": 506,
+      "firstDate": "2025-08-05",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "PLUMEUSDT",
+      "tier": "low_cap",
+      "bars": 493,
+      "firstDate": "2025-08-18",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "SOMIUSDT",
+      "tier": "low_cap",
+      "bars": 478,
+      "firstDate": "2025-09-02",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "PUMPUSDT",
+      "tier": "mid",
+      "bars": 469,
+      "firstDate": "2025-09-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ZKCUSDT",
+      "tier": "low_cap",
+      "bars": 465,
+      "firstDate": "2025-09-15",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "SKYUSDT",
+      "tier": "low_cap",
+      "bars": 463,
+      "firstDate": "2025-09-17",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "BARDUSDT",
+      "tier": "low_cap",
+      "bars": 462,
+      "firstDate": "2025-09-18",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "XPLUSDT",
+      "tier": "mid",
+      "bars": 455,
+      "firstDate": "2025-09-25",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "MIRAUSDT",
+      "tier": "low_cap",
+      "bars": 454,
+      "firstDate": "2025-09-26",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "FFUSDT",
+      "tier": "low_cap",
+      "bars": 451,
+      "firstDate": "2025-09-29",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "EDENUSDT",
+      "tier": "low_cap",
+      "bars": 450,
+      "firstDate": "2025-09-30",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "MORPHOUSDT",
+      "tier": "low_cap",
+      "bars": 447,
+      "firstDate": "2025-10-03",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ASTERUSDT",
+      "tier": "low_cap",
+      "bars": 444,
+      "firstDate": "2025-10-06",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "EULUSDT",
+      "tier": "low_cap",
+      "bars": 437,
+      "firstDate": "2025-10-13",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "MMTUSDT",
+      "tier": "low_cap",
+      "bars": 415,
+      "firstDate": "2025-11-04",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ATUSDT",
+      "tier": "low_cap",
+      "bars": 392,
+      "firstDate": "2025-11-27",
+      "lastDate": "2026-12-23",
+      "years": [
+        2025,
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "FRAXUSDT",
+      "tier": "low_cap",
+      "bars": 343,
+      "firstDate": "2026-01-15",
+      "lastDate": "2026-12-23",
+      "years": [
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "ZAMAUSDT",
+      "tier": "low_cap",
+      "bars": 325,
+      "firstDate": "2026-02-02",
+      "lastDate": "2026-12-23",
+      "years": [
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    },
+    {
+      "symbol": "NIGHTUSDT",
+      "tier": "low_cap",
+      "bars": 288,
+      "firstDate": "2026-03-11",
+      "lastDate": "2026-12-23",
+      "years": [
+        2026
+      ],
+      "has2018": false,
+      "has2017": false
+    }
+  ],
+  "scoringCoverage": {
+    "rawSqueezeSignals": 3847,
+    "h4ConfluenceOk": 3847,
+    "h4ConfluenceMissing": 0,
+    "rawDaily4hTrades": 8202,
+    "tierGatedDaily4hTrades": 6981,
+    "uniqueEntries": 2820,
+    "krutonsScoredOk": 2820,
+    "krutonsMissing": 0
+  },
+  "totalCellsEvaluated": 36,
+  "passingCellCount": 14,
+  "passingCells": [
+    {
+      "strategy": "don_r5_1d_20_10_bb_ema200",
+      "cell": "major:ranging",
+      "trades": 101,
+      "expPct": 2.796,
+      "pf": 1.58,
+      "isExpPct": 3.645,
+      "isTrades": 64,
+      "oosExpPct": 1.328,
+      "oosTrades": 37,
+      "wfPassed": 3,
+      "exZecUsd": 4378.7,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "don_r5_1d_20_10_bb_ema200",
+      "cell": "mid:ranging",
+      "trades": 218,
+      "expPct": 2.969,
+      "pf": 1.63,
+      "isExpPct": 3.845,
+      "isTrades": 156,
+      "oosExpPct": 0.766,
+      "oosTrades": 62,
+      "wfPassed": 2,
+      "exZecUsd": 7065.9,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "squeeze_conf_1d_4h_uptrend",
+      "cell": "major:ranging",
+      "trades": 133,
+      "expPct": 2.698,
+      "pf": 1.61,
+      "isExpPct": 3.633,
+      "isTrades": 86,
+      "oosExpPct": 0.987,
+      "oosTrades": 47,
+      "wfPassed": 3,
+      "exZecUsd": 6062.79,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "squeeze_conf_1d_4h_uptrend",
+      "cell": "mid:ranging",
+      "trades": 398,
+      "expPct": 3.938,
+      "pf": 1.89,
+      "isExpPct": 5.068,
+      "isTrades": 283,
+      "oosExpPct": 1.158,
+      "oosTrades": 115,
+      "wfPassed": 3,
+      "exZecUsd": 18061.1,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "squeeze_1d_bb30_atr25",
+      "cell": "major:ranging",
+      "trades": 158,
+      "expPct": 2.621,
+      "pf": 1.63,
+      "isExpPct": 3.585,
+      "isTrades": 102,
+      "oosExpPct": 0.864,
+      "oosTrades": 56,
+      "wfPassed": 3,
+      "exZecUsd": 7051.52,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "squeeze_1d_bb30_atr25",
+      "cell": "mid:ranging",
+      "trades": 491,
+      "expPct": 3.523,
+      "pf": 1.83,
+      "isExpPct": 4.354,
+      "isTrades": 331,
+      "oosExpPct": 1.804,
+      "oosTrades": 160,
+      "wfPassed": 3,
+      "exZecUsd": 21544.74,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "squeeze_conf_1d_4h_up_vol",
+      "cell": "major:ranging",
+      "trades": 106,
+      "expPct": 1.601,
+      "pf": 1.36,
+      "isExpPct": 1.718,
+      "isTrades": 67,
+      "oosExpPct": 1.401,
+      "oosTrades": 39,
+      "wfPassed": 2,
+      "exZecUsd": 3067.15,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "squeeze_conf_1d_4h_up_vol",
+      "cell": "mid:ranging",
+      "trades": 348,
+      "expPct": 4.001,
+      "pf": 1.89,
+      "isExpPct": 4.953,
+      "isTrades": 248,
+      "oosExpPct": 1.641,
+      "oosTrades": 100,
+      "wfPassed": 3,
+      "exZecUsd": 15512.43,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_125",
+      "cell": "major:trending",
+      "trades": 59,
+      "expPct": 6.527,
+      "pf": 3.02,
+      "isExpPct": 9.083,
+      "isTrades": 42,
+      "oosExpPct": 0.213,
+      "oosTrades": 17,
+      "wfPassed": 3,
+      "exZecUsd": 7533.05,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_125",
+      "cell": "major:ranging",
+      "trades": 126,
+      "expPct": 2.327,
+      "pf": 1.61,
+      "isExpPct": 2.146,
+      "isTrades": 79,
+      "oosExpPct": 2.632,
+      "oosTrades": 47,
+      "wfPassed": 3,
+      "exZecUsd": 5774.8,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_125",
+      "cell": "mid:trending",
+      "trades": 168,
+      "expPct": 3.143,
+      "pf": 1.43,
+      "isExpPct": 3.658,
+      "isTrades": 109,
+      "oosExpPct": 2.192,
+      "oosTrades": 59,
+      "wfPassed": 3,
+      "exZecUsd": 3657.75,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_125",
+      "cell": "mid:ranging",
+      "trades": 435,
+      "expPct": 4.271,
+      "pf": 2.05,
+      "isExpPct": 4.943,
+      "isTrades": 299,
+      "oosExpPct": 2.792,
+      "oosTrades": 136,
+      "wfPassed": 3,
+      "exZecUsd": 23116.38,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_150",
+      "cell": "major:ranging",
+      "trades": 98,
+      "expPct": 1.196,
+      "pf": 1.25,
+      "isExpPct": 1.145,
+      "isTrades": 61,
+      "oosExpPct": 1.279,
+      "oosTrades": 37,
+      "wfPassed": 2,
+      "exZecUsd": 2002.13,
+      "prevStage3Passed": false
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_150",
+      "cell": "mid:ranging",
+      "trades": 349,
+      "expPct": 3.929,
+      "pf": 1.98,
+      "isExpPct": 4.248,
+      "isTrades": 244,
+      "oosExpPct": 3.186,
+      "oosTrades": 105,
+      "wfPassed": 3,
+      "exZecUsd": 16718.47,
+      "prevStage3Passed": false
+    }
+  ],
+  "verdictChangeCount": 14,
+  "verdictChanges": [
+    {
+      "strategy": "don_r5_1d_20_10_bb_ema200",
+      "cell": "major:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 101,
+      "expPct": 2.796,
+      "pf": 1.58,
+      "isExpPct": 3.645,
+      "oosExpPct": 1.328,
+      "wfPassed": 3,
+      "exZecUsd": 4378.7
+    },
+    {
+      "strategy": "don_r5_1d_20_10_bb_ema200",
+      "cell": "mid:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 218,
+      "expPct": 2.969,
+      "pf": 1.63,
+      "isExpPct": 3.845,
+      "oosExpPct": 0.766,
+      "wfPassed": 2,
+      "exZecUsd": 7065.9
+    },
+    {
+      "strategy": "squeeze_conf_1d_4h_uptrend",
+      "cell": "major:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 133,
+      "expPct": 2.698,
+      "pf": 1.61,
+      "isExpPct": 3.633,
+      "oosExpPct": 0.987,
+      "wfPassed": 3,
+      "exZecUsd": 6062.79
+    },
+    {
+      "strategy": "squeeze_conf_1d_4h_uptrend",
+      "cell": "mid:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 398,
+      "expPct": 3.938,
+      "pf": 1.89,
+      "isExpPct": 5.068,
+      "oosExpPct": 1.158,
+      "wfPassed": 3,
+      "exZecUsd": 18061.1
+    },
+    {
+      "strategy": "squeeze_1d_bb30_atr25",
+      "cell": "major:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 158,
+      "expPct": 2.621,
+      "pf": 1.63,
+      "isExpPct": 3.585,
+      "oosExpPct": 0.864,
+      "wfPassed": 3,
+      "exZecUsd": 7051.52
+    },
+    {
+      "strategy": "squeeze_1d_bb30_atr25",
+      "cell": "mid:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 491,
+      "expPct": 3.523,
+      "pf": 1.83,
+      "isExpPct": 4.354,
+      "oosExpPct": 1.804,
+      "wfPassed": 3,
+      "exZecUsd": 21544.74
+    },
+    {
+      "strategy": "squeeze_conf_1d_4h_up_vol",
+      "cell": "major:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 106,
+      "expPct": 1.601,
+      "pf": 1.36,
+      "isExpPct": 1.718,
+      "oosExpPct": 1.401,
+      "wfPassed": 2,
+      "exZecUsd": 3067.15
+    },
+    {
+      "strategy": "squeeze_conf_1d_4h_up_vol",
+      "cell": "mid:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 348,
+      "expPct": 4.001,
+      "pf": 1.89,
+      "isExpPct": 4.953,
+      "oosExpPct": 1.641,
+      "wfPassed": 3,
+      "exZecUsd": 15512.43
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_125",
+      "cell": "major:trending",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 59,
+      "expPct": 6.527,
+      "pf": 3.02,
+      "isExpPct": 9.083,
+      "oosExpPct": 0.213,
+      "wfPassed": 3,
+      "exZecUsd": 7533.05
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_125",
+      "cell": "major:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 126,
+      "expPct": 2.327,
+      "pf": 1.61,
+      "isExpPct": 2.146,
+      "oosExpPct": 2.632,
+      "wfPassed": 3,
+      "exZecUsd": 5774.8
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_125",
+      "cell": "mid:trending",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 168,
+      "expPct": 3.143,
+      "pf": 1.43,
+      "isExpPct": 3.658,
+      "oosExpPct": 2.192,
+      "wfPassed": 3,
+      "exZecUsd": 3657.75
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_125",
+      "cell": "mid:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 435,
+      "expPct": 4.271,
+      "pf": 2.05,
+      "isExpPct": 4.943,
+      "oosExpPct": 2.792,
+      "wfPassed": 3,
+      "exZecUsd": 23116.38
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_150",
+      "cell": "major:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 98,
+      "expPct": 1.196,
+      "pf": 1.25,
+      "isExpPct": 1.145,
+      "oosExpPct": 1.279,
+      "wfPassed": 2,
+      "exZecUsd": 2002.13
+    },
+    {
+      "strategy": "scan_squeeze_vol_1d_150",
+      "cell": "mid:ranging",
+      "from": "FAIL",
+      "to": "PASS",
+      "trades": 349,
+      "expPct": 3.929,
+      "pf": 1.98,
+      "isExpPct": 4.248,
+      "oosExpPct": 3.186,
+      "wfPassed": 3,
+      "exZecUsd": 16718.47
+    }
+  ],
+  "cellGateTable": {
+    "don_r5_1d_20_10_bb_ema200": {
+      "major:trending": {
+        "cell": "major:trending",
+        "tier": "major",
+        "regime": "trending",
+        "passed": false,
+        "trades": 38,
+        "expectancyPct": 2.817,
+        "profitFactor": 1.73
+      },
+      "major:ranging": {
+        "cell": "major:ranging",
+        "tier": "major",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 101,
+        "expectancyPct": 2.796,
+        "profitFactor": 1.58
+      },
+      "mid:trending": {
+        "cell": "mid:trending",
+        "tier": "mid",
+        "regime": "trending",
+        "passed": false,
+        "trades": 89,
+        "expectancyPct": 9.348,
+        "profitFactor": 2.41
+      },
+      "mid:ranging": {
+        "cell": "mid:ranging",
+        "tier": "mid",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 218,
+        "expectancyPct": 2.969,
+        "profitFactor": 1.63
+      },
+      "low_cap:trending": {
+        "cell": "low_cap:trending",
+        "tier": "low_cap",
+        "regime": "trending",
+        "passed": false,
+        "trades": 67,
+        "expectancyPct": -3.743,
+        "profitFactor": 0.62
+      },
+      "low_cap:ranging": {
+        "cell": "low_cap:ranging",
+        "tier": "low_cap",
+        "regime": "ranging",
+        "passed": false,
+        "trades": 160,
+        "expectancyPct": -1.232,
+        "profitFactor": 0.94
+      }
+    },
+    "squeeze_conf_1d_4h_uptrend": {
+      "major:trending": {
+        "cell": "major:trending",
+        "tier": "major",
+        "regime": "trending",
+        "passed": false,
+        "trades": 51,
+        "expectancyPct": 3.34,
+        "profitFactor": 1.78
+      },
+      "major:ranging": {
+        "cell": "major:ranging",
+        "tier": "major",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 133,
+        "expectancyPct": 2.698,
+        "profitFactor": 1.61
+      },
+      "mid:trending": {
+        "cell": "mid:trending",
+        "tier": "mid",
+        "regime": "trending",
+        "passed": false,
+        "trades": 135,
+        "expectancyPct": 2.774,
+        "profitFactor": 1.25
+      },
+      "mid:ranging": {
+        "cell": "mid:ranging",
+        "tier": "mid",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 398,
+        "expectancyPct": 3.938,
+        "profitFactor": 1.89
+      },
+      "low_cap:trending": {
+        "cell": "low_cap:trending",
+        "tier": "low_cap",
+        "regime": "trending",
+        "passed": false,
+        "trades": 148,
+        "expectancyPct": 0.09,
+        "profitFactor": 1.04
+      },
+      "low_cap:ranging": {
+        "cell": "low_cap:ranging",
+        "tier": "low_cap",
+        "regime": "ranging",
+        "passed": false,
+        "trades": 331,
+        "expectancyPct": -0.885,
+        "profitFactor": 0.97
+      }
+    },
+    "squeeze_1d_bb30_atr25": {
+      "major:trending": {
+        "cell": "major:trending",
+        "tier": "major",
+        "regime": "trending",
+        "passed": false,
+        "trades": 66,
+        "expectancyPct": 4.456,
+        "profitFactor": 2.1
+      },
+      "major:ranging": {
+        "cell": "major:ranging",
+        "tier": "major",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 158,
+        "expectancyPct": 2.621,
+        "profitFactor": 1.63
+      },
+      "mid:trending": {
+        "cell": "mid:trending",
+        "tier": "mid",
+        "regime": "trending",
+        "passed": false,
+        "trades": 201,
+        "expectancyPct": 1.32,
+        "profitFactor": 1.08
+      },
+      "mid:ranging": {
+        "cell": "mid:ranging",
+        "tier": "mid",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 491,
+        "expectancyPct": 3.523,
+        "profitFactor": 1.83
+      },
+      "low_cap:trending": {
+        "cell": "low_cap:trending",
+        "tier": "low_cap",
+        "regime": "trending",
+        "passed": false,
+        "trades": 224,
+        "expectancyPct": -0.698,
+        "profitFactor": 0.94
+      },
+      "low_cap:ranging": {
+        "cell": "low_cap:ranging",
+        "tier": "low_cap",
+        "regime": "ranging",
+        "passed": false,
+        "trades": 459,
+        "expectancyPct": 0.181,
+        "profitFactor": 1.18
+      }
+    },
+    "squeeze_conf_1d_4h_up_vol": {
+      "major:trending": {
+        "cell": "major:trending",
+        "tier": "major",
+        "regime": "trending",
+        "passed": false,
+        "trades": 41,
+        "expectancyPct": 2.976,
+        "profitFactor": 1.77
+      },
+      "major:ranging": {
+        "cell": "major:ranging",
+        "tier": "major",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 106,
+        "expectancyPct": 1.601,
+        "profitFactor": 1.36
+      },
+      "mid:trending": {
+        "cell": "mid:trending",
+        "tier": "mid",
+        "regime": "trending",
+        "passed": false,
+        "trades": 111,
+        "expectancyPct": 3.382,
+        "profitFactor": 1.35
+      },
+      "mid:ranging": {
+        "cell": "mid:ranging",
+        "tier": "mid",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 348,
+        "expectancyPct": 4.001,
+        "profitFactor": 1.89
+      },
+      "low_cap:trending": {
+        "cell": "low_cap:trending",
+        "tier": "low_cap",
+        "regime": "trending",
+        "passed": false,
+        "trades": 123,
+        "expectancyPct": -0.152,
+        "profitFactor": 1.07
+      },
+      "low_cap:ranging": {
+        "cell": "low_cap:ranging",
+        "tier": "low_cap",
+        "regime": "ranging",
+        "passed": false,
+        "trades": 282,
+        "expectancyPct": -0.412,
+        "profitFactor": 1.06
+      }
+    },
+    "scan_squeeze_vol_1d_125": {
+      "major:trending": {
+        "cell": "major:trending",
+        "tier": "major",
+        "regime": "trending",
+        "passed": true,
+        "trades": 59,
+        "expectancyPct": 6.527,
+        "profitFactor": 3.02
+      },
+      "major:ranging": {
+        "cell": "major:ranging",
+        "tier": "major",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 126,
+        "expectancyPct": 2.327,
+        "profitFactor": 1.61
+      },
+      "mid:trending": {
+        "cell": "mid:trending",
+        "tier": "mid",
+        "regime": "trending",
+        "passed": true,
+        "trades": 168,
+        "expectancyPct": 3.143,
+        "profitFactor": 1.43
+      },
+      "mid:ranging": {
+        "cell": "mid:ranging",
+        "tier": "mid",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 435,
+        "expectancyPct": 4.271,
+        "profitFactor": 2.05
+      },
+      "low_cap:trending": {
+        "cell": "low_cap:trending",
+        "tier": "low_cap",
+        "regime": "trending",
+        "passed": false,
+        "trades": 191,
+        "expectancyPct": 0.492,
+        "profitFactor": 1.21
+      },
+      "low_cap:ranging": {
+        "cell": "low_cap:ranging",
+        "tier": "low_cap",
+        "regime": "ranging",
+        "passed": false,
+        "trades": 401,
+        "expectancyPct": -0.275,
+        "profitFactor": 1.07
+      }
+    },
+    "scan_squeeze_vol_1d_150": {
+      "major:trending": {
+        "cell": "major:trending",
+        "tier": "major",
+        "regime": "trending",
+        "passed": false,
+        "trades": 42,
+        "expectancyPct": 3.314,
+        "profitFactor": 1.82
+      },
+      "major:ranging": {
+        "cell": "major:ranging",
+        "tier": "major",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 98,
+        "expectancyPct": 1.196,
+        "profitFactor": 1.25
+      },
+      "mid:trending": {
+        "cell": "mid:trending",
+        "tier": "mid",
+        "regime": "trending",
+        "passed": false,
+        "trades": 139,
+        "expectancyPct": 2.246,
+        "profitFactor": 1.22
+      },
+      "mid:ranging": {
+        "cell": "mid:ranging",
+        "tier": "mid",
+        "regime": "ranging",
+        "passed": true,
+        "trades": 349,
+        "expectancyPct": 3.929,
+        "profitFactor": 1.98
+      },
+      "low_cap:trending": {
+        "cell": "low_cap:trending",
+        "tier": "low_cap",
+        "regime": "trending",
+        "passed": false,
+        "trades": 159,
+        "expectancyPct": 0.685,
+        "profitFactor": 1.22
+      },
+      "low_cap:ranging": {
+        "cell": "low_cap:ranging",
+        "tier": "low_cap",
+        "regime": "ranging",
+        "passed": false,
+        "trades": 335,
+        "expectancyPct": 0.073,
+        "profitFactor": 1.15
+      }
+    }
+  },
+  "strategyReports": {
+    "don_r5_1d_20_10_bb_ema200": {
+      "id": "don_r5_1d_20_10_bb_ema200",
+      "name": "Donchian 1d (20/10, BB≤30, >EMA200)",
+      "window": "2018-01-01 → 2026 (coin lifetime, NO 2017)",
+      "totalTierGatedTrades": 673,
+      "passingCellCount": 2,
+      "cells": {
+        "major:trending": {
+          "cell": "major:trending",
+          "tier": "major",
+          "regime": "trending",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 4,
+          "prevStage3ExpPct": 5.407,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 6,
+              "expPct": -1.27
+            },
+            "2020": {
+              "trades": 4,
+              "expPct": 20.09
+            },
+            "2021": {
+              "trades": 11,
+              "expPct": -0.28
+            },
+            "2023": {
+              "trades": 9,
+              "expPct": 5.57
+            },
+            "2024": {
+              "trades": 3,
+              "expPct": -8.21
+            },
+            "2025": {
+              "trades": 4,
+              "expPct": 2.3
+            },
+            "2026": {
+              "trades": 1,
+              "expPct": 2.77
+            }
+          },
+          "agg": {
+            "trades": 38,
+            "wins": 17,
+            "losses": 21,
+            "winRate": 0.4474,
+            "totalReturnPct": 20.18,
+            "totalReturnUsd": 2017.75,
+            "expectancyUsd": 53.1,
+            "expectancyPct": 2.817,
+            "profitFactor": 1.73,
+            "maxDrawdownPct": 9.83,
+            "sharpe": 1.11,
+            "avgHoldingHours": 233.7,
+            "feesPaidUsd": 149.03,
+            "slippagePaidUsd": 149.03
+          },
+          "is": {
+            "trades": 30,
+            "wins": 13,
+            "losses": 17,
+            "winRate": 0.4333,
+            "totalReturnPct": 22.71,
+            "totalReturnUsd": 2271.41,
+            "expectancyUsd": 75.71,
+            "expectancyPct": 3.991,
+            "profitFactor": 2.11,
+            "maxDrawdownPct": 8.21,
+            "sharpe": 1.28,
+            "avgHoldingHours": 226.4,
+            "feesPaidUsd": 115.56,
+            "slippagePaidUsd": 115.56
+          },
+          "oos": {
+            "trades": 8,
+            "wins": 4,
+            "losses": 4,
+            "winRate": 0.5,
+            "totalReturnPct": -2.54,
+            "totalReturnUsd": -253.66,
+            "expectancyUsd": -31.71,
+            "expectancyPct": -1.584,
+            "profitFactor": 0.65,
+            "maxDrawdownPct": 5.86,
+            "sharpe": -0.58,
+            "avgHoldingHours": 261,
+            "feesPaidUsd": 33.47,
+            "slippagePaidUsd": 33.47
+          },
+          "exZecUsd": 2017.75,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 20,
+              "expPct": 3.904,
+              "pf": 2,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 10,
+              "expPct": 4.165,
+              "pf": 2.67,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 8,
+              "expPct": -1.584,
+              "pf": 0.65,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "major:ranging": {
+          "cell": "major:ranging",
+          "tier": "major",
+          "regime": "ranging",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 8,
+          "prevStage3ExpPct": -0.514,
+          "verdictChanged": true,
+          "byYear": {
+            "2018": {
+              "trades": 1,
+              "expPct": -12.48
+            },
+            "2019": {
+              "trades": 5,
+              "expPct": -2.02
+            },
+            "2020": {
+              "trades": 15,
+              "expPct": 5.42
+            },
+            "2021": {
+              "trades": 15,
+              "expPct": 17.48
+            },
+            "2022": {
+              "trades": 6,
+              "expPct": -3.39
+            },
+            "2023": {
+              "trades": 11,
+              "expPct": -5.28
+            },
+            "2024": {
+              "trades": 27,
+              "expPct": 0.26
+            },
+            "2025": {
+              "trades": 14,
+              "expPct": 2.55
+            },
+            "2026": {
+              "trades": 7,
+              "expPct": -0.42
+            }
+          },
+          "agg": {
+            "trades": 101,
+            "wins": 40,
+            "losses": 61,
+            "winRate": 0.396,
+            "totalReturnPct": 43.79,
+            "totalReturnUsd": 4378.7,
+            "expectancyUsd": 43.35,
+            "expectancyPct": 2.796,
+            "profitFactor": 1.58,
+            "maxDrawdownPct": 13.53,
+            "sharpe": 1.53,
+            "avgHoldingHours": 245,
+            "feesPaidUsd": 446.01,
+            "slippagePaidUsd": 446.02
+          },
+          "is": {
+            "trades": 64,
+            "wins": 24,
+            "losses": 40,
+            "winRate": 0.375,
+            "totalReturnPct": 32.15,
+            "totalReturnUsd": 3215.46,
+            "expectancyUsd": 50.24,
+            "expectancyPct": 3.645,
+            "profitFactor": 1.61,
+            "maxDrawdownPct": 15.59,
+            "sharpe": 1.31,
+            "avgHoldingHours": 249.8,
+            "feesPaidUsd": 264.98,
+            "slippagePaidUsd": 264.99
+          },
+          "oos": {
+            "trades": 37,
+            "wins": 16,
+            "losses": 21,
+            "winRate": 0.4324,
+            "totalReturnPct": 11.63,
+            "totalReturnUsd": 1163.24,
+            "expectancyUsd": 31.44,
+            "expectancyPct": 1.328,
+            "profitFactor": 1.51,
+            "maxDrawdownPct": 5.47,
+            "sharpe": 0.95,
+            "avgHoldingHours": 236.8,
+            "feesPaidUsd": 181.03,
+            "slippagePaidUsd": 181.03
+          },
+          "exZecUsd": 4378.7,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 27,
+              "expPct": 7.406,
+              "pf": 2.93,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 26,
+              "expPct": 1.637,
+              "pf": 0.98,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 48,
+              "expPct": 0.831,
+              "pf": 1.24,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "mid:trending": {
+          "cell": "mid:trending",
+          "tier": "mid",
+          "regime": "trending",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 19,
+          "prevStage3ExpPct": -0.494,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 3,
+              "expPct": 14.7
+            },
+            "2020": {
+              "trades": 6,
+              "expPct": 17.69
+            },
+            "2021": {
+              "trades": 14,
+              "expPct": 37.93
+            },
+            "2022": {
+              "trades": 5,
+              "expPct": -8.36
+            },
+            "2023": {
+              "trades": 22,
+              "expPct": 12.13
+            },
+            "2024": {
+              "trades": 11,
+              "expPct": 0.24
+            },
+            "2025": {
+              "trades": 14,
+              "expPct": -2.12
+            },
+            "2026": {
+              "trades": 14,
+              "expPct": -3.38
+            }
+          },
+          "agg": {
+            "trades": 89,
+            "wins": 30,
+            "losses": 59,
+            "winRate": 0.3371,
+            "totalReturnPct": 81.99,
+            "totalReturnUsd": 8199.29,
+            "expectancyUsd": 92.13,
+            "expectancyPct": 9.348,
+            "profitFactor": 2.41,
+            "maxDrawdownPct": 7.27,
+            "sharpe": 1.63,
+            "avgHoldingHours": 202.2,
+            "feesPaidUsd": 224.34,
+            "slippagePaidUsd": 224.35
+          },
+          "is": {
+            "trades": 61,
+            "wins": 22,
+            "losses": 39,
+            "winRate": 0.3607,
+            "totalReturnPct": 85.21,
+            "totalReturnUsd": 8521.32,
+            "expectancyUsd": 139.69,
+            "expectancyPct": 14.551,
+            "profitFactor": 3.26,
+            "maxDrawdownPct": 3.24,
+            "sharpe": 1.79,
+            "avgHoldingHours": 204.6,
+            "feesPaidUsd": 158.82,
+            "slippagePaidUsd": 158.82
+          },
+          "oos": {
+            "trades": 28,
+            "wins": 8,
+            "losses": 20,
+            "winRate": 0.2857,
+            "totalReturnPct": -3.22,
+            "totalReturnUsd": -322.02,
+            "expectancyUsd": -11.5,
+            "expectancyPct": -1.986,
+            "profitFactor": 0.84,
+            "maxDrawdownPct": 12.81,
+            "sharpe": -0.55,
+            "avgHoldingHours": 197.1,
+            "feesPaidUsd": 65.52,
+            "slippagePaidUsd": 65.52
+          },
+          "exZecUsd": 7216.47,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 22,
+              "expPct": 31.492,
+              "pf": 7.52,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 32,
+              "expPct": 6.866,
+              "pf": 1.89,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 35,
+              "expPct": -2.3,
+              "pf": 0.78,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "mid:ranging": {
+          "cell": "mid:ranging",
+          "tier": "mid",
+          "regime": "ranging",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 30,
+          "prevStage3ExpPct": -1.791,
+          "verdictChanged": true,
+          "byYear": {
+            "2019": {
+              "trades": 3,
+              "expPct": -1.82
+            },
+            "2020": {
+              "trades": 29,
+              "expPct": 8.33
+            },
+            "2021": {
+              "trades": 38,
+              "expPct": 7.7
+            },
+            "2022": {
+              "trades": 3,
+              "expPct": 5.91
+            },
+            "2023": {
+              "trades": 32,
+              "expPct": 4.34
+            },
+            "2024": {
+              "trades": 52,
+              "expPct": -0.12
+            },
+            "2025": {
+              "trades": 46,
+              "expPct": -1.21
+            },
+            "2026": {
+              "trades": 15,
+              "expPct": 1.59
+            }
+          },
+          "agg": {
+            "trades": 218,
+            "wins": 82,
+            "losses": 136,
+            "winRate": 0.3761,
+            "totalReturnPct": 85.59,
+            "totalReturnUsd": 8559.22,
+            "expectancyUsd": 39.26,
+            "expectancyPct": 2.969,
+            "profitFactor": 1.63,
+            "maxDrawdownPct": 17.69,
+            "sharpe": 1.55,
+            "avgHoldingHours": 237.1,
+            "feesPaidUsd": 582.49,
+            "slippagePaidUsd": 582.5
+          },
+          "is": {
+            "trades": 156,
+            "wins": 58,
+            "losses": 98,
+            "winRate": 0.3718,
+            "totalReturnPct": 73.48,
+            "totalReturnUsd": 7347.94,
+            "expectancyUsd": 47.1,
+            "expectancyPct": 3.845,
+            "profitFactor": 1.74,
+            "maxDrawdownPct": 14.85,
+            "sharpe": 1.5,
+            "avgHoldingHours": 225.7,
+            "feesPaidUsd": 405.22,
+            "slippagePaidUsd": 405.23
+          },
+          "oos": {
+            "trades": 62,
+            "wins": 24,
+            "losses": 38,
+            "winRate": 0.3871,
+            "totalReturnPct": 12.11,
+            "totalReturnUsd": 1211.28,
+            "expectancyUsd": 19.54,
+            "expectancyPct": 0.766,
+            "profitFactor": 1.33,
+            "maxDrawdownPct": 9.87,
+            "sharpe": 0.38,
+            "avgHoldingHours": 265.9,
+            "feesPaidUsd": 177.27,
+            "slippagePaidUsd": 177.27
+          },
+          "exZecUsd": 7065.9,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 55,
+              "expPct": 10.545,
+              "pf": 2.82,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 68,
+              "expPct": 2.955,
+              "pf": 1.92,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 95,
+              "expPct": -1.407,
+              "pf": 0.9,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": true
+        },
+        "low_cap:trending": {
+          "cell": "low_cap:trending",
+          "tier": "low_cap",
+          "regime": "trending",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 22,
+          "prevStage3ExpPct": -6.274,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 2,
+              "expPct": -7.34
+            },
+            "2020": {
+              "trades": 1,
+              "expPct": 43.87
+            },
+            "2021": {
+              "trades": 8,
+              "expPct": -1.92
+            },
+            "2022": {
+              "trades": 1,
+              "expPct": -5.56
+            },
+            "2023": {
+              "trades": 15,
+              "expPct": -3.72
+            },
+            "2024": {
+              "trades": 15,
+              "expPct": -6.23
+            },
+            "2025": {
+              "trades": 6,
+              "expPct": -2.76
+            },
+            "2026": {
+              "trades": 19,
+              "expPct": -4.91
+            }
+          },
+          "agg": {
+            "trades": 67,
+            "wins": 15,
+            "losses": 52,
+            "winRate": 0.2239,
+            "totalReturnPct": -14.18,
+            "totalReturnUsd": -1417.51,
+            "expectancyUsd": -21.16,
+            "expectancyPct": -3.743,
+            "profitFactor": 0.62,
+            "maxDrawdownPct": 19.79,
+            "sharpe": -1.86,
+            "avgHoldingHours": 156.2,
+            "feesPaidUsd": 95.33,
+            "slippagePaidUsd": 95.33
+          },
+          "is": {
+            "trades": 47,
+            "wins": 11,
+            "losses": 36,
+            "winRate": 0.234,
+            "totalReturnPct": -12.81,
+            "totalReturnUsd": -1281.44,
+            "expectancyUsd": -27.26,
+            "expectancyPct": -4.144,
+            "profitFactor": 0.51,
+            "maxDrawdownPct": 14.71,
+            "sharpe": -1.72,
+            "avgHoldingHours": 136.9,
+            "feesPaidUsd": 64.65,
+            "slippagePaidUsd": 64.65
+          },
+          "oos": {
+            "trades": 20,
+            "wins": 4,
+            "losses": 16,
+            "winRate": 0.2,
+            "totalReturnPct": -1.36,
+            "totalReturnUsd": -136.07,
+            "expectancyUsd": -6.8,
+            "expectancyPct": -2.8,
+            "profitFactor": 0.87,
+            "maxDrawdownPct": 5.84,
+            "sharpe": -0.74,
+            "avgHoldingHours": 201.6,
+            "feesPaidUsd": 30.68,
+            "slippagePaidUsd": 30.68
+          },
+          "exZecUsd": -1417.51,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 10,
+              "expPct": 3.578,
+              "pf": 1.72,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 25,
+              "expPct": -3.385,
+              "pf": 0.46,
+              "positive": false
+            },
+            {
+              "fold": 3,
+              "trades": 32,
+              "expPct": -6.31,
+              "pf": 0.47,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 1,
+          "passed": false
+        },
+        "low_cap:ranging": {
+          "cell": "low_cap:ranging",
+          "tier": "low_cap",
+          "regime": "ranging",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 32,
+          "prevStage3ExpPct": -5.112,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 1,
+              "expPct": 9.12
+            },
+            "2020": {
+              "trades": 20,
+              "expPct": -2.4
+            },
+            "2021": {
+              "trades": 25,
+              "expPct": 4.16
+            },
+            "2022": {
+              "trades": 3,
+              "expPct": -4.92
+            },
+            "2023": {
+              "trades": 22,
+              "expPct": -0.12
+            },
+            "2024": {
+              "trades": 39,
+              "expPct": -1.55
+            },
+            "2025": {
+              "trades": 29,
+              "expPct": -2.95
+            },
+            "2026": {
+              "trades": 21,
+              "expPct": -4.71
+            }
+          },
+          "agg": {
+            "trades": 160,
+            "wins": 46,
+            "losses": 114,
+            "winRate": 0.2875,
+            "totalReturnPct": -4.59,
+            "totalReturnUsd": -459.16,
+            "expectancyUsd": -2.87,
+            "expectancyPct": -1.232,
+            "profitFactor": 0.94,
+            "maxDrawdownPct": 24.12,
+            "sharpe": -0.82,
+            "avgHoldingHours": 169.5,
+            "feesPaidUsd": 276.32,
+            "slippagePaidUsd": 276.32
+          },
+          "is": {
+            "trades": 125,
+            "wins": 33,
+            "losses": 92,
+            "winRate": 0.264,
+            "totalReturnPct": 1.23,
+            "totalReturnUsd": 122.73,
+            "expectancyUsd": 0.98,
+            "expectancyPct": -0.953,
+            "profitFactor": 1.02,
+            "maxDrawdownPct": 16.49,
+            "sharpe": -0.51,
+            "avgHoldingHours": 178.8,
+            "feesPaidUsd": 204.33,
+            "slippagePaidUsd": 204.33
+          },
+          "oos": {
+            "trades": 35,
+            "wins": 13,
+            "losses": 22,
+            "winRate": 0.3714,
+            "totalReturnPct": -5.82,
+            "totalReturnUsd": -581.88,
+            "expectancyUsd": -16.63,
+            "expectancyPct": -2.23,
+            "profitFactor": 0.68,
+            "maxDrawdownPct": 12.26,
+            "sharpe": -1.1,
+            "avgHoldingHours": 136.5,
+            "feesPaidUsd": 71.99,
+            "slippagePaidUsd": 71.99
+          },
+          "exZecUsd": -459.16,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 41,
+              "expPct": 2.033,
+              "pf": 1.29,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 50,
+              "expPct": 0.581,
+              "pf": 1.45,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 69,
+              "expPct": -4.487,
+              "pf": 0.44,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        }
+      }
+    },
+    "squeeze_conf_1d_4h_uptrend": {
+      "id": "squeeze_conf_1d_4h_uptrend",
+      "name": "Squeeze 1d + 4h uptrend (#1)",
+      "window": "2018-01-01 → 2026 (coin lifetime, NO 2017)",
+      "totalTierGatedTrades": 1196,
+      "passingCellCount": 2,
+      "cells": {
+        "major:trending": {
+          "cell": "major:trending",
+          "tier": "major",
+          "regime": "trending",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 2,
+          "prevStage3ExpPct": 1.37,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 6,
+              "expPct": -2.68
+            },
+            "2020": {
+              "trades": 7,
+              "expPct": 12.31
+            },
+            "2021": {
+              "trades": 10,
+              "expPct": 8.12
+            },
+            "2022": {
+              "trades": 3,
+              "expPct": -8.49
+            },
+            "2023": {
+              "trades": 13,
+              "expPct": 4.76
+            },
+            "2024": {
+              "trades": 3,
+              "expPct": -7.4
+            },
+            "2025": {
+              "trades": 3,
+              "expPct": 7.17
+            },
+            "2026": {
+              "trades": 6,
+              "expPct": -2.77
+            }
+          },
+          "agg": {
+            "trades": 51,
+            "wins": 23,
+            "losses": 28,
+            "winRate": 0.451,
+            "totalReturnPct": 27.51,
+            "totalReturnUsd": 2751.22,
+            "expectancyUsd": 53.95,
+            "expectancyPct": 3.34,
+            "profitFactor": 1.78,
+            "maxDrawdownPct": 10.35,
+            "sharpe": 1.46,
+            "avgHoldingHours": 245.2,
+            "feesPaidUsd": 207.4,
+            "slippagePaidUsd": 207.4
+          },
+          "is": {
+            "trades": 39,
+            "wins": 19,
+            "losses": 20,
+            "winRate": 0.4872,
+            "totalReturnPct": 31.39,
+            "totalReturnUsd": 3139.37,
+            "expectancyUsd": 80.5,
+            "expectancyPct": 4.812,
+            "profitFactor": 2.2,
+            "maxDrawdownPct": 6.87,
+            "sharpe": 1.66,
+            "avgHoldingHours": 236.9,
+            "feesPaidUsd": 153.66,
+            "slippagePaidUsd": 153.67
+          },
+          "oos": {
+            "trades": 12,
+            "wins": 4,
+            "losses": 8,
+            "winRate": 0.3333,
+            "totalReturnPct": -3.88,
+            "totalReturnUsd": -388.15,
+            "expectancyUsd": -32.35,
+            "expectancyPct": -1.444,
+            "profitFactor": 0.58,
+            "maxDrawdownPct": 6.64,
+            "sharpe": -0.78,
+            "avgHoldingHours": 272,
+            "feesPaidUsd": 53.73,
+            "slippagePaidUsd": 53.73
+          },
+          "exZecUsd": 2751.22,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 22,
+              "expPct": 7.262,
+              "pf": 2.7,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 17,
+              "expPct": 1.643,
+              "pf": 1.32,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 12,
+              "expPct": -1.444,
+              "pf": 0.58,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "major:ranging": {
+          "cell": "major:ranging",
+          "tier": "major",
+          "regime": "ranging",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 8,
+          "prevStage3ExpPct": 2.73,
+          "verdictChanged": true,
+          "byYear": {
+            "2019": {
+              "trades": 18,
+              "expPct": 1.46
+            },
+            "2020": {
+              "trades": 17,
+              "expPct": 3.01
+            },
+            "2021": {
+              "trades": 15,
+              "expPct": 18.16
+            },
+            "2022": {
+              "trades": 14,
+              "expPct": -1.84
+            },
+            "2023": {
+              "trades": 13,
+              "expPct": -0.02
+            },
+            "2024": {
+              "trades": 22,
+              "expPct": 0.55
+            },
+            "2025": {
+              "trades": 17,
+              "expPct": 1.41
+            },
+            "2026": {
+              "trades": 17,
+              "expPct": -0.07
+            }
+          },
+          "agg": {
+            "trades": 133,
+            "wins": 51,
+            "losses": 82,
+            "winRate": 0.3835,
+            "totalReturnPct": 60.63,
+            "totalReturnUsd": 6062.79,
+            "expectancyUsd": 45.58,
+            "expectancyPct": 2.698,
+            "profitFactor": 1.61,
+            "maxDrawdownPct": 12.75,
+            "sharpe": 1.88,
+            "avgHoldingHours": 227.5,
+            "feesPaidUsd": 594.95,
+            "slippagePaidUsd": 594.95
+          },
+          "is": {
+            "trades": 86,
+            "wins": 33,
+            "losses": 53,
+            "winRate": 0.3837,
+            "totalReturnPct": 49.41,
+            "totalReturnUsd": 4940.91,
+            "expectancyUsd": 57.45,
+            "expectancyPct": 3.633,
+            "profitFactor": 1.73,
+            "maxDrawdownPct": 14.66,
+            "sharpe": 1.72,
+            "avgHoldingHours": 234.4,
+            "feesPaidUsd": 366.37,
+            "slippagePaidUsd": 366.37
+          },
+          "oos": {
+            "trades": 47,
+            "wins": 18,
+            "losses": 29,
+            "winRate": 0.383,
+            "totalReturnPct": 11.22,
+            "totalReturnUsd": 1121.89,
+            "expectancyUsd": 23.87,
+            "expectancyPct": 0.987,
+            "profitFactor": 1.35,
+            "maxDrawdownPct": 5.81,
+            "sharpe": 0.8,
+            "avgHoldingHours": 215,
+            "feesPaidUsd": 228.58,
+            "slippagePaidUsd": 228.58
+          },
+          "exZecUsd": 6062.79,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 42,
+              "expPct": 6.962,
+              "pf": 2.48,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 38,
+              "expPct": 0.239,
+              "pf": 1.09,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 53,
+              "expPct": 1.082,
+              "pf": 1.36,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "mid:trending": {
+          "cell": "mid:trending",
+          "tier": "mid",
+          "regime": "trending",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 11,
+          "prevStage3ExpPct": -3.445,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 8,
+              "expPct": -1.65
+            },
+            "2020": {
+              "trades": 8,
+              "expPct": -3.36
+            },
+            "2021": {
+              "trades": 17,
+              "expPct": 15.84
+            },
+            "2022": {
+              "trades": 10,
+              "expPct": -7.94
+            },
+            "2023": {
+              "trades": 27,
+              "expPct": 9.71
+            },
+            "2024": {
+              "trades": 12,
+              "expPct": -4.2
+            },
+            "2025": {
+              "trades": 21,
+              "expPct": 4.35
+            },
+            "2026": {
+              "trades": 32,
+              "expPct": -2.45
+            }
+          },
+          "agg": {
+            "trades": 135,
+            "wins": 41,
+            "losses": 94,
+            "winRate": 0.3037,
+            "totalReturnPct": 23.39,
+            "totalReturnUsd": 2339.06,
+            "expectancyUsd": 17.33,
+            "expectancyPct": 2.774,
+            "profitFactor": 1.25,
+            "maxDrawdownPct": 16.22,
+            "sharpe": 1.16,
+            "avgHoldingHours": 195.9,
+            "feesPaidUsd": 333.73,
+            "slippagePaidUsd": 333.74
+          },
+          "is": {
+            "trades": 84,
+            "wins": 28,
+            "losses": 56,
+            "winRate": 0.3333,
+            "totalReturnPct": 29.3,
+            "totalReturnUsd": 2929.75,
+            "expectancyUsd": 34.88,
+            "expectancyPct": 4.874,
+            "profitFactor": 1.55,
+            "maxDrawdownPct": 7.72,
+            "sharpe": 1.43,
+            "avgHoldingHours": 188.3,
+            "feesPaidUsd": 199.56,
+            "slippagePaidUsd": 199.56
+          },
+          "oos": {
+            "trades": 51,
+            "wins": 13,
+            "losses": 38,
+            "winRate": 0.2549,
+            "totalReturnPct": -5.91,
+            "totalReturnUsd": -590.69,
+            "expectancyUsd": -11.58,
+            "expectancyPct": -0.685,
+            "profitFactor": 0.86,
+            "maxDrawdownPct": 24.98,
+            "sharpe": -0.24,
+            "avgHoldingHours": 208.5,
+            "feesPaidUsd": 134.17,
+            "slippagePaidUsd": 134.17
+          },
+          "exZecUsd": 594.92,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 27,
+              "expPct": 8.584,
+              "pf": 1.86,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 46,
+              "expPct": 3.291,
+              "pf": 1.5,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 62,
+              "expPct": -0.14,
+              "pf": 0.87,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "mid:ranging": {
+          "cell": "mid:ranging",
+          "tier": "mid",
+          "regime": "ranging",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 31,
+          "prevStage3ExpPct": 13.156,
+          "verdictChanged": true,
+          "byYear": {
+            "2018": {
+              "trades": 1,
+              "expPct": -9.41
+            },
+            "2019": {
+              "trades": 10,
+              "expPct": 7.94
+            },
+            "2020": {
+              "trades": 45,
+              "expPct": 5.32
+            },
+            "2021": {
+              "trades": 57,
+              "expPct": 15.98
+            },
+            "2022": {
+              "trades": 47,
+              "expPct": -0.54
+            },
+            "2023": {
+              "trades": 55,
+              "expPct": 3.42
+            },
+            "2024": {
+              "trades": 62,
+              "expPct": -0.57
+            },
+            "2025": {
+              "trades": 62,
+              "expPct": -0.78
+            },
+            "2026": {
+              "trades": 59,
+              "expPct": 4.54
+            }
+          },
+          "agg": {
+            "trades": 398,
+            "wins": 158,
+            "losses": 240,
+            "winRate": 0.397,
+            "totalReturnPct": 199.42,
+            "totalReturnUsd": 19942.29,
+            "expectancyUsd": 50.11,
+            "expectancyPct": 3.938,
+            "profitFactor": 1.89,
+            "maxDrawdownPct": 8.11,
+            "sharpe": 1.92,
+            "avgHoldingHours": 208.8,
+            "feesPaidUsd": 1099.33,
+            "slippagePaidUsd": 1099.35
+          },
+          "is": {
+            "trades": 283,
+            "wins": 117,
+            "losses": 166,
+            "winRate": 0.4134,
+            "totalReturnPct": 179.35,
+            "totalReturnUsd": 17935.37,
+            "expectancyUsd": 63.38,
+            "expectancyPct": 5.068,
+            "profitFactor": 2.13,
+            "maxDrawdownPct": 5.29,
+            "sharpe": 2.18,
+            "avgHoldingHours": 210.7,
+            "feesPaidUsd": 753.63,
+            "slippagePaidUsd": 753.65
+          },
+          "oos": {
+            "trades": 115,
+            "wins": 41,
+            "losses": 74,
+            "winRate": 0.3565,
+            "totalReturnPct": 20.07,
+            "totalReturnUsd": 2006.91,
+            "expectancyUsd": 17.45,
+            "expectancyPct": 1.158,
+            "profitFactor": 1.3,
+            "maxDrawdownPct": 19.62,
+            "sharpe": 0.71,
+            "avgHoldingHours": 203.9,
+            "feesPaidUsd": 345.7,
+            "slippagePaidUsd": 345.7
+          },
+          "exZecUsd": 18061.1,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 74,
+              "expPct": 12.615,
+              "pf": 3.92,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 142,
+              "expPct": 3.126,
+              "pf": 1.75,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 182,
+              "expPct": 1.044,
+              "pf": 1.29,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "low_cap:trending": {
+          "cell": "low_cap:trending",
+          "tier": "low_cap",
+          "regime": "trending",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 25,
+          "prevStage3ExpPct": -3.468,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 3,
+              "expPct": 40.24
+            },
+            "2020": {
+              "trades": 4,
+              "expPct": 5.67
+            },
+            "2021": {
+              "trades": 14,
+              "expPct": -2.56
+            },
+            "2022": {
+              "trades": 11,
+              "expPct": 1.94
+            },
+            "2023": {
+              "trades": 30,
+              "expPct": 2.33
+            },
+            "2024": {
+              "trades": 15,
+              "expPct": 7.49
+            },
+            "2025": {
+              "trades": 16,
+              "expPct": -3.34
+            },
+            "2026": {
+              "trades": 55,
+              "expPct": -4.44
+            }
+          },
+          "agg": {
+            "trades": 148,
+            "wins": 41,
+            "losses": 107,
+            "winRate": 0.277,
+            "totalReturnPct": 2.75,
+            "totalReturnUsd": 274.89,
+            "expectancyUsd": 1.86,
+            "expectancyPct": 0.09,
+            "profitFactor": 1.04,
+            "maxDrawdownPct": 15.07,
+            "sharpe": 0.04,
+            "avgHoldingHours": 159.2,
+            "feesPaidUsd": 230.04,
+            "slippagePaidUsd": 230.04
+          },
+          "is": {
+            "trades": 105,
+            "wins": 33,
+            "losses": 72,
+            "winRate": 0.3143,
+            "totalReturnPct": 13.46,
+            "totalReturnUsd": 1346.06,
+            "expectancyUsd": 12.82,
+            "expectancyPct": 1.434,
+            "profitFactor": 1.26,
+            "maxDrawdownPct": 9.11,
+            "sharpe": 0.54,
+            "avgHoldingHours": 157.7,
+            "feesPaidUsd": 158.7,
+            "slippagePaidUsd": 158.7
+          },
+          "oos": {
+            "trades": 43,
+            "wins": 8,
+            "losses": 35,
+            "winRate": 0.186,
+            "totalReturnPct": -10.71,
+            "totalReturnUsd": -1071.17,
+            "expectancyUsd": -24.91,
+            "expectancyPct": -3.192,
+            "profitFactor": 0.58,
+            "maxDrawdownPct": 14.81,
+            "sharpe": -1.29,
+            "avgHoldingHours": 163,
+            "feesPaidUsd": 71.34,
+            "slippagePaidUsd": 71.34
+          },
+          "exZecUsd": 274.89,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 20,
+              "expPct": 6.472,
+              "pf": 2.37,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 50,
+              "expPct": 4.613,
+              "pf": 1.72,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 78,
+              "expPct": -4.446,
+              "pf": 0.52,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "low_cap:ranging": {
+          "cell": "low_cap:ranging",
+          "tier": "low_cap",
+          "regime": "ranging",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 32,
+          "prevStage3ExpPct": -0.293,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 5,
+              "expPct": -2.12
+            },
+            "2020": {
+              "trades": 25,
+              "expPct": 1.04
+            },
+            "2021": {
+              "trades": 30,
+              "expPct": 6.87
+            },
+            "2022": {
+              "trades": 33,
+              "expPct": -5.44
+            },
+            "2023": {
+              "trades": 42,
+              "expPct": 2.36
+            },
+            "2024": {
+              "trades": 59,
+              "expPct": -2.68
+            },
+            "2025": {
+              "trades": 66,
+              "expPct": -4.28
+            },
+            "2026": {
+              "trades": 71,
+              "expPct": 0.1
+            }
+          },
+          "agg": {
+            "trades": 331,
+            "wins": 96,
+            "losses": 235,
+            "winRate": 0.29,
+            "totalReturnPct": -4.24,
+            "totalReturnUsd": -424.43,
+            "expectancyUsd": -1.28,
+            "expectancyPct": -0.885,
+            "profitFactor": 0.97,
+            "maxDrawdownPct": 22.08,
+            "sharpe": -0.72,
+            "avgHoldingHours": 179.1,
+            "feesPaidUsd": 576.3,
+            "slippagePaidUsd": 576.3
+          },
+          "is": {
+            "trades": 242,
+            "wins": 66,
+            "losses": 176,
+            "winRate": 0.2727,
+            "totalReturnPct": 6.34,
+            "totalReturnUsd": 633.73,
+            "expectancyUsd": 2.62,
+            "expectancyPct": -0.528,
+            "profitFactor": 1.06,
+            "maxDrawdownPct": 15.97,
+            "sharpe": -0.38,
+            "avgHoldingHours": 186,
+            "feesPaidUsd": 404.22,
+            "slippagePaidUsd": 404.23
+          },
+          "oos": {
+            "trades": 89,
+            "wins": 30,
+            "losses": 59,
+            "winRate": 0.3371,
+            "totalReturnPct": -10.58,
+            "totalReturnUsd": -1058.16,
+            "expectancyUsd": -11.89,
+            "expectancyPct": -1.855,
+            "profitFactor": 0.74,
+            "maxDrawdownPct": 16.59,
+            "sharpe": -1.45,
+            "avgHoldingHours": 160.2,
+            "feesPaidUsd": 172.08,
+            "slippagePaidUsd": 172.08
+          },
+          "exZecUsd": -424.43,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 45,
+              "expPct": 6.188,
+              "pf": 2.27,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 110,
+              "expPct": -0.841,
+              "pf": 1.09,
+              "positive": false
+            },
+            {
+              "fold": 3,
+              "trades": 176,
+              "expPct": -2.721,
+              "pf": 0.67,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 1,
+          "passed": false
+        }
+      }
+    },
+    "squeeze_1d_bb30_atr25": {
+      "id": "squeeze_1d_bb30_atr25",
+      "name": "Squeeze 1d (BB≤30, 2.5x ATR)",
+      "window": "2018-01-01 → 2026 (coin lifetime, NO 2017)",
+      "totalTierGatedTrades": 1599,
+      "passingCellCount": 2,
+      "cells": {
+        "major:trending": {
+          "cell": "major:trending",
+          "tier": "major",
+          "regime": "trending",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 13,
+          "prevStage3ExpPct": -0.91,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 9,
+              "expPct": -0.68
+            },
+            "2020": {
+              "trades": 13,
+              "expPct": 8.16
+            },
+            "2021": {
+              "trades": 11,
+              "expPct": 11.95
+            },
+            "2022": {
+              "trades": 4,
+              "expPct": 7.81
+            },
+            "2023": {
+              "trades": 12,
+              "expPct": 6.05
+            },
+            "2024": {
+              "trades": 3,
+              "expPct": -6.37
+            },
+            "2025": {
+              "trades": 5,
+              "expPct": 0.65
+            },
+            "2026": {
+              "trades": 9,
+              "expPct": -2.81
+            }
+          },
+          "agg": {
+            "trades": 66,
+            "wins": 31,
+            "losses": 35,
+            "winRate": 0.4697,
+            "totalReturnPct": 50.8,
+            "totalReturnUsd": 5079.91,
+            "expectancyUsd": 76.97,
+            "expectancyPct": 4.456,
+            "profitFactor": 2.1,
+            "maxDrawdownPct": 12.88,
+            "sharpe": 2.12,
+            "avgHoldingHours": 248,
+            "feesPaidUsd": 270.18,
+            "slippagePaidUsd": 270.19
+          },
+          "is": {
+            "trades": 49,
+            "wins": 26,
+            "losses": 23,
+            "winRate": 0.5306,
+            "totalReturnPct": 58.3,
+            "totalReturnUsd": 5829.58,
+            "expectancyUsd": 118.97,
+            "expectancyPct": 6.842,
+            "profitFactor": 2.86,
+            "maxDrawdownPct": 8.85,
+            "sharpe": 2.53,
+            "avgHoldingHours": 263.5,
+            "feesPaidUsd": 197.69,
+            "slippagePaidUsd": 197.7
+          },
+          "oos": {
+            "trades": 17,
+            "wins": 5,
+            "losses": 12,
+            "winRate": 0.2941,
+            "totalReturnPct": -7.5,
+            "totalReturnUsd": -749.67,
+            "expectancyUsd": -44.1,
+            "expectancyPct": -2.421,
+            "profitFactor": 0.5,
+            "maxDrawdownPct": 10.29,
+            "sharpe": -1.5,
+            "avgHoldingHours": 203.3,
+            "feesPaidUsd": 72.49,
+            "slippagePaidUsd": 72.49
+          },
+          "exZecUsd": 5079.91,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 32,
+              "expPct": 7.497,
+              "pf": 2.88,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 17,
+              "expPct": 5.609,
+              "pf": 2.83,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 17,
+              "expPct": -2.421,
+              "pf": 0.5,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "major:ranging": {
+          "cell": "major:ranging",
+          "tier": "major",
+          "regime": "ranging",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 27,
+          "prevStage3ExpPct": -0.8,
+          "verdictChanged": true,
+          "byYear": {
+            "2018": {
+              "trades": 3,
+              "expPct": -6.37
+            },
+            "2019": {
+              "trades": 17,
+              "expPct": 3.88
+            },
+            "2020": {
+              "trades": 18,
+              "expPct": 3.31
+            },
+            "2021": {
+              "trades": 18,
+              "expPct": 17.35
+            },
+            "2022": {
+              "trades": 19,
+              "expPct": -3.2
+            },
+            "2023": {
+              "trades": 17,
+              "expPct": 0.77
+            },
+            "2024": {
+              "trades": 24,
+              "expPct": 1.24
+            },
+            "2025": {
+              "trades": 19,
+              "expPct": 0.83
+            },
+            "2026": {
+              "trades": 23,
+              "expPct": -0.11
+            }
+          },
+          "agg": {
+            "trades": 158,
+            "wins": 62,
+            "losses": 96,
+            "winRate": 0.3924,
+            "totalReturnPct": 70.52,
+            "totalReturnUsd": 7051.52,
+            "expectancyUsd": 44.63,
+            "expectancyPct": 2.621,
+            "profitFactor": 1.63,
+            "maxDrawdownPct": 11.89,
+            "sharpe": 2.01,
+            "avgHoldingHours": 233.2,
+            "feesPaidUsd": 705.8,
+            "slippagePaidUsd": 705.81
+          },
+          "is": {
+            "trades": 102,
+            "wins": 40,
+            "losses": 62,
+            "winRate": 0.3922,
+            "totalReturnPct": 58.36,
+            "totalReturnUsd": 5835.75,
+            "expectancyUsd": 57.21,
+            "expectancyPct": 3.585,
+            "profitFactor": 1.74,
+            "maxDrawdownPct": 13.64,
+            "sharpe": 1.86,
+            "avgHoldingHours": 232.5,
+            "feesPaidUsd": 434.87,
+            "slippagePaidUsd": 434.87
+          },
+          "oos": {
+            "trades": 56,
+            "wins": 22,
+            "losses": 34,
+            "winRate": 0.3929,
+            "totalReturnPct": 12.16,
+            "totalReturnUsd": 1215.77,
+            "expectancyUsd": 21.71,
+            "expectancyPct": 0.864,
+            "profitFactor": 1.37,
+            "maxDrawdownPct": 5.99,
+            "sharpe": 0.84,
+            "avgHoldingHours": 234.4,
+            "feesPaidUsd": 270.94,
+            "slippagePaidUsd": 270.94
+          },
+          "exZecUsd": 7051.52,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 45,
+              "expPct": 6.145,
+              "pf": 2.45,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 50,
+              "expPct": 1.442,
+              "pf": 1.21,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 63,
+              "expPct": 1.039,
+              "pf": 1.4,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "mid:trending": {
+          "cell": "mid:trending",
+          "tier": "mid",
+          "regime": "trending",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 54,
+          "prevStage3ExpPct": -0.978,
+          "verdictChanged": false,
+          "byYear": {
+            "2018": {
+              "trades": 1,
+              "expPct": -4.38
+            },
+            "2019": {
+              "trades": 9,
+              "expPct": -0.37
+            },
+            "2020": {
+              "trades": 18,
+              "expPct": -2.92
+            },
+            "2021": {
+              "trades": 19,
+              "expPct": 15.15
+            },
+            "2022": {
+              "trades": 22,
+              "expPct": -4.82
+            },
+            "2023": {
+              "trades": 31,
+              "expPct": 9.55
+            },
+            "2024": {
+              "trades": 28,
+              "expPct": -2.06
+            },
+            "2025": {
+              "trades": 28,
+              "expPct": 0.53
+            },
+            "2026": {
+              "trades": 45,
+              "expPct": -2.44
+            }
+          },
+          "agg": {
+            "trades": 201,
+            "wins": 54,
+            "losses": 147,
+            "winRate": 0.2687,
+            "totalReturnPct": 10.58,
+            "totalReturnUsd": 1057.75,
+            "expectancyUsd": 5.26,
+            "expectancyPct": 1.32,
+            "profitFactor": 1.08,
+            "maxDrawdownPct": 21.69,
+            "sharpe": 0.8,
+            "avgHoldingHours": 197.6,
+            "feesPaidUsd": 509.14,
+            "slippagePaidUsd": 509.15
+          },
+          "is": {
+            "trades": 133,
+            "wins": 41,
+            "losses": 92,
+            "winRate": 0.3083,
+            "totalReturnPct": 25.14,
+            "totalReturnUsd": 2513.7,
+            "expectancyUsd": 18.9,
+            "expectancyPct": 2.679,
+            "profitFactor": 1.29,
+            "maxDrawdownPct": 12.58,
+            "sharpe": 1.19,
+            "avgHoldingHours": 195.1,
+            "feesPaidUsd": 330.83,
+            "slippagePaidUsd": 330.83
+          },
+          "oos": {
+            "trades": 68,
+            "wins": 13,
+            "losses": 55,
+            "winRate": 0.1912,
+            "totalReturnPct": -14.56,
+            "totalReturnUsd": -1455.95,
+            "expectancyUsd": -21.41,
+            "expectancyPct": -1.338,
+            "profitFactor": 0.7,
+            "maxDrawdownPct": 29.22,
+            "sharpe": -0.63,
+            "avgHoldingHours": 202.6,
+            "feesPaidUsd": 178.32,
+            "slippagePaidUsd": 178.32
+          },
+          "exZecUsd": -673.16,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 38,
+              "expPct": 5.138,
+              "pf": 1.32,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 62,
+              "expPct": 3.587,
+              "pf": 1.69,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 101,
+              "expPct": -1.508,
+              "pf": 0.66,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "mid:ranging": {
+          "cell": "mid:ranging",
+          "tier": "mid",
+          "regime": "ranging",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 114,
+          "prevStage3ExpPct": 1.559,
+          "verdictChanged": true,
+          "byYear": {
+            "2018": {
+              "trades": 2,
+              "expPct": -8.38
+            },
+            "2019": {
+              "trades": 13,
+              "expPct": 5.29
+            },
+            "2020": {
+              "trades": 48,
+              "expPct": 7.15
+            },
+            "2021": {
+              "trades": 58,
+              "expPct": 14.91
+            },
+            "2022": {
+              "trades": 63,
+              "expPct": -1.32
+            },
+            "2023": {
+              "trades": 66,
+              "expPct": 3.27
+            },
+            "2024": {
+              "trades": 72,
+              "expPct": -0.83
+            },
+            "2025": {
+              "trades": 80,
+              "expPct": 0.98
+            },
+            "2026": {
+              "trades": 89,
+              "expPct": 3.57
+            }
+          },
+          "agg": {
+            "trades": 491,
+            "wins": 191,
+            "losses": 300,
+            "winRate": 0.389,
+            "totalReturnPct": 236.9,
+            "totalReturnUsd": 23690.26,
+            "expectancyUsd": 48.25,
+            "expectancyPct": 3.523,
+            "profitFactor": 1.83,
+            "maxDrawdownPct": 7.98,
+            "sharpe": 1.86,
+            "avgHoldingHours": 205.6,
+            "feesPaidUsd": 1379.5,
+            "slippagePaidUsd": 1379.53
+          },
+          "is": {
+            "trades": 331,
+            "wins": 129,
+            "losses": 202,
+            "winRate": 0.3897,
+            "totalReturnPct": 186.14,
+            "totalReturnUsd": 18613.67,
+            "expectancyUsd": 56.23,
+            "expectancyPct": 4.354,
+            "profitFactor": 1.97,
+            "maxDrawdownPct": 5.29,
+            "sharpe": 2,
+            "avgHoldingHours": 207.9,
+            "feesPaidUsd": 897.22,
+            "slippagePaidUsd": 897.24
+          },
+          "oos": {
+            "trades": 160,
+            "wins": 62,
+            "losses": 98,
+            "winRate": 0.3875,
+            "totalReturnPct": 50.77,
+            "totalReturnUsd": 5076.59,
+            "expectancyUsd": 31.73,
+            "expectancyPct": 1.804,
+            "profitFactor": 1.54,
+            "maxDrawdownPct": 12.94,
+            "sharpe": 1.3,
+            "avgHoldingHours": 201,
+            "feesPaidUsd": 482.28,
+            "slippagePaidUsd": 482.29
+          },
+          "exZecUsd": 21544.74,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 81,
+              "expPct": 12.585,
+              "pf": 4.27,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 185,
+              "expPct": 2.572,
+              "pf": 1.63,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 225,
+              "expPct": 1.043,
+              "pf": 1.33,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "low_cap:trending": {
+          "cell": "low_cap:trending",
+          "tier": "low_cap",
+          "regime": "trending",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 81,
+          "prevStage3ExpPct": -1.06,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 6,
+              "expPct": 23.27
+            },
+            "2020": {
+              "trades": 9,
+              "expPct": -2.58
+            },
+            "2021": {
+              "trades": 15,
+              "expPct": -3.28
+            },
+            "2022": {
+              "trades": 21,
+              "expPct": -4.63
+            },
+            "2023": {
+              "trades": 39,
+              "expPct": 2.88
+            },
+            "2024": {
+              "trades": 32,
+              "expPct": -0.23
+            },
+            "2025": {
+              "trades": 28,
+              "expPct": -3.39
+            },
+            "2026": {
+              "trades": 74,
+              "expPct": -1.84
+            }
+          },
+          "agg": {
+            "trades": 224,
+            "wins": 61,
+            "losses": 163,
+            "winRate": 0.2723,
+            "totalReturnPct": -6.76,
+            "totalReturnUsd": -675.54,
+            "expectancyUsd": -3.02,
+            "expectancyPct": -0.698,
+            "profitFactor": 0.94,
+            "maxDrawdownPct": 19.35,
+            "sharpe": -0.46,
+            "avgHoldingHours": 156.3,
+            "feesPaidUsd": 361.99,
+            "slippagePaidUsd": 361.99
+          },
+          "is": {
+            "trades": 160,
+            "wins": 41,
+            "losses": 119,
+            "winRate": 0.2563,
+            "totalReturnPct": 2.11,
+            "totalReturnUsd": 211.12,
+            "expectancyUsd": 1.32,
+            "expectancyPct": -0.495,
+            "profitFactor": 1.02,
+            "maxDrawdownPct": 12.35,
+            "sharpe": -0.25,
+            "avgHoldingHours": 153.3,
+            "feesPaidUsd": 255.63,
+            "slippagePaidUsd": 255.63
+          },
+          "oos": {
+            "trades": 64,
+            "wins": 20,
+            "losses": 44,
+            "winRate": 0.3125,
+            "totalReturnPct": -8.87,
+            "totalReturnUsd": -886.66,
+            "expectancyUsd": -13.85,
+            "expectancyPct": -1.205,
+            "profitFactor": 0.73,
+            "maxDrawdownPct": 16.73,
+            "sharpe": -0.57,
+            "avgHoldingHours": 163.9,
+            "feesPaidUsd": 106.36,
+            "slippagePaidUsd": 106.36
+          },
+          "exZecUsd": -675.54,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 27,
+              "expPct": 3.25,
+              "pf": 1.71,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 73,
+              "expPct": 2.332,
+              "pf": 1.41,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 124,
+              "expPct": -3.341,
+              "pf": 0.57,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "low_cap:ranging": {
+          "cell": "low_cap:ranging",
+          "tier": "low_cap",
+          "regime": "ranging",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 140,
+          "prevStage3ExpPct": -0.182,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 7,
+              "expPct": -3.19
+            },
+            "2020": {
+              "trades": 27,
+              "expPct": 0.68
+            },
+            "2021": {
+              "trades": 29,
+              "expPct": 7.74
+            },
+            "2022": {
+              "trades": 57,
+              "expPct": -2.26
+            },
+            "2023": {
+              "trades": 60,
+              "expPct": -0.08
+            },
+            "2024": {
+              "trades": 81,
+              "expPct": -2.1
+            },
+            "2025": {
+              "trades": 91,
+              "expPct": -0.54
+            },
+            "2026": {
+              "trades": 107,
+              "expPct": 2.01
+            }
+          },
+          "agg": {
+            "trades": 459,
+            "wins": 155,
+            "losses": 304,
+            "winRate": 0.3377,
+            "totalReturnPct": 34.34,
+            "totalReturnUsd": 3434.06,
+            "expectancyUsd": 7.48,
+            "expectancyPct": 0.181,
+            "profitFactor": 1.18,
+            "maxDrawdownPct": 29.27,
+            "sharpe": 0.17,
+            "avgHoldingHours": 184.3,
+            "feesPaidUsd": 825.51,
+            "slippagePaidUsd": 825.52
+          },
+          "is": {
+            "trades": 336,
+            "wins": 95,
+            "losses": 241,
+            "winRate": 0.2827,
+            "totalReturnPct": 1.8,
+            "totalReturnUsd": 179.79,
+            "expectancyUsd": 0.54,
+            "expectancyPct": -0.52,
+            "profitFactor": 1.01,
+            "maxDrawdownPct": 34.36,
+            "sharpe": -0.45,
+            "avgHoldingHours": 184.9,
+            "feesPaidUsd": 575.24,
+            "slippagePaidUsd": 575.24
+          },
+          "oos": {
+            "trades": 123,
+            "wins": 60,
+            "losses": 63,
+            "winRate": 0.4878,
+            "totalReturnPct": 32.54,
+            "totalReturnUsd": 3254.27,
+            "expectancyUsd": 26.46,
+            "expectancyPct": 2.098,
+            "profitFactor": 1.75,
+            "maxDrawdownPct": 5.85,
+            "sharpe": 1.6,
+            "avgHoldingHours": 182.6,
+            "feesPaidUsd": 250.27,
+            "slippagePaidUsd": 250.27
+          },
+          "exZecUsd": 3434.06,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 48,
+              "expPct": 5.775,
+              "pf": 2.18,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 155,
+              "expPct": -0.724,
+              "pf": 1.03,
+              "positive": false
+            },
+            {
+              "fold": 3,
+              "trades": 256,
+              "expPct": -0.32,
+              "pf": 1.11,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 1,
+          "passed": false
+        }
+      }
+    },
+    "squeeze_conf_1d_4h_up_vol": {
+      "id": "squeeze_conf_1d_4h_up_vol",
+      "name": "Squeeze 1d + 4h uptrend + vol≥1.25x",
+      "window": "2018-01-01 → 2026 (coin lifetime, NO 2017)",
+      "totalTierGatedTrades": 1011,
+      "passingCellCount": 2,
+      "cells": {
+        "major:trending": {
+          "cell": "major:trending",
+          "tier": "major",
+          "regime": "trending",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 2,
+          "prevStage3ExpPct": 1.37,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 5,
+              "expPct": -3.69
+            },
+            "2020": {
+              "trades": 6,
+              "expPct": 13.22
+            },
+            "2021": {
+              "trades": 6,
+              "expPct": 9.25
+            },
+            "2022": {
+              "trades": 3,
+              "expPct": -8.49
+            },
+            "2023": {
+              "trades": 12,
+              "expPct": 3.9
+            },
+            "2024": {
+              "trades": 1,
+              "expPct": -7.28
+            },
+            "2025": {
+              "trades": 3,
+              "expPct": 1.87
+            },
+            "2026": {
+              "trades": 5,
+              "expPct": -2.81
+            }
+          },
+          "agg": {
+            "trades": 41,
+            "wins": 16,
+            "losses": 25,
+            "winRate": 0.3902,
+            "totalReturnPct": 21.34,
+            "totalReturnUsd": 2133.74,
+            "expectancyUsd": 52.04,
+            "expectancyPct": 2.976,
+            "profitFactor": 1.77,
+            "maxDrawdownPct": 10.2,
+            "sharpe": 1.16,
+            "avgHoldingHours": 235.3,
+            "feesPaidUsd": 166.66,
+            "slippagePaidUsd": 166.66
+          },
+          "is": {
+            "trades": 32,
+            "wins": 13,
+            "losses": 19,
+            "winRate": 0.4063,
+            "totalReturnPct": 24.5,
+            "totalReturnUsd": 2450.17,
+            "expectancyUsd": 76.57,
+            "expectancyPct": 4.304,
+            "profitFactor": 2.16,
+            "maxDrawdownPct": 6.33,
+            "sharpe": 1.34,
+            "avgHoldingHours": 219.8,
+            "feesPaidUsd": 127.44,
+            "slippagePaidUsd": 127.45
+          },
+          "oos": {
+            "trades": 9,
+            "wins": 3,
+            "losses": 6,
+            "winRate": 0.3333,
+            "totalReturnPct": -3.16,
+            "totalReturnUsd": -316.42,
+            "expectancyUsd": -35.16,
+            "expectancyPct": -1.745,
+            "profitFactor": 0.53,
+            "maxDrawdownPct": 5.26,
+            "sharpe": -0.81,
+            "avgHoldingHours": 290.7,
+            "feesPaidUsd": 39.21,
+            "slippagePaidUsd": 39.21
+          },
+          "exZecUsd": 2133.74,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 16,
+              "expPct": 7.804,
+              "pf": 3.4,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 16,
+              "expPct": 0.803,
+              "pf": 0.94,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 9,
+              "expPct": -1.745,
+              "pf": 0.53,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "major:ranging": {
+          "cell": "major:ranging",
+          "tier": "major",
+          "regime": "ranging",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 6,
+          "prevStage3ExpPct": 4.427,
+          "verdictChanged": true,
+          "byYear": {
+            "2019": {
+              "trades": 15,
+              "expPct": -1.58
+            },
+            "2020": {
+              "trades": 15,
+              "expPct": 3.63
+            },
+            "2021": {
+              "trades": 11,
+              "expPct": 12.08
+            },
+            "2022": {
+              "trades": 8,
+              "expPct": 0.63
+            },
+            "2023": {
+              "trades": 9,
+              "expPct": -2.34
+            },
+            "2024": {
+              "trades": 21,
+              "expPct": -0.48
+            },
+            "2025": {
+              "trades": 12,
+              "expPct": 3.2
+            },
+            "2026": {
+              "trades": 15,
+              "expPct": -0.42
+            }
+          },
+          "agg": {
+            "trades": 106,
+            "wins": 38,
+            "losses": 68,
+            "winRate": 0.3585,
+            "totalReturnPct": 30.67,
+            "totalReturnUsd": 3067.15,
+            "expectancyUsd": 28.94,
+            "expectancyPct": 1.601,
+            "profitFactor": 1.36,
+            "maxDrawdownPct": 21.15,
+            "sharpe": 1,
+            "avgHoldingHours": 214.4,
+            "feesPaidUsd": 472.77,
+            "slippagePaidUsd": 472.77
+          },
+          "is": {
+            "trades": 67,
+            "wins": 21,
+            "losses": 46,
+            "winRate": 0.3134,
+            "totalReturnPct": 16.83,
+            "totalReturnUsd": 1682.93,
+            "expectancyUsd": 25.12,
+            "expectancyPct": 1.718,
+            "profitFactor": 1.28,
+            "maxDrawdownPct": 21.7,
+            "sharpe": 0.71,
+            "avgHoldingHours": 214.2,
+            "feesPaidUsd": 283.12,
+            "slippagePaidUsd": 283.13
+          },
+          "oos": {
+            "trades": 39,
+            "wins": 17,
+            "losses": 22,
+            "winRate": 0.4359,
+            "totalReturnPct": 13.84,
+            "totalReturnUsd": 1384.22,
+            "expectancyUsd": 35.49,
+            "expectancyPct": 1.401,
+            "profitFactor": 1.53,
+            "maxDrawdownPct": 4.6,
+            "sharpe": 0.99,
+            "avgHoldingHours": 214.8,
+            "feesPaidUsd": 189.64,
+            "slippagePaidUsd": 189.65
+          },
+          "exZecUsd": 3067.15,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 35,
+              "expPct": 4.466,
+              "pf": 1.96,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 26,
+              "expPct": -1.201,
+              "pf": 0.8,
+              "positive": false
+            },
+            {
+              "fold": 3,
+              "trades": 45,
+              "expPct": 0.991,
+              "pf": 1.36,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": true
+        },
+        "mid:trending": {
+          "cell": "mid:trending",
+          "tier": "mid",
+          "regime": "trending",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 10,
+          "prevStage3ExpPct": -3.366,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 6,
+              "expPct": 1.63
+            },
+            "2020": {
+              "trades": 7,
+              "expPct": -2.97
+            },
+            "2021": {
+              "trades": 13,
+              "expPct": 18.49
+            },
+            "2022": {
+              "trades": 8,
+              "expPct": -9.2
+            },
+            "2023": {
+              "trades": 25,
+              "expPct": 9.61
+            },
+            "2024": {
+              "trades": 7,
+              "expPct": -3.57
+            },
+            "2025": {
+              "trades": 18,
+              "expPct": 3.12
+            },
+            "2026": {
+              "trades": 27,
+              "expPct": -1.92
+            }
+          },
+          "agg": {
+            "trades": 111,
+            "wins": 35,
+            "losses": 76,
+            "winRate": 0.3153,
+            "totalReturnPct": 27.15,
+            "totalReturnUsd": 2714.92,
+            "expectancyUsd": 24.46,
+            "expectancyPct": 3.382,
+            "profitFactor": 1.35,
+            "maxDrawdownPct": 14.37,
+            "sharpe": 1.21,
+            "avgHoldingHours": 191.1,
+            "feesPaidUsd": 277.95,
+            "slippagePaidUsd": 277.96
+          },
+          "is": {
+            "trades": 69,
+            "wins": 24,
+            "losses": 45,
+            "winRate": 0.3478,
+            "totalReturnPct": 29.93,
+            "totalReturnUsd": 2992.6,
+            "expectancyUsd": 43.37,
+            "expectancyPct": 5.577,
+            "profitFactor": 1.69,
+            "maxDrawdownPct": 7.71,
+            "sharpe": 1.4,
+            "avgHoldingHours": 186.4,
+            "feesPaidUsd": 166.64,
+            "slippagePaidUsd": 166.64
+          },
+          "oos": {
+            "trades": 42,
+            "wins": 11,
+            "losses": 31,
+            "winRate": 0.2619,
+            "totalReturnPct": -2.78,
+            "totalReturnUsd": -277.68,
+            "expectancyUsd": -6.61,
+            "expectancyPct": -0.224,
+            "profitFactor": 0.92,
+            "maxDrawdownPct": 20.63,
+            "sharpe": -0.07,
+            "avgHoldingHours": 198.9,
+            "feesPaidUsd": 111.32,
+            "slippagePaidUsd": 111.32
+          },
+          "exZecUsd": 1262.63,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 21,
+              "expPct": 10.818,
+              "pf": 2.2,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 41,
+              "expPct": 3.418,
+              "pf": 1.49,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 49,
+              "expPct": 0.166,
+              "pf": 0.94,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": false
+        },
+        "mid:ranging": {
+          "cell": "mid:ranging",
+          "tier": "mid",
+          "regime": "ranging",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 27,
+          "prevStage3ExpPct": 7.67,
+          "verdictChanged": true,
+          "byYear": {
+            "2018": {
+              "trades": 1,
+              "expPct": -9.41
+            },
+            "2019": {
+              "trades": 10,
+              "expPct": 7.94
+            },
+            "2020": {
+              "trades": 39,
+              "expPct": 2.03
+            },
+            "2021": {
+              "trades": 51,
+              "expPct": 17.55
+            },
+            "2022": {
+              "trades": 41,
+              "expPct": -0.43
+            },
+            "2023": {
+              "trades": 49,
+              "expPct": 3.81
+            },
+            "2024": {
+              "trades": 53,
+              "expPct": -0.01
+            },
+            "2025": {
+              "trades": 48,
+              "expPct": -0.54
+            },
+            "2026": {
+              "trades": 56,
+              "expPct": 3.67
+            }
+          },
+          "agg": {
+            "trades": 348,
+            "wins": 139,
+            "losses": 209,
+            "winRate": 0.3994,
+            "totalReturnPct": 177.49,
+            "totalReturnUsd": 17749.23,
+            "expectancyUsd": 51,
+            "expectancyPct": 4.001,
+            "profitFactor": 1.89,
+            "maxDrawdownPct": 7.85,
+            "sharpe": 1.91,
+            "avgHoldingHours": 202.3,
+            "feesPaidUsd": 963.36,
+            "slippagePaidUsd": 963.38
+          },
+          "is": {
+            "trades": 248,
+            "wins": 102,
+            "losses": 146,
+            "winRate": 0.4113,
+            "totalReturnPct": 154.55,
+            "totalReturnUsd": 15454.59,
+            "expectancyUsd": 62.32,
+            "expectancyPct": 4.953,
+            "profitFactor": 2.08,
+            "maxDrawdownPct": 6.43,
+            "sharpe": 2.08,
+            "avgHoldingHours": 204.2,
+            "feesPaidUsd": 665.13,
+            "slippagePaidUsd": 665.14
+          },
+          "oos": {
+            "trades": 100,
+            "wins": 37,
+            "losses": 63,
+            "winRate": 0.37,
+            "totalReturnPct": 22.95,
+            "totalReturnUsd": 2294.63,
+            "expectancyUsd": 22.95,
+            "expectancyPct": 1.641,
+            "profitFactor": 1.4,
+            "maxDrawdownPct": 14.95,
+            "sharpe": 0.88,
+            "avgHoldingHours": 197.8,
+            "feesPaidUsd": 298.23,
+            "slippagePaidUsd": 298.24
+          },
+          "exZecUsd": 15512.43,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 66,
+              "expPct": 11.849,
+              "pf": 3.77,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 126,
+              "expPct": 3.38,
+              "pf": 1.78,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 156,
+              "expPct": 1.183,
+              "pf": 1.31,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "low_cap:trending": {
+          "cell": "low_cap:trending",
+          "tier": "low_cap",
+          "regime": "trending",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 22,
+          "prevStage3ExpPct": -2.884,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 2,
+              "expPct": 57.81
+            },
+            "2020": {
+              "trades": 3,
+              "expPct": 12.59
+            },
+            "2021": {
+              "trades": 11,
+              "expPct": -9.05
+            },
+            "2022": {
+              "trades": 6,
+              "expPct": 1.3
+            },
+            "2023": {
+              "trades": 28,
+              "expPct": 2.78
+            },
+            "2024": {
+              "trades": 15,
+              "expPct": 5.88
+            },
+            "2025": {
+              "trades": 12,
+              "expPct": -4.73
+            },
+            "2026": {
+              "trades": 46,
+              "expPct": -4.13
+            }
+          },
+          "agg": {
+            "trades": 123,
+            "wins": 32,
+            "losses": 91,
+            "winRate": 0.2602,
+            "totalReturnPct": 4.83,
+            "totalReturnUsd": 483.02,
+            "expectancyUsd": 3.93,
+            "expectancyPct": -0.152,
+            "profitFactor": 1.07,
+            "maxDrawdownPct": 10.7,
+            "sharpe": -0.06,
+            "avgHoldingHours": 151.4,
+            "feesPaidUsd": 189.85,
+            "slippagePaidUsd": 189.85
+          },
+          "is": {
+            "trades": 85,
+            "wins": 25,
+            "losses": 60,
+            "winRate": 0.2941,
+            "totalReturnPct": 15.72,
+            "totalReturnUsd": 1572.4,
+            "expectancyUsd": 18.5,
+            "expectancyPct": 1.603,
+            "profitFactor": 1.37,
+            "maxDrawdownPct": 6.82,
+            "sharpe": 0.5,
+            "avgHoldingHours": 147.7,
+            "feesPaidUsd": 126.78,
+            "slippagePaidUsd": 126.78
+          },
+          "oos": {
+            "trades": 38,
+            "wins": 7,
+            "losses": 31,
+            "winRate": 0.1842,
+            "totalReturnPct": -10.89,
+            "totalReturnUsd": -1089.38,
+            "expectancyUsd": -28.67,
+            "expectancyPct": -4.079,
+            "profitFactor": 0.51,
+            "maxDrawdownPct": 14.98,
+            "sharpe": -1.62,
+            "avgHoldingHours": 159.8,
+            "feesPaidUsd": 63.07,
+            "slippagePaidUsd": 63.07
+          },
+          "exZecUsd": 483.02,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 15,
+              "expPct": 5.052,
+              "pf": 2.29,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 43,
+              "expPct": 5.236,
+              "pf": 1.87,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 65,
+              "expPct": -4.918,
+              "pf": 0.53,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "low_cap:ranging": {
+          "cell": "low_cap:ranging",
+          "tier": "low_cap",
+          "regime": "ranging",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 29,
+          "prevStage3ExpPct": -0.99,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 5,
+              "expPct": 3.11
+            },
+            "2020": {
+              "trades": 22,
+              "expPct": -0.06
+            },
+            "2021": {
+              "trades": 27,
+              "expPct": 8.4
+            },
+            "2022": {
+              "trades": 27,
+              "expPct": -5.81
+            },
+            "2023": {
+              "trades": 41,
+              "expPct": 2.15
+            },
+            "2024": {
+              "trades": 44,
+              "expPct": -1.44
+            },
+            "2025": {
+              "trades": 49,
+              "expPct": -4.34
+            },
+            "2026": {
+              "trades": 67,
+              "expPct": -0.19
+            }
+          },
+          "agg": {
+            "trades": 282,
+            "wins": 84,
+            "losses": 198,
+            "winRate": 0.2979,
+            "totalReturnPct": 8.44,
+            "totalReturnUsd": 843.88,
+            "expectancyUsd": 2.99,
+            "expectancyPct": -0.412,
+            "profitFactor": 1.06,
+            "maxDrawdownPct": 18.02,
+            "sharpe": -0.32,
+            "avgHoldingHours": 175.1,
+            "feesPaidUsd": 490.37,
+            "slippagePaidUsd": 490.37
+          },
+          "is": {
+            "trades": 203,
+            "wins": 59,
+            "losses": 144,
+            "winRate": 0.2906,
+            "totalReturnPct": 20.27,
+            "totalReturnUsd": 2026.83,
+            "expectancyUsd": 9.98,
+            "expectancyPct": 0.255,
+            "profitFactor": 1.22,
+            "maxDrawdownPct": 11.7,
+            "sharpe": 0.16,
+            "avgHoldingHours": 184.2,
+            "feesPaidUsd": 338.19,
+            "slippagePaidUsd": 338.19
+          },
+          "oos": {
+            "trades": 79,
+            "wins": 25,
+            "losses": 54,
+            "winRate": 0.3165,
+            "totalReturnPct": -11.83,
+            "totalReturnUsd": -1182.95,
+            "expectancyUsd": -14.97,
+            "expectancyPct": -2.127,
+            "profitFactor": 0.7,
+            "maxDrawdownPct": 16.01,
+            "sharpe": -1.5,
+            "avgHoldingHours": 151.9,
+            "feesPaidUsd": 152.18,
+            "slippagePaidUsd": 152.17
+          },
+          "exZecUsd": 843.88,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 42,
+              "expPct": 6.57,
+              "pf": 2.36,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 97,
+              "expPct": -0.595,
+              "pf": 1.16,
+              "positive": false
+            },
+            {
+              "fold": 3,
+              "trades": 143,
+              "expPct": -2.339,
+              "pf": 0.73,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 1,
+          "passed": false
+        }
+      }
+    },
+    "scan_squeeze_vol_1d_125": {
+      "id": "scan_squeeze_vol_1d_125",
+      "name": "Squeeze scanner 1d (BB≤35, vol≥1.25x)",
+      "window": "2018-01-01 → 2026 (coin lifetime, NO 2017)",
+      "totalTierGatedTrades": 1380,
+      "passingCellCount": 4,
+      "cells": {
+        "major:trending": {
+          "cell": "major:trending",
+          "tier": "major",
+          "regime": "trending",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 14,
+          "prevStage3ExpPct": 0.319,
+          "verdictChanged": true,
+          "byYear": {
+            "2019": {
+              "trades": 7,
+              "expPct": 0.18
+            },
+            "2020": {
+              "trades": 12,
+              "expPct": 10.76
+            },
+            "2021": {
+              "trades": 8,
+              "expPct": 14.44
+            },
+            "2022": {
+              "trades": 3,
+              "expPct": 12.56
+            },
+            "2023": {
+              "trades": 12,
+              "expPct": 8.16
+            },
+            "2024": {
+              "trades": 2,
+              "expPct": -5.67
+            },
+            "2025": {
+              "trades": 4,
+              "expPct": 4.02
+            },
+            "2026": {
+              "trades": 11,
+              "expPct": -0.1
+            }
+          },
+          "agg": {
+            "trades": 59,
+            "wins": 27,
+            "losses": 32,
+            "winRate": 0.4576,
+            "totalReturnPct": 75.33,
+            "totalReturnUsd": 7533.05,
+            "expectancyUsd": 127.68,
+            "expectancyPct": 6.527,
+            "profitFactor": 3.02,
+            "maxDrawdownPct": 5.85,
+            "sharpe": 2.64,
+            "avgHoldingHours": 248.5,
+            "feesPaidUsd": 246.78,
+            "slippagePaidUsd": 246.79
+          },
+          "is": {
+            "trades": 42,
+            "wins": 21,
+            "losses": 21,
+            "winRate": 0.5,
+            "totalReturnPct": 72.25,
+            "totalReturnUsd": 7225.15,
+            "expectancyUsd": 172.03,
+            "expectancyPct": 9.083,
+            "profitFactor": 4.02,
+            "maxDrawdownPct": 4,
+            "sharpe": 2.82,
+            "avgHoldingHours": 263.4,
+            "feesPaidUsd": 172.8,
+            "slippagePaidUsd": 172.8
+          },
+          "oos": {
+            "trades": 17,
+            "wins": 6,
+            "losses": 11,
+            "winRate": 0.3529,
+            "totalReturnPct": 3.08,
+            "totalReturnUsd": 307.9,
+            "expectancyUsd": 18.11,
+            "expectancyPct": 0.213,
+            "profitFactor": 1.23,
+            "maxDrawdownPct": 9.78,
+            "sharpe": 0.08,
+            "avgHoldingHours": 211.8,
+            "feesPaidUsd": 73.99,
+            "slippagePaidUsd": 73.99
+          },
+          "exZecUsd": 7533.05,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 26,
+              "expPct": 9.784,
+              "pf": 4.04,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 16,
+              "expPct": 7.944,
+              "pf": 3.95,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 17,
+              "expPct": 0.213,
+              "pf": 1.23,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "major:ranging": {
+          "cell": "major:ranging",
+          "tier": "major",
+          "regime": "ranging",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 21,
+          "prevStage3ExpPct": -0.702,
+          "verdictChanged": true,
+          "byYear": {
+            "2018": {
+              "trades": 2,
+              "expPct": -8.36
+            },
+            "2019": {
+              "trades": 14,
+              "expPct": 1.14
+            },
+            "2020": {
+              "trades": 16,
+              "expPct": 3.66
+            },
+            "2021": {
+              "trades": 13,
+              "expPct": 14.2
+            },
+            "2022": {
+              "trades": 12,
+              "expPct": -2.73
+            },
+            "2023": {
+              "trades": 12,
+              "expPct": -0.69
+            },
+            "2024": {
+              "trades": 25,
+              "expPct": 2.45
+            },
+            "2025": {
+              "trades": 13,
+              "expPct": 3.32
+            },
+            "2026": {
+              "trades": 19,
+              "expPct": -0.66
+            }
+          },
+          "agg": {
+            "trades": 126,
+            "wins": 49,
+            "losses": 77,
+            "winRate": 0.3889,
+            "totalReturnPct": 57.75,
+            "totalReturnUsd": 5774.8,
+            "expectancyUsd": 45.83,
+            "expectancyPct": 2.327,
+            "profitFactor": 1.61,
+            "maxDrawdownPct": 19.43,
+            "sharpe": 1.54,
+            "avgHoldingHours": 227.6,
+            "feesPaidUsd": 564.65,
+            "slippagePaidUsd": 564.65
+          },
+          "is": {
+            "trades": 79,
+            "wins": 27,
+            "losses": 52,
+            "winRate": 0.3418,
+            "totalReturnPct": 26.36,
+            "totalReturnUsd": 2635.5,
+            "expectancyUsd": 33.36,
+            "expectancyPct": 2.146,
+            "profitFactor": 1.39,
+            "maxDrawdownPct": 21.14,
+            "sharpe": 0.96,
+            "avgHoldingHours": 217.5,
+            "feesPaidUsd": 334.61,
+            "slippagePaidUsd": 334.62
+          },
+          "oos": {
+            "trades": 47,
+            "wins": 22,
+            "losses": 25,
+            "winRate": 0.4681,
+            "totalReturnPct": 31.39,
+            "totalReturnUsd": 3139.3,
+            "expectancyUsd": 66.79,
+            "expectancyPct": 2.632,
+            "profitFactor": 2.11,
+            "maxDrawdownPct": 5.55,
+            "sharpe": 1.7,
+            "avgHoldingHours": 244.6,
+            "feesPaidUsd": 230.03,
+            "slippagePaidUsd": 230.04
+          },
+          "exZecUsd": 5774.8,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 38,
+              "expPct": 4.501,
+              "pf": 2.09,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 31,
+              "expPct": 0.977,
+              "pf": 1.15,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 57,
+              "expPct": 1.612,
+              "pf": 1.6,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "mid:trending": {
+          "cell": "mid:trending",
+          "tier": "mid",
+          "regime": "trending",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 52,
+          "prevStage3ExpPct": 2.696,
+          "verdictChanged": true,
+          "byYear": {
+            "2019": {
+              "trades": 8,
+              "expPct": 0.96
+            },
+            "2020": {
+              "trades": 16,
+              "expPct": -0.99
+            },
+            "2021": {
+              "trades": 16,
+              "expPct": 17.03
+            },
+            "2022": {
+              "trades": 16,
+              "expPct": -4.26
+            },
+            "2023": {
+              "trades": 28,
+              "expPct": 10.76
+            },
+            "2024": {
+              "trades": 17,
+              "expPct": -2.04
+            },
+            "2025": {
+              "trades": 24,
+              "expPct": -1.21
+            },
+            "2026": {
+              "trades": 43,
+              "expPct": 2.19
+            }
+          },
+          "agg": {
+            "trades": 168,
+            "wins": 50,
+            "losses": 118,
+            "winRate": 0.2976,
+            "totalReturnPct": 50.97,
+            "totalReturnUsd": 5096.8,
+            "expectancyUsd": 30.34,
+            "expectancyPct": 3.143,
+            "profitFactor": 1.43,
+            "maxDrawdownPct": 19.05,
+            "sharpe": 1.31,
+            "avgHoldingHours": 191.6,
+            "feesPaidUsd": 429.36,
+            "slippagePaidUsd": 429.37
+          },
+          "is": {
+            "trades": 109,
+            "wins": 39,
+            "losses": 70,
+            "winRate": 0.3578,
+            "totalReturnPct": 36.76,
+            "totalReturnUsd": 3676.45,
+            "expectancyUsd": 33.73,
+            "expectancyPct": 3.658,
+            "profitFactor": 1.53,
+            "maxDrawdownPct": 9.09,
+            "sharpe": 1.36,
+            "avgHoldingHours": 195.1,
+            "feesPaidUsd": 271.28,
+            "slippagePaidUsd": 271.29
+          },
+          "oos": {
+            "trades": 59,
+            "wins": 11,
+            "losses": 48,
+            "winRate": 0.1864,
+            "totalReturnPct": 14.2,
+            "totalReturnUsd": 1420.35,
+            "expectancyUsd": 24.07,
+            "expectancyPct": 2.192,
+            "profitFactor": 1.29,
+            "maxDrawdownPct": 26.48,
+            "sharpe": 0.46,
+            "avgHoldingHours": 185.1,
+            "feesPaidUsd": 158.08,
+            "slippagePaidUsd": 158.08
+          },
+          "exZecUsd": 3657.75,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 31,
+              "expPct": 6.894,
+              "pf": 1.69,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 56,
+              "expPct": 4.875,
+              "pf": 2.04,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 81,
+              "expPct": 0.511,
+              "pf": 1.05,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "mid:ranging": {
+          "cell": "mid:ranging",
+          "tier": "mid",
+          "regime": "ranging",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 105,
+          "prevStage3ExpPct": 1.917,
+          "verdictChanged": true,
+          "byYear": {
+            "2018": {
+              "trades": 1,
+              "expPct": -9.41
+            },
+            "2019": {
+              "trades": 13,
+              "expPct": 5.29
+            },
+            "2020": {
+              "trades": 47,
+              "expPct": 4.21
+            },
+            "2021": {
+              "trades": 52,
+              "expPct": 16.78
+            },
+            "2022": {
+              "trades": 56,
+              "expPct": -1.35
+            },
+            "2023": {
+              "trades": 57,
+              "expPct": 3.9
+            },
+            "2024": {
+              "trades": 64,
+              "expPct": 2.13
+            },
+            "2025": {
+              "trades": 63,
+              "expPct": 1.92
+            },
+            "2026": {
+              "trades": 82,
+              "expPct": 3.95
+            }
+          },
+          "agg": {
+            "trades": 435,
+            "wins": 179,
+            "losses": 256,
+            "winRate": 0.4115,
+            "totalReturnPct": 255.68,
+            "totalReturnUsd": 25567.96,
+            "expectancyUsd": 58.78,
+            "expectancyPct": 4.271,
+            "profitFactor": 2.05,
+            "maxDrawdownPct": 5.84,
+            "sharpe": 2.18,
+            "avgHoldingHours": 203.6,
+            "feesPaidUsd": 1217.55,
+            "slippagePaidUsd": 1217.58
+          },
+          "is": {
+            "trades": 299,
+            "wins": 122,
+            "losses": 177,
+            "winRate": 0.408,
+            "totalReturnPct": 192.44,
+            "totalReturnUsd": 19243.88,
+            "expectancyUsd": 64.36,
+            "expectancyPct": 4.943,
+            "profitFactor": 2.14,
+            "maxDrawdownPct": 5.16,
+            "sharpe": 2.22,
+            "avgHoldingHours": 207.1,
+            "feesPaidUsd": 809.27,
+            "slippagePaidUsd": 809.29
+          },
+          "oos": {
+            "trades": 136,
+            "wins": 57,
+            "losses": 79,
+            "winRate": 0.4191,
+            "totalReturnPct": 63.24,
+            "totalReturnUsd": 6324.08,
+            "expectancyUsd": 46.5,
+            "expectancyPct": 2.792,
+            "profitFactor": 1.85,
+            "maxDrawdownPct": 9.3,
+            "sharpe": 1.76,
+            "avgHoldingHours": 196.1,
+            "feesPaidUsd": 408.28,
+            "slippagePaidUsd": 408.29
+          },
+          "exZecUsd": 23116.38,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 77,
+              "expPct": 11.557,
+              "pf": 4.28,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 166,
+              "expPct": 3.75,
+              "pf": 1.92,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 192,
+              "expPct": 1.799,
+              "pf": 1.51,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "low_cap:trending": {
+          "cell": "low_cap:trending",
+          "tier": "low_cap",
+          "regime": "trending",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 72,
+          "prevStage3ExpPct": -0.619,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 6,
+              "expPct": 24.57
+            },
+            "2020": {
+              "trades": 8,
+              "expPct": 18.34
+            },
+            "2021": {
+              "trades": 11,
+              "expPct": -9.05
+            },
+            "2022": {
+              "trades": 15,
+              "expPct": -6.56
+            },
+            "2023": {
+              "trades": 39,
+              "expPct": 3.35
+            },
+            "2024": {
+              "trades": 26,
+              "expPct": -0.14
+            },
+            "2025": {
+              "trades": 22,
+              "expPct": -2.04
+            },
+            "2026": {
+              "trades": 64,
+              "expPct": -1.32
+            }
+          },
+          "agg": {
+            "trades": 191,
+            "wins": 55,
+            "losses": 136,
+            "winRate": 0.288,
+            "totalReturnPct": 20.5,
+            "totalReturnUsd": 2050.49,
+            "expectancyUsd": 10.74,
+            "expectancyPct": 0.492,
+            "profitFactor": 1.21,
+            "maxDrawdownPct": 9.77,
+            "sharpe": 0.26,
+            "avgHoldingHours": 152,
+            "feesPaidUsd": 308.04,
+            "slippagePaidUsd": 308.04
+          },
+          "is": {
+            "trades": 134,
+            "wins": 39,
+            "losses": 95,
+            "winRate": 0.291,
+            "totalReturnPct": 28.73,
+            "totalReturnUsd": 2872.82,
+            "expectancyUsd": 21.44,
+            "expectancyPct": 1.545,
+            "profitFactor": 1.42,
+            "maxDrawdownPct": 8.36,
+            "sharpe": 0.62,
+            "avgHoldingHours": 153.1,
+            "feesPaidUsd": 214.8,
+            "slippagePaidUsd": 214.8
+          },
+          "oos": {
+            "trades": 57,
+            "wins": 16,
+            "losses": 41,
+            "winRate": 0.2807,
+            "totalReturnPct": -8.22,
+            "totalReturnUsd": -822.33,
+            "expectancyUsd": -14.43,
+            "expectancyPct": -1.983,
+            "profitFactor": 0.74,
+            "maxDrawdownPct": 16.33,
+            "sharpe": -0.83,
+            "avgHoldingHours": 149.5,
+            "feesPaidUsd": 93.24,
+            "slippagePaidUsd": 93.24
+          },
+          "exZecUsd": 2050.49,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 23,
+              "expPct": 10.072,
+              "pf": 3.25,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 66,
+              "expPct": 2.352,
+              "pf": 1.43,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 102,
+              "expPct": -2.872,
+              "pf": 0.72,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "low_cap:ranging": {
+          "cell": "low_cap:ranging",
+          "tier": "low_cap",
+          "regime": "ranging",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 122,
+          "prevStage3ExpPct": -0.253,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 6,
+              "expPct": 2.2
+            },
+            "2020": {
+              "trades": 25,
+              "expPct": -0.75
+            },
+            "2021": {
+              "trades": 29,
+              "expPct": 8.66
+            },
+            "2022": {
+              "trades": 51,
+              "expPct": -3.45
+            },
+            "2023": {
+              "trades": 51,
+              "expPct": -1.93
+            },
+            "2024": {
+              "trades": 65,
+              "expPct": -1.46
+            },
+            "2025": {
+              "trades": 73,
+              "expPct": -1.8
+            },
+            "2026": {
+              "trades": 101,
+              "expPct": 1.43
+            }
+          },
+          "agg": {
+            "trades": 401,
+            "wins": 133,
+            "losses": 268,
+            "winRate": 0.3317,
+            "totalReturnPct": 12.11,
+            "totalReturnUsd": 1211.17,
+            "expectancyUsd": 3.02,
+            "expectancyPct": -0.275,
+            "profitFactor": 1.07,
+            "maxDrawdownPct": 28.37,
+            "sharpe": -0.26,
+            "avgHoldingHours": 177.5,
+            "feesPaidUsd": 712.33,
+            "slippagePaidUsd": 712.33
+          },
+          "is": {
+            "trades": 288,
+            "wins": 82,
+            "losses": 206,
+            "winRate": 0.2847,
+            "totalReturnPct": -2.47,
+            "totalReturnUsd": -247.48,
+            "expectancyUsd": -0.86,
+            "expectancyPct": -0.672,
+            "profitFactor": 0.98,
+            "maxDrawdownPct": 26.52,
+            "sharpe": -0.59,
+            "avgHoldingHours": 181,
+            "feesPaidUsd": 483.74,
+            "slippagePaidUsd": 483.74
+          },
+          "oos": {
+            "trades": 113,
+            "wins": 51,
+            "losses": 62,
+            "winRate": 0.4513,
+            "totalReturnPct": 14.59,
+            "totalReturnUsd": 1458.65,
+            "expectancyUsd": 12.91,
+            "expectancyPct": 0.738,
+            "profitFactor": 1.34,
+            "maxDrawdownPct": 6.89,
+            "sharpe": 0.61,
+            "avgHoldingHours": 168.6,
+            "feesPaidUsd": 228.58,
+            "slippagePaidUsd": 228.59
+          },
+          "exZecUsd": 1211.17,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 47,
+              "expPct": 6.127,
+              "pf": 2.29,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 136,
+              "expPct": -1.823,
+              "pf": 0.81,
+              "positive": false
+            },
+            {
+              "fold": 3,
+              "trades": 218,
+              "expPct": -0.69,
+              "pf": 1.04,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 1,
+          "passed": false
+        }
+      }
+    },
+    "scan_squeeze_vol_1d_150": {
+      "id": "scan_squeeze_vol_1d_150",
+      "name": "Squeeze scanner 1d (BB≤30, vol≥1.5x)",
+      "window": "2018-01-01 → 2026 (coin lifetime, NO 2017)",
+      "totalTierGatedTrades": 1122,
+      "passingCellCount": 2,
+      "cells": {
+        "major:trending": {
+          "cell": "major:trending",
+          "tier": "major",
+          "regime": "trending",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 10,
+          "prevStage3ExpPct": -3.038,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 4,
+              "expPct": -4.5
+            },
+            "2020": {
+              "trades": 10,
+              "expPct": 5.34
+            },
+            "2021": {
+              "trades": 5,
+              "expPct": 25.6
+            },
+            "2022": {
+              "trades": 2,
+              "expPct": -6.55
+            },
+            "2023": {
+              "trades": 10,
+              "expPct": 2.65
+            },
+            "2024": {
+              "trades": 1,
+              "expPct": -7.28
+            },
+            "2025": {
+              "trades": 2,
+              "expPct": -1.84
+            },
+            "2026": {
+              "trades": 8,
+              "expPct": -3.34
+            }
+          },
+          "agg": {
+            "trades": 42,
+            "wins": 17,
+            "losses": 25,
+            "winRate": 0.4048,
+            "totalReturnPct": 25.35,
+            "totalReturnUsd": 2534.57,
+            "expectancyUsd": 60.35,
+            "expectancyPct": 3.314,
+            "profitFactor": 1.82,
+            "maxDrawdownPct": 10.64,
+            "sharpe": 1.22,
+            "avgHoldingHours": 201.1,
+            "feesPaidUsd": 171.66,
+            "slippagePaidUsd": 171.66
+          },
+          "is": {
+            "trades": 31,
+            "wins": 14,
+            "losses": 17,
+            "winRate": 0.4516,
+            "totalReturnPct": 31.65,
+            "totalReturnUsd": 3164.59,
+            "expectancyUsd": 102.08,
+            "expectancyPct": 5.704,
+            "profitFactor": 2.52,
+            "maxDrawdownPct": 4.41,
+            "sharpe": 1.61,
+            "avgHoldingHours": 211.4,
+            "feesPaidUsd": 125.25,
+            "slippagePaidUsd": 125.26
+          },
+          "oos": {
+            "trades": 11,
+            "wins": 3,
+            "losses": 8,
+            "winRate": 0.2727,
+            "totalReturnPct": -6.3,
+            "totalReturnUsd": -630.02,
+            "expectancyUsd": -57.27,
+            "expectancyPct": -3.423,
+            "profitFactor": 0.39,
+            "maxDrawdownPct": 8.98,
+            "sharpe": -1.77,
+            "avgHoldingHours": 172.4,
+            "feesPaidUsd": 46.41,
+            "slippagePaidUsd": 46.41
+          },
+          "exZecUsd": 2534.57,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 19,
+              "expPct": 8.602,
+              "pf": 3.31,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 12,
+              "expPct": 1.116,
+              "pf": 1.11,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 11,
+              "expPct": -3.423,
+              "pf": 0.39,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "major:ranging": {
+          "cell": "major:ranging",
+          "tier": "major",
+          "regime": "ranging",
+          "krutonsBar": 50,
+          "sizeMult": 1,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 15,
+          "prevStage3ExpPct": -0.258,
+          "verdictChanged": true,
+          "byYear": {
+            "2018": {
+              "trades": 1,
+              "expPct": -5.99
+            },
+            "2019": {
+              "trades": 12,
+              "expPct": 0.85
+            },
+            "2020": {
+              "trades": 11,
+              "expPct": -1.92
+            },
+            "2021": {
+              "trades": 8,
+              "expPct": 16.23
+            },
+            "2022": {
+              "trades": 9,
+              "expPct": -1.45
+            },
+            "2023": {
+              "trades": 13,
+              "expPct": -1.44
+            },
+            "2024": {
+              "trades": 18,
+              "expPct": 0.93
+            },
+            "2025": {
+              "trades": 12,
+              "expPct": 1.53
+            },
+            "2026": {
+              "trades": 14,
+              "expPct": 0.07
+            }
+          },
+          "agg": {
+            "trades": 98,
+            "wins": 35,
+            "losses": 63,
+            "winRate": 0.3571,
+            "totalReturnPct": 20.02,
+            "totalReturnUsd": 2002.13,
+            "expectancyUsd": 20.43,
+            "expectancyPct": 1.196,
+            "profitFactor": 1.25,
+            "maxDrawdownPct": 20.48,
+            "sharpe": 0.71,
+            "avgHoldingHours": 197.9,
+            "feesPaidUsd": 445.26,
+            "slippagePaidUsd": 445.26
+          },
+          "is": {
+            "trades": 61,
+            "wins": 19,
+            "losses": 42,
+            "winRate": 0.3115,
+            "totalReturnPct": 6.45,
+            "totalReturnUsd": 644.54,
+            "expectancyUsd": 10.57,
+            "expectancyPct": 1.145,
+            "profitFactor": 1.11,
+            "maxDrawdownPct": 19.73,
+            "sharpe": 0.45,
+            "avgHoldingHours": 187.7,
+            "feesPaidUsd": 264.58,
+            "slippagePaidUsd": 264.58
+          },
+          "oos": {
+            "trades": 37,
+            "wins": 16,
+            "losses": 21,
+            "winRate": 0.4324,
+            "totalReturnPct": 13.58,
+            "totalReturnUsd": 1357.59,
+            "expectancyUsd": 36.69,
+            "expectancyPct": 1.279,
+            "profitFactor": 1.54,
+            "maxDrawdownPct": 3.78,
+            "sharpe": 0.85,
+            "avgHoldingHours": 214.7,
+            "feesPaidUsd": 180.68,
+            "slippagePaidUsd": 180.68
+          },
+          "exZecUsd": 2002.13,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 27,
+              "expPct": 3.554,
+              "pf": 1.5,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 30,
+              "expPct": -1.24,
+              "pf": 0.76,
+              "positive": false
+            },
+            {
+              "fold": 3,
+              "trades": 41,
+              "expPct": 1.425,
+              "pf": 1.54,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": true
+        },
+        "mid:trending": {
+          "cell": "mid:trending",
+          "tier": "mid",
+          "regime": "trending",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 45,
+          "prevStage3ExpPct": -2.855,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 5,
+              "expPct": 5.44
+            },
+            "2020": {
+              "trades": 11,
+              "expPct": -1.39
+            },
+            "2021": {
+              "trades": 14,
+              "expPct": 16.01
+            },
+            "2022": {
+              "trades": 13,
+              "expPct": -1.83
+            },
+            "2023": {
+              "trades": 25,
+              "expPct": 12.86
+            },
+            "2024": {
+              "trades": 14,
+              "expPct": -2.51
+            },
+            "2025": {
+              "trades": 20,
+              "expPct": -1.4
+            },
+            "2026": {
+              "trades": 37,
+              "expPct": -4.28
+            }
+          },
+          "agg": {
+            "trades": 139,
+            "wins": 43,
+            "losses": 96,
+            "winRate": 0.3094,
+            "totalReturnPct": 21.14,
+            "totalReturnUsd": 2113.89,
+            "expectancyUsd": 15.21,
+            "expectancyPct": 2.246,
+            "profitFactor": 1.22,
+            "maxDrawdownPct": 15.34,
+            "sharpe": 1.02,
+            "avgHoldingHours": 192.3,
+            "feesPaidUsd": 354.69,
+            "slippagePaidUsd": 354.7
+          },
+          "is": {
+            "trades": 87,
+            "wins": 33,
+            "losses": 54,
+            "winRate": 0.3793,
+            "totalReturnPct": 41.21,
+            "totalReturnUsd": 4121.07,
+            "expectancyUsd": 47.37,
+            "expectancyPct": 5.318,
+            "profitFactor": 1.77,
+            "maxDrawdownPct": 7.89,
+            "sharpe": 1.64,
+            "avgHoldingHours": 195.3,
+            "feesPaidUsd": 220.11,
+            "slippagePaidUsd": 220.11
+          },
+          "oos": {
+            "trades": 52,
+            "wins": 10,
+            "losses": 42,
+            "winRate": 0.1923,
+            "totalReturnPct": -20.07,
+            "totalReturnUsd": -2007.19,
+            "expectancyUsd": -38.6,
+            "expectancyPct": -2.894,
+            "profitFactor": 0.53,
+            "maxDrawdownPct": 27.98,
+            "sharpe": -1.38,
+            "avgHoldingHours": 187.4,
+            "feesPaidUsd": 134.58,
+            "slippagePaidUsd": 134.58
+          },
+          "exZecUsd": 1357.05,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 29,
+              "expPct": 8.542,
+              "pf": 1.83,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 44,
+              "expPct": 5.728,
+              "pf": 2.36,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 66,
+              "expPct": -2.842,
+              "pf": 0.51,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "mid:ranging": {
+          "cell": "mid:ranging",
+          "tier": "mid",
+          "regime": "ranging",
+          "krutonsBar": 55,
+          "sizeMult": 0.75,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 80,
+          "prevStage3ExpPct": 3.033,
+          "verdictChanged": true,
+          "byYear": {
+            "2018": {
+              "trades": 1,
+              "expPct": -9.41
+            },
+            "2019": {
+              "trades": 12,
+              "expPct": 3.7
+            },
+            "2020": {
+              "trades": 36,
+              "expPct": 4.4
+            },
+            "2021": {
+              "trades": 41,
+              "expPct": 15.72
+            },
+            "2022": {
+              "trades": 46,
+              "expPct": -2.03
+            },
+            "2023": {
+              "trades": 49,
+              "expPct": 4.69
+            },
+            "2024": {
+              "trades": 51,
+              "expPct": 0.21
+            },
+            "2025": {
+              "trades": 50,
+              "expPct": 0.84
+            },
+            "2026": {
+              "trades": 63,
+              "expPct": 5.46
+            }
+          },
+          "agg": {
+            "trades": 349,
+            "wins": 142,
+            "losses": 207,
+            "winRate": 0.4069,
+            "totalReturnPct": 192.34,
+            "totalReturnUsd": 19234.03,
+            "expectancyUsd": 55.11,
+            "expectancyPct": 3.929,
+            "profitFactor": 1.98,
+            "maxDrawdownPct": 7.68,
+            "sharpe": 1.99,
+            "avgHoldingHours": 198.9,
+            "feesPaidUsd": 970.31,
+            "slippagePaidUsd": 970.33
+          },
+          "is": {
+            "trades": 244,
+            "wins": 97,
+            "losses": 147,
+            "winRate": 0.3975,
+            "totalReturnPct": 134.95,
+            "totalReturnUsd": 13495.24,
+            "expectancyUsd": 55.31,
+            "expectancyPct": 4.248,
+            "profitFactor": 1.95,
+            "maxDrawdownPct": 7.74,
+            "sharpe": 1.9,
+            "avgHoldingHours": 203.4,
+            "feesPaidUsd": 659.43,
+            "slippagePaidUsd": 659.44
+          },
+          "oos": {
+            "trades": 105,
+            "wins": 45,
+            "losses": 60,
+            "winRate": 0.4286,
+            "totalReturnPct": 57.39,
+            "totalReturnUsd": 5738.78,
+            "expectancyUsd": 54.66,
+            "expectancyPct": 3.186,
+            "profitFactor": 2.03,
+            "maxDrawdownPct": 5.76,
+            "sharpe": 1.64,
+            "avgHoldingHours": 188.6,
+            "feesPaidUsd": 310.88,
+            "slippagePaidUsd": 310.89
+          },
+          "exZecUsd": 16718.47,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 62,
+              "expPct": 13.573,
+              "pf": 4.51,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 137,
+              "expPct": 1.508,
+              "pf": 1.44,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 150,
+              "expPct": 2.154,
+              "pf": 1.65,
+              "positive": true
+            }
+          ],
+          "foldsPassed": 3,
+          "passed": true
+        },
+        "low_cap:trending": {
+          "cell": "low_cap:trending",
+          "tier": "low_cap",
+          "regime": "trending",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 61,
+          "prevStage3ExpPct": 0.238,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 5,
+              "expPct": 26.91
+            },
+            "2020": {
+              "trades": 7,
+              "expPct": 0.15
+            },
+            "2021": {
+              "trades": 11,
+              "expPct": -7.21
+            },
+            "2022": {
+              "trades": 12,
+              "expPct": -5.9
+            },
+            "2023": {
+              "trades": 32,
+              "expPct": 2.66
+            },
+            "2024": {
+              "trades": 19,
+              "expPct": 4.17
+            },
+            "2025": {
+              "trades": 19,
+              "expPct": -0.53
+            },
+            "2026": {
+              "trades": 54,
+              "expPct": -0.57
+            }
+          },
+          "agg": {
+            "trades": 159,
+            "wins": 48,
+            "losses": 111,
+            "winRate": 0.3019,
+            "totalReturnPct": 17.75,
+            "totalReturnUsd": 1774.54,
+            "expectancyUsd": 11.16,
+            "expectancyPct": 0.685,
+            "profitFactor": 1.22,
+            "maxDrawdownPct": 8.55,
+            "sharpe": 0.34,
+            "avgHoldingHours": 150,
+            "feesPaidUsd": 255.59,
+            "slippagePaidUsd": 255.6
+          },
+          "is": {
+            "trades": 111,
+            "wins": 34,
+            "losses": 77,
+            "winRate": 0.3063,
+            "totalReturnPct": 22.22,
+            "totalReturnUsd": 2221.95,
+            "expectancyUsd": 20.02,
+            "expectancyPct": 1.476,
+            "profitFactor": 1.4,
+            "maxDrawdownPct": 6.44,
+            "sharpe": 0.55,
+            "avgHoldingHours": 145.7,
+            "feesPaidUsd": 176.52,
+            "slippagePaidUsd": 176.52
+          },
+          "oos": {
+            "trades": 48,
+            "wins": 14,
+            "losses": 34,
+            "winRate": 0.2917,
+            "totalReturnPct": -4.47,
+            "totalReturnUsd": -447.42,
+            "expectancyUsd": -9.32,
+            "expectancyPct": -1.144,
+            "profitFactor": 0.82,
+            "maxDrawdownPct": 14.39,
+            "sharpe": -0.45,
+            "avgHoldingHours": 160,
+            "feesPaidUsd": 79.08,
+            "slippagePaidUsd": 79.08
+          },
+          "exZecUsd": 1774.54,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 21,
+              "expPct": 4.441,
+              "pf": 2.12,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 54,
+              "expPct": 2.976,
+              "pf": 1.53,
+              "positive": true
+            },
+            {
+              "fold": 3,
+              "trades": 84,
+              "expPct": -1.726,
+              "pf": 0.86,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 2,
+          "passed": false
+        },
+        "low_cap:ranging": {
+          "cell": "low_cap:ranging",
+          "tier": "low_cap",
+          "regime": "ranging",
+          "krutonsBar": 65,
+          "sizeMult": 0.5,
+          "prevStage3Passed": false,
+          "prevStage3Trades": 108,
+          "prevStage3ExpPct": 0.436,
+          "verdictChanged": false,
+          "byYear": {
+            "2019": {
+              "trades": 4,
+              "expPct": -3.23
+            },
+            "2020": {
+              "trades": 22,
+              "expPct": -0.16
+            },
+            "2021": {
+              "trades": 25,
+              "expPct": 6.66
+            },
+            "2022": {
+              "trades": 38,
+              "expPct": -1.76
+            },
+            "2023": {
+              "trades": 44,
+              "expPct": -1.91
+            },
+            "2024": {
+              "trades": 57,
+              "expPct": -1.19
+            },
+            "2025": {
+              "trades": 53,
+              "expPct": -1.8
+            },
+            "2026": {
+              "trades": 92,
+              "expPct": 2.05
+            }
+          },
+          "agg": {
+            "trades": 335,
+            "wins": 111,
+            "losses": 224,
+            "winRate": 0.3313,
+            "totalReturnPct": 21.5,
+            "totalReturnUsd": 2149.57,
+            "expectancyUsd": 6.42,
+            "expectancyPct": 0.073,
+            "profitFactor": 1.15,
+            "maxDrawdownPct": 22.49,
+            "sharpe": 0.07,
+            "avgHoldingHours": 179.2,
+            "feesPaidUsd": 594.97,
+            "slippagePaidUsd": 594.97
+          },
+          "is": {
+            "trades": 239,
+            "wins": 70,
+            "losses": 169,
+            "winRate": 0.2929,
+            "totalReturnPct": 7.6,
+            "totalReturnUsd": 760.2,
+            "expectancyUsd": 3.18,
+            "expectancyPct": -0.259,
+            "profitFactor": 1.07,
+            "maxDrawdownPct": 23.98,
+            "sharpe": -0.21,
+            "avgHoldingHours": 182.3,
+            "feesPaidUsd": 400.63,
+            "slippagePaidUsd": 400.64
+          },
+          "oos": {
+            "trades": 96,
+            "wins": 41,
+            "losses": 55,
+            "winRate": 0.4271,
+            "totalReturnPct": 13.89,
+            "totalReturnUsd": 1389.37,
+            "expectancyUsd": 14.47,
+            "expectancyPct": 0.9,
+            "profitFactor": 1.39,
+            "maxDrawdownPct": 4.47,
+            "sharpe": 0.67,
+            "avgHoldingHours": 171.8,
+            "feesPaidUsd": 194.33,
+            "slippagePaidUsd": 194.34
+          },
+          "exZecUsd": 2149.57,
+          "folds": [
+            {
+              "fold": 1,
+              "trades": 39,
+              "expPct": 4.744,
+              "pf": 1.98,
+              "positive": true
+            },
+            {
+              "fold": 2,
+              "trades": 114,
+              "expPct": -1.107,
+              "pf": 0.93,
+              "positive": false
+            },
+            {
+              "fold": 3,
+              "trades": 182,
+              "expPct": -0.189,
+              "pf": 1.16,
+              "positive": false
+            }
+          ],
+          "foldsPassed": 1,
+          "passed": false
+        }
+      }
+    }
+  }
+}

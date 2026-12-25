@@ -225,7 +225,12 @@ export class LearningEngine {
    * price reversed after stops or kept rallying after exits.
    */
   updatePostExitFollowUps(getPrice: (symbol: string, source: ClosedTrade['source']) => number | null): number {
-    const pending = this.db.loadPendingPostExitTrades();
+    const livePending = this.db.loadPendingPostExitTrades();
+    const shadowPending =
+      typeof this.db.loadPendingPostExitShadowTrades === 'function'
+        ? this.db.loadPendingPostExitShadowTrades()
+        : [];
+    const pending = [...livePending, ...shadowPending];
     const now = Date.now();
     let updated = 0;
 
@@ -260,7 +265,11 @@ export class LearningEngine {
         const rev = this.reviewClosedTrade(trade);
         trade.reviewTags = rev.tags;
         trade.reviewSummary = rev.summary;
-        this.db.saveTrade(trade);
+        if (trade.isShadow) {
+          this.db.saveShadowTrade(trade);
+        } else {
+          this.db.saveTrade(trade);
+        }
         updated++;
       }
     }
@@ -280,9 +289,13 @@ export class LearningEngine {
     currentThresholds: Record<StrategyId, number>;
     currentSizeMultipliers: Record<StrategyId, number>;
     currentAvoidedRegimes: Record<StrategyId, MarketRegime[]>;
+    shadowOnly?: boolean;
   }): StrategyAdaptiveAdjustment[] {
     const meta = this.db.getLearningMeta();
-    const allTrades = this.db.loadAllTradesAsc();
+    const allTrades =
+      typeof this.db.loadAllJournalForLearningAsc === 'function'
+        ? this.db.loadAllJournalForLearningAsc()
+        : this.db.loadAllTradesAsc();
     meta.closedTradesEvaluated = allTrades.length;
     this.db.saveLearningMeta(meta);
 
@@ -313,7 +326,7 @@ export class LearningEngine {
       let shouldAutoPause = false;
       let autoPauseReason: string | null = null;
 
-      if (stratTrades.length >= 8) {
+      if (!params.shadowOnly && stratTrades.length >= 8) {
         const recent = stratTrades.slice(-20);
         const recentExp = recent.reduce((s, t) => s + t.netPnlPct, 0) / recent.length;
 
@@ -481,7 +494,10 @@ export class LearningEngine {
 
   buildLearningState(avoidedByStrategy: Record<StrategyId, MarketRegime[]>): LearningState {
     const meta = this.db.getLearningMeta();
-    const trades = this.db.loadAllTradesAsc();
+    const trades =
+      typeof this.db.loadAllJournalForLearningAsc === 'function'
+        ? this.db.loadAllJournalForLearningAsc()
+        : this.db.loadAllTradesAsc();
 
     // 1. Krutons accuracy by band
     const bandDefs: Array<{

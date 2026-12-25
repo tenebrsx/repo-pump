@@ -574,6 +574,7 @@ export class ManualTradingDesk extends EventEmitter {
         volumeSurge: match.volumeSurge,
         priceChange24h: match.priceChange24h,
         whale: match.whale ?? null,
+        guard: match.guard ?? null,
         note: 'Hint only — Manual Trading never auto-enters.'
       };
     }

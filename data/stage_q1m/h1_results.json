@@ -1,0 +1,280 @@
+{
+  "stage": "Stage Q-1M — H1 2026 Results",
+  "phase": "h1",
+  "window": "2026-01-01..2026-06-30",
+  "runAt": "2026-12-25T20:23:37.493Z",
+  "specFile": "STAGE_Q_SPEC.md",
+  "costs": {
+    "feeRatePctPerSide": 0.1,
+    "slippageBpsPerSide": 10
+  },
+  "entriesCount": 357,
+  "uniqueSymbols": 190,
+  "kGateSkipped": 29,
+  "missingKSkipped": 6,
+  "arms": {
+    "FROZEN": {
+      "arm": "FROZEN",
+      "entriesAttempted": 357,
+      "tradesExecuted": 60,
+      "skippedBySlotCap": 250,
+      "skippedByCorrelation": 20,
+      "skippedByClusterCap": 6,
+      "skippedByCash": 0,
+      "skippedByKillSwitch": 0,
+      "skippedByDailyLoss": 0,
+      "missing1mData": 2,
+      "winRatePct": 80,
+      "netExpectancyPerEntryPct": 13.2343,
+      "medianNetReturnPct": 4.4883,
+      "avgRMultiple": 0.5872,
+      "totalNetUsd": 13411.78,
+      "totalReturnPct": 134.12,
+      "finalEquity": 23411.78,
+      "profitFactor": 11.69,
+      "maxDrawdownPct": 4.93,
+      "killSwitchTrips": 0,
+      "killSwitchDate": null,
+      "avgHoldingHours": 157.31,
+      "partialTakenCount": 0,
+      "gapThroughStops": 6,
+      "exitReasons": {
+        "stop_loss": 38,
+        "end_of_data": 1,
+        "frozen_ema20": 18,
+        "frozen_bb_mid": 3
+      },
+      "diffVsRandom": {
+        "meanDiffPct": 7.4106,
+        "ci95": [
+          1.317,
+          15.6949
+        ],
+        "blockCount": 36
+      }
+    },
+    "Q-ALL": {
+      "arm": "Q-ALL",
+      "entriesAttempted": 357,
+      "tradesExecuted": 166,
+      "skippedBySlotCap": 125,
+      "skippedByCorrelation": 38,
+      "skippedByClusterCap": 0,
+      "skippedByCash": 0,
+      "skippedByKillSwitch": 0,
+      "skippedByDailyLoss": 0,
+      "missing1mData": 8,
+      "winRatePct": 59.04,
+      "netExpectancyPerEntryPct": 3.4623,
+      "medianNetReturnPct": 1.156,
+      "avgRMultiple": 0.0843,
+      "totalNetUsd": 1903.26,
+      "totalReturnPct": 19.03,
+      "finalEquity": 11903.26,
+      "profitFactor": 5,
+      "maxDrawdownPct": 2.45,
+      "killSwitchTrips": 0,
+      "killSwitchDate": null,
+      "avgHoldingHours": 19.27,
+      "partialTakenCount": 135,
+      "gapThroughStops": 0,
+      "exitReasons": {
+        "q3_partial_then_q1": 135,
+        "q1_early_exit": 30,
+        "stop_loss": 1
+      },
+      "diffVsFrozen": {
+        "meanDiffPct": -7.0482,
+        "ci95": [
+          -11.3428,
+          -3.4682
+        ],
+        "blockCount": 36
+      },
+      "diffVsRandom": {
+        "meanDiffPct": -0.6032,
+        "ci95": [
+          -1.9579,
+          1.1723
+        ],
+        "blockCount": 67
+      }
+    },
+    "Q1": {
+      "arm": "Q1",
+      "entriesAttempted": 357,
+      "tradesExecuted": 174,
+      "skippedBySlotCap": 87,
+      "skippedByCorrelation": 46,
+      "skippedByClusterCap": 27,
+      "skippedByCash": 0,
+      "skippedByKillSwitch": 0,
+      "skippedByDailyLoss": 0,
+      "missing1mData": 4,
+      "winRatePct": 56.32,
+      "netExpectancyPerEntryPct": 5.3552,
+      "medianNetReturnPct": 0.9718,
+      "avgRMultiple": 0.2497,
+      "totalNetUsd": 19118.03,
+      "totalReturnPct": 191.18,
+      "finalEquity": 29118.03,
+      "profitFactor": 7.96,
+      "maxDrawdownPct": 8,
+      "killSwitchTrips": 0,
+      "killSwitchDate": null,
+      "avgHoldingHours": 14.85,
+      "partialTakenCount": 0,
+      "gapThroughStops": 2,
+      "exitReasons": {
+        "q1_early_exit": 168,
+        "stop_loss": 6
+      },
+      "diffVsFrozen": {
+        "meanDiffPct": -4.1323,
+        "ci95": [
+          -7.6221,
+          -1.0465
+        ],
+        "blockCount": 36
+      },
+      "diffVsRandom": {
+        "meanDiffPct": 1.021,
+        "ci95": [
+          -1.1831,
+          4.1783
+        ],
+        "blockCount": 68
+      }
+    },
+    "Q2": {
+      "arm": "Q2",
+      "entriesAttempted": 357,
+      "tradesExecuted": 36,
+      "skippedBySlotCap": 282,
+      "skippedByCorrelation": 17,
+      "skippedByClusterCap": 0,
+      "skippedByCash": 0,
+      "skippedByKillSwitch": 0,
+      "skippedByDailyLoss": 0,
+      "missing1mData": 1,
+      "winRatePct": 77.78,
+      "netExpectancyPerEntryPct": 15.8899,
+      "medianNetReturnPct": 4.3965,
+      "avgRMultiple": 0.4279,
+      "totalNetUsd": 1934.69,
+      "totalReturnPct": 19.35,
+      "finalEquity": 11934.69,
+      "profitFactor": 16.95,
+      "maxDrawdownPct": 3.22,
+      "killSwitchTrips": 0,
+      "killSwitchDate": null,
+      "avgHoldingHours": 310,
+      "partialTakenCount": 0,
+      "gapThroughStops": 0,
+      "exitReasons": {
+        "frozen_bb_mid": 11,
+        "frozen_ema20": 22,
+        "frozen_time_30d": 3
+      },
+      "diffVsFrozen": {
+        "meanDiffPct": 1.6258,
+        "ci95": [
+          -10.8273,
+          16.3652
+        ],
+        "blockCount": 21
+      },
+      "diffVsRandom": {
+        "meanDiffPct": 11.6844,
+        "ci95": [
+          1.8942,
+          24.8051
+        ],
+        "blockCount": 24
+      }
+    },
+    "Q3": {
+      "arm": "Q3",
+      "entriesAttempted": 357,
+      "tradesExecuted": 164,
+      "skippedBySlotCap": 103,
+      "skippedByCorrelation": 43,
+      "skippedByClusterCap": 25,
+      "skippedByCash": 0,
+      "skippedByKillSwitch": 0,
+      "skippedByDailyLoss": 0,
+      "missing1mData": 4,
+      "winRatePct": 70.73,
+      "netExpectancyPerEntryPct": 4.7503,
+      "medianNetReturnPct": 2.1798,
+      "avgRMultiple": 0.2395,
+      "totalNetUsd": 15430.96,
+      "totalReturnPct": 154.31,
+      "finalEquity": 25430.96,
+      "profitFactor": 11.41,
+      "maxDrawdownPct": 6.68,
+      "killSwitchTrips": 0,
+      "killSwitchDate": null,
+      "avgHoldingHours": 20.65,
+      "partialTakenCount": 163,
+      "gapThroughStops": 0,
+      "exitReasons": {
+        "q3_partial_then_q1": 163,
+        "stop_loss": 1
+      },
+      "diffVsFrozen": {
+        "meanDiffPct": -6.8602,
+        "ci95": [
+          -11.5376,
+          -2.8356
+        ],
+        "blockCount": 36
+      },
+      "diffVsRandom": {
+        "meanDiffPct": 0.3612,
+        "ci95": [
+          -1.1311,
+          2.1718
+        ],
+        "blockCount": 68
+      }
+    },
+    "RANDOM": {
+      "arm": "RANDOM",
+      "entriesAttempted": 357,
+      "tradesExecuted": 189,
+      "skippedBySlotCap": 63,
+      "skippedByCorrelation": 55,
+      "skippedByClusterCap": 32,
+      "skippedByCash": 0,
+      "skippedByKillSwitch": 0,
+      "skippedByDailyLoss": 0,
+      "missing1mData": 4,
+      "winRatePct": 75.13,
+      "netExpectancyPerEntryPct": 4.5352,
+      "medianNetReturnPct": 2.0294,
+      "avgRMultiple": 0.2538,
+      "totalNetUsd": 19114.61,
+      "totalReturnPct": 191.15,
+      "finalEquity": 29114.61,
+      "profitFactor": 13.77,
+      "maxDrawdownPct": 8.29,
+      "killSwitchTrips": 0,
+      "killSwitchDate": null,
+      "avgHoldingHours": 11.23,
+      "partialTakenCount": 0,
+      "gapThroughStops": 0,
+      "exitReasons": {
+        "random_24h": 189
+      },
+      "diffVsFrozen": {
+        "meanDiffPct": -7.4106,
+        "ci95": [
+          -15.5394,
+          -1.1807
+        ],
+        "blockCount": 36
+      }
+    }
+  }
+}

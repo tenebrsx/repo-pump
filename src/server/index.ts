@@ -2,7 +2,14 @@ import express from 'express';
 import http from 'http';
 import path from 'path';
 import WebSocket, { WebSocketServer } from 'ws';
-import type { ExchangeSource, RiskSettings, StrategyId, Timeframe } from '../shared/types';
+import type {
+  CalloutExecutionStatus,
+  CalloutOutcomeStatus,
+  ExchangeSource,
+  RiskSettings,
+  StrategyId,
+  Timeframe
+} from '../shared/types';
 import { ALL_STRATEGY_IDS, PAPER_ONLY } from '../shared/types';
 import { PaperDatabase } from './db';
 import { PaperTradingEngine } from './engine';
@@ -240,6 +247,114 @@ async function main(): Promise<void> {
     res.json({ wallet, snapshot: manual.getSnapshot() });
   });
 
+  // ---- STAGE G: READ-ONLY IMMUTABLE CALLOUT / INDICATION API (Android indicator surface) ----
+  app.get('/api/callouts/accuracy', (req, res) => {
+    const strategyRaw = typeof req.query.strategy === 'string' ? req.query.strategy : undefined;
+    const strategy = strategyRaw && ALL_STRATEGY_IDS.includes(strategyRaw as StrategyId)
+      ? (strategyRaw as StrategyId)
+      : undefined;
+    const tierRaw = typeof req.query.tier === 'string' ? req.query.tier : undefined;
+    const tier = tierRaw === 'major' || tierRaw === 'mid' || tierRaw === 'low_cap' ? tierRaw : undefined;
+    const regimeRaw = typeof req.query.regime === 'string' ? req.query.regime : undefined;
+    const regime = regimeRaw === 'trending' || regimeRaw === 'ranging' ? regimeRaw : undefined;
+    const cell = typeof req.query.cell === 'string' && req.query.cell.trim() ? req.query.cell.trim() : undefined;
+    const execRaw = typeof req.query.executionStatus === 'string' ? req.query.executionStatus : undefined;
+    const executionStatus = execRaw === 'fired' || execRaw === 'blocked' ? (execRaw as CalloutExecutionStatus) : undefined;
+    res.json(engine.callouts.computeAccuracyReport({ strategy, tier, regime, cell, executionStatus }));
+  });
+
+  app.get('/api/callouts', (req, res) => {
+    const strategyRaw = typeof req.query.strategy === 'string' ? req.query.strategy : undefined;
+    const strategy = strategyRaw && ALL_STRATEGY_IDS.includes(strategyRaw as StrategyId)
+      ? (strategyRaw as StrategyId)
+      : undefined;
+    const symbol = typeof req.query.symbol === 'string' && req.query.symbol.trim() ? req.query.symbol.trim() : undefined;
+    const tierRaw = typeof req.query.tier === 'string' ? req.query.tier : undefined;
+    const tier = tierRaw === 'major' || tierRaw === 'mid' || tierRaw === 'low_cap' ? tierRaw : undefined;
+    const regimeRaw = typeof req.query.regime === 'string' ? req.query.regime : undefined;
+    const regime = regimeRaw === 'trending' || regimeRaw === 'ranging' ? regimeRaw : undefined;
+    const cell = typeof req.query.cell === 'string' && req.query.cell.trim() ? req.query.cell.trim() : undefined;
+    const statusRaw = typeof req.query.status === 'string' ? req.query.status : undefined;
+    const status =
+      statusRaw === 'open' || statusRaw === 'target_hit' || statusRaw === 'stopped' || statusRaw === 'expired'
+        ? (statusRaw as CalloutOutcomeStatus)
+        : undefined;
+    const execRaw = typeof req.query.executionStatus === 'string' ? req.query.executionStatus : undefined;
+    const executionStatus = execRaw === 'fired' || execRaw === 'blocked' ? (execRaw as CalloutExecutionStatus) : undefined;
+    const limit = req.query.limit !== undefined ? Number(req.query.limit) : undefined;
+    const offset = req.query.offset !== undefined ? Number(req.query.offset) : undefined;
+
+    res.json(
+      engine.callouts.listCallouts({
+        strategy,
+        symbol,
+        tier,
+        regime,
+        cell,
+        status,
+        executionStatus,
+        limit: Number.isFinite(limit) ? limit : undefined,
+        offset: Number.isFinite(offset) ? offset : undefined
+      })
+    );
+  });
+
+  app.get('/api/callouts/:id', (req, res) => {
+    const found = engine.callouts.getCalloutById(req.params.id);
+    if (!found) {
+      res.status(404).json({ error: 'Callout not found' });
+      return;
+    }
+    res.json({ paperOnly: true, ...found });
+  });
+
+  // ---- STAGE I: READ-ONLY LOG-ONLY EXECUTION QUALITY GUARD API ----
+  app.get('/api/guard', (_req, res) => {
+    res.json(engine.executionGuard.getApiStatus());
+  });
+
+  // ---- STAGE P: READ-ONLY MULTI-EXCHANGE LIQUIDITY DISPLAY API (DISPLAY-ONLY) ----
+  app.get('/api/liquidity/venues', (req, res) => {
+    const symbol = typeof req.query.symbol === 'string' && req.query.symbol.trim() ? req.query.symbol.trim() : undefined;
+    res.json(engine.venueLiquidity.getApiPayload(symbol));
+  });
+
+  // ---- STAGE O: READ-ONLY FROZEN FORWARD VALIDATION API (24h maturity + matched benchmark) ----
+  app.get('/api/validation/status', (_req, res) => {
+    res.json(engine.getValidationStatus());
+  });
+
+  app.get('/api/validation/freeze', (_req, res) => {
+    res.json({ paperOnly: true, ...engine.getFreezeIntegrity() });
+  });
+
+  app.get('/api/validation/callouts', (req, res) => {
+    const statusRaw = typeof req.query.status === 'string' ? req.query.status : undefined;
+    const status =
+      statusRaw === 'pending' || statusRaw === 'matured' || statusRaw === 'missing_price'
+        ? statusRaw
+        : undefined;
+    const strategyRaw = typeof req.query.strategy === 'string' ? req.query.strategy : undefined;
+    const strategy =
+      strategyRaw && ALL_STRATEGY_IDS.includes(strategyRaw as StrategyId)
+        ? (strategyRaw as StrategyId)
+        : undefined;
+    const tierRaw = typeof req.query.tier === 'string' ? req.query.tier : undefined;
+    const tier =
+      tierRaw === 'major' || tierRaw === 'mid' || tierRaw === 'low_cap' ? tierRaw : undefined;
+    const limit = req.query.limit !== undefined ? Number(req.query.limit) : undefined;
+    const offset = req.query.offset !== undefined ? Number(req.query.offset) : undefined;
+    res.json(
+      engine.callouts.listValidationCallouts({
+        status,
+        strategy,
+        tier,
+        limit: Number.isFinite(limit) ? limit : undefined,
+        offset: Number.isFinite(offset) ? offset : undefined
+      })
+    );
+  });
+
   // Serve built React UI
   app.use(express.static(CLIENT_DIR));
   app.get('*', (req, res, next) => {
@@ -305,7 +420,10 @@ async function main(): Promise<void> {
     }, 150);
   });
 
+  let shuttingDown = false;
   const shutdown = (signal: string) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
     console.log(`[server] Received ${signal}, saving state and shutting down cleanly...`);
     engine.stop();
     db.close();

@@ -1,0 +1,475 @@
+{
+  "stage": "Stage D — VWAP K>=50 Backtest on 611-Coin Universe (3 Live Cells)",
+  "runAt": "2026-12-23T23:24:10.082Z",
+  "elapsedSeconds": 165.1,
+  "strategyId": "vwap_r7_reclaim_trail30_btc_up",
+  "krutonsThreshold": 50,
+  "cellsEvaluated": [
+    "major:ranging",
+    "mid:ranging",
+    "low_cap:trending"
+  ],
+  "scoringCoverage": {
+    "totalTrades": 2597,
+    "spotTrades": 2238,
+    "perpTrades": 359,
+    "krutonsScoredOk": 2597,
+    "krutonsMissing": 0,
+    "keptK50": 2485,
+    "droppedBelow50": 112
+  },
+  "combined": {
+    "keptPct": 95.7,
+    "unfiltered": {
+      "trades": 2597,
+      "wins": 728,
+      "losses": 1869,
+      "winRatePct": 28,
+      "expPct": 4.405,
+      "pf": 1.81,
+      "maxDdPct": 25.87,
+      "totalNetUsd": 153781.22,
+      "fundingUsd": -992.39,
+      "isTrades": 1698,
+      "isExpPct": 4.624,
+      "oosTrades": 899,
+      "oosExpPct": 3.993,
+      "fresh2426Trades": 1549,
+      "fresh2426ExpPct": 3.974,
+      "fresh2426Pf": 1.82,
+      "foldsPassed": 3,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 229,
+          "expPct": 20.029,
+          "pf": 4.16,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 902,
+          "expPct": 0.596,
+          "pf": 1.27,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 1466,
+          "expPct": 4.309,
+          "pf": 1.87,
+          "positive": true
+        }
+      ],
+      "conc": {
+        "top1Symbol": "RAVEUSDT",
+        "top1NetUsd": 31380.59,
+        "top1SharePct": 20.4,
+        "exTop1NetUsd": 122400.63
+      },
+      "verdict": "PASS"
+    },
+    "k50": {
+      "trades": 2485,
+      "wins": 690,
+      "losses": 1795,
+      "winRatePct": 27.8,
+      "expPct": 4.426,
+      "pf": 1.81,
+      "maxDdPct": 29.53,
+      "totalNetUsd": 149998.15,
+      "fundingUsd": -1032.84,
+      "isTrades": 1635,
+      "isExpPct": 4.651,
+      "oosTrades": 850,
+      "oosExpPct": 3.994,
+      "fresh2426Trades": 1481,
+      "fresh2426ExpPct": 4.146,
+      "fresh2426Pf": 1.83,
+      "foldsPassed": 3,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 217,
+          "expPct": 19.807,
+          "pf": 4.3,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 864,
+          "expPct": 0.356,
+          "pf": 1.24,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 1404,
+          "expPct": 4.554,
+          "pf": 1.89,
+          "positive": true
+        }
+      ],
+      "conc": {
+        "top1Symbol": "RAVEUSDT",
+        "top1NetUsd": 31380.59,
+        "top1SharePct": 20.9,
+        "exTop1NetUsd": 118617.56
+      },
+      "verdict": "PASS"
+    },
+    "droppedBelow50": {
+      "trades": 112,
+      "expPct": 3.937,
+      "pf": 1.7,
+      "totalNetUsd": 3783.07
+    }
+  },
+  "cells": {
+    "major:ranging": {
+      "keptPct": 100,
+      "missingKrutons": 0,
+      "unfiltered": {
+        "trades": 79,
+        "wins": 29,
+        "losses": 50,
+        "winRatePct": 36.7,
+        "expPct": 11.393,
+        "pf": 5.17,
+        "maxDdPct": 10.32,
+        "totalNetUsd": 20548.87,
+        "fundingUsd": 19.2,
+        "isTrades": 38,
+        "isExpPct": 9.358,
+        "oosTrades": 41,
+        "oosExpPct": 13.278,
+        "fresh2426Trades": 42,
+        "fresh2426ExpPct": 13.669,
+        "fresh2426Pf": 7.9,
+        "foldsPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 11,
+            "expPct": 4.339,
+            "pf": 2.65,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 28,
+            "expPct": 9.748,
+            "pf": 3.38,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 40,
+            "expPct": 14.483,
+            "pf": 8.47,
+            "positive": true
+          }
+        ],
+        "conc": {
+          "top1Symbol": "XRPUSDT",
+          "top1NetUsd": 6706.38,
+          "top1SharePct": 32.6,
+          "exTop1NetUsd": 13842.49
+        },
+        "verdict": "PASS"
+      },
+      "stageCRef": {
+        "trades": 79,
+        "expPct": 11.393,
+        "pf": 5.17,
+        "totalNetUsd": 20548.87,
+        "verdict": "PASS"
+      },
+      "k50": {
+        "trades": 79,
+        "wins": 29,
+        "losses": 50,
+        "winRatePct": 36.7,
+        "expPct": 11.393,
+        "pf": 5.17,
+        "maxDdPct": 10.32,
+        "totalNetUsd": 20548.87,
+        "fundingUsd": 19.2,
+        "isTrades": 38,
+        "isExpPct": 9.358,
+        "oosTrades": 41,
+        "oosExpPct": 13.278,
+        "fresh2426Trades": 42,
+        "fresh2426ExpPct": 13.669,
+        "fresh2426Pf": 7.9,
+        "foldsPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 11,
+            "expPct": 4.339,
+            "pf": 2.65,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 28,
+            "expPct": 9.748,
+            "pf": 3.38,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 40,
+            "expPct": 14.483,
+            "pf": 8.47,
+            "positive": true
+          }
+        ],
+        "conc": {
+          "top1Symbol": "XRPUSDT",
+          "top1NetUsd": 6706.38,
+          "top1SharePct": 32.6,
+          "exTop1NetUsd": 13842.49
+        },
+        "verdict": "PASS"
+      },
+      "droppedBelow50": {
+        "trades": 0,
+        "expPct": 0,
+        "pf": 0,
+        "totalNetUsd": 0
+      }
+    },
+    "mid:ranging": {
+      "keptPct": 99,
+      "missingKrutons": 0,
+      "unfiltered": {
+        "trades": 1052,
+        "wins": 284,
+        "losses": 768,
+        "winRatePct": 27,
+        "expPct": 4.883,
+        "pf": 1.94,
+        "maxDdPct": 41.8,
+        "totalNetUsd": 75257.41,
+        "fundingUsd": -823.96,
+        "isTrades": 797,
+        "isExpPct": 6.382,
+        "oosTrades": 255,
+        "oosExpPct": 0.199,
+        "fresh2426Trades": 668,
+        "fresh2426ExpPct": 6.166,
+        "fresh2426Pf": 2.11,
+        "foldsPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 94,
+            "expPct": 8.371,
+            "pf": 3.34,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 324,
+            "expPct": 0.23,
+            "pf": 1.2,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 634,
+            "expPct": 6.744,
+            "pf": 2.2,
+            "positive": true
+          }
+        ],
+        "conc": {
+          "top1Symbol": "RAVEUSDT",
+          "top1NetUsd": 31380.59,
+          "top1SharePct": 41.7,
+          "exTop1NetUsd": 43876.82
+        },
+        "verdict": "PASS"
+      },
+      "stageCRef": {
+        "trades": 1052,
+        "expPct": 4.883,
+        "pf": 1.94,
+        "totalNetUsd": 75257.41,
+        "verdict": "PASS"
+      },
+      "k50": {
+        "trades": 1041,
+        "wins": 283,
+        "losses": 758,
+        "winRatePct": 27.2,
+        "expPct": 4.981,
+        "pf": 1.96,
+        "maxDdPct": 41.15,
+        "totalNetUsd": 75645.1,
+        "fundingUsd": -832.98,
+        "isTrades": 790,
+        "isExpPct": 6.497,
+        "oosTrades": 251,
+        "oosExpPct": 0.208,
+        "fresh2426Trades": 659,
+        "fresh2426ExpPct": 6.297,
+        "fresh2426Pf": 2.12,
+        "foldsPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 94,
+            "expPct": 8.371,
+            "pf": 3.34,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 321,
+            "expPct": 0.287,
+            "pf": 1.21,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 626,
+            "expPct": 6.879,
+            "pf": 2.22,
+            "positive": true
+          }
+        ],
+        "conc": {
+          "top1Symbol": "RAVEUSDT",
+          "top1NetUsd": 31380.59,
+          "top1SharePct": 41.5,
+          "exTop1NetUsd": 44264.51
+        },
+        "verdict": "PASS"
+      },
+      "droppedBelow50": {
+        "trades": 11,
+        "expPct": -4.365,
+        "pf": 0.31,
+        "totalNetUsd": -387.68
+      }
+    },
+    "low_cap:trending": {
+      "keptPct": 93.1,
+      "missingKrutons": 0,
+      "unfiltered": {
+        "trades": 1466,
+        "wins": 415,
+        "losses": 1051,
+        "winRatePct": 28.3,
+        "expPct": 3.686,
+        "pf": 1.55,
+        "maxDdPct": 34.04,
+        "totalNetUsd": 57974.94,
+        "fundingUsd": -187.63,
+        "isTrades": 863,
+        "isExpPct": 2.791,
+        "oosTrades": 603,
+        "oosExpPct": 4.966,
+        "fresh2426Trades": 839,
+        "fresh2426ExpPct": 1.743,
+        "fresh2426Pf": 1.39,
+        "foldsPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 166,
+            "expPct": 20.55,
+            "pf": 3.31,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 561,
+            "expPct": 0.689,
+            "pf": 1.26,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 739,
+            "expPct": 2.173,
+            "pf": 1.42,
+            "positive": true
+          }
+        ],
+        "conc": {
+          "top1Symbol": "IRYSUSDT",
+          "top1NetUsd": 28143.17,
+          "top1SharePct": 48.5,
+          "exTop1NetUsd": 29831.77
+        },
+        "verdict": "PASS"
+      },
+      "stageCRef": {
+        "trades": 1466,
+        "expPct": 3.686,
+        "pf": 1.55,
+        "totalNetUsd": 57974.94,
+        "verdict": "PASS"
+      },
+      "k50": {
+        "trades": 1365,
+        "wins": 378,
+        "losses": 987,
+        "winRatePct": 27.7,
+        "expPct": 3.6,
+        "pf": 1.53,
+        "maxDdPct": 36.26,
+        "totalNetUsd": 53804.18,
+        "fundingUsd": -219.06,
+        "isTrades": 807,
+        "isExpPct": 2.622,
+        "oosTrades": 558,
+        "oosExpPct": 5.015,
+        "fresh2426Trades": 780,
+        "fresh2426ExpPct": 1.816,
+        "fresh2426Pf": 1.38,
+        "foldsPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 149,
+            "expPct": 20.833,
+            "pf": 3.42,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 526,
+            "expPct": 0.355,
+            "pf": 1.22,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 690,
+            "expPct": 2.353,
+            "pf": 1.42,
+            "positive": true
+          }
+        ],
+        "conc": {
+          "top1Symbol": "IRYSUSDT",
+          "top1NetUsd": 28143.17,
+          "top1SharePct": 52.3,
+          "exTop1NetUsd": 25661.01
+        },
+        "verdict": "PASS"
+      },
+      "droppedBelow50": {
+        "trades": 101,
+        "expPct": 4.842,
+        "pf": 1.87,
+        "totalNetUsd": 4170.76
+      }
+    }
+  }
+}

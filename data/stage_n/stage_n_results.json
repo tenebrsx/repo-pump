@@ -1,0 +1,1406 @@
+{
+  "stage": "Stage N — Long-Side 15m Post-Pump Continuation Test",
+  "runAt": "2026-12-24T06:17:18.599Z",
+  "researchOnly": true,
+  "zeroDownloads": true,
+  "dataDisclosure": {
+    "sourceFiles": [
+      "data/stage_l/pump_candidates_15m.ndjson.gz",
+      "data/stage_l/stage_l_results.json",
+      "data/stage_b/pit_tiers_monthly.ndjson.gz",
+      "data/stage_a/perp_d1.ndjson.gz",
+      "data/stage_a/perp_only_funding_daily.ndjson.gz"
+    ],
+    "totalCandidates": 2718,
+    "validEvents": {
+      "A": 2718,
+      "B": 1502,
+      "C": 251
+    },
+    "invalidSkipped": 0,
+    "resolutionDisclosure": "Temp 1m daily ZIPs from Stage L were cleaned up after eval; under strict \"NO re-fetch\", fills/exits use completed 15m OHLC bars (Open(E) entry, conservative stop-first, gap-through fills at open). Exact 1m intrabar fill/exit resolution is NOT verified in this zero-download run.",
+    "fundingDisclosure": "Exact 8h fundingRate ZIPs from Stage L were not retained on disk; local daily perp funding pro-rated per 8h boundary covers 1324/2718 events (201 perp-primary pairs). Remaining 336 spot-primary-with-perp events use 0 funding — both net and price-only P&L reported."
+  },
+  "baseRateBenchmark2h": {
+    "meanPct": 3.061,
+    "medianPct": 0.848,
+    "pctNegative": 47.8
+  },
+  "resultsK50KillOn": {
+    "A": {
+      "arm": "A",
+      "enforceK50": true,
+      "enforceKillSwitch": true,
+      "trades": 777,
+      "winRatePct": 40.2,
+      "pctNegative": 59.8,
+      "finalEquity": 9058.01,
+      "totalNetUsd": -942.08,
+      "totalPriceOnlyNetUsd": -1003.85,
+      "totalFundingCostUsd": -61.78,
+      "totalReturnPct": -9.42,
+      "maxDdPct": 15.17,
+      "killSwitchTriggered": true,
+      "killSwitchDate": "2025-11-19",
+      "expectancyPct": -0.135,
+      "medianPct": -3.701,
+      "profitFactor": 0.92,
+      "top1Trade": "UNFIUSDT(2022-06-07):$961.11",
+      "exTop1NetUsd": -1903.19,
+      "exTop10NetUsd": -3830.1,
+      "exTop10ExpPct": -1.889,
+      "isTrades": 247,
+      "isExpPct": 0.133,
+      "oosTrades": 530,
+      "oosExpPct": -0.259,
+      "fresh2426Trades": 562,
+      "fresh2426ExpPct": -0.217,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 259,
+          "expPct": 0.002,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 259,
+          "expPct": 0.136,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 259,
+          "expPct": -0.542,
+          "positive": false
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 120,
+        "time_stop": 657,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 574,
+      "missingK": 73,
+      "skippedByBudget": 66,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 2,
+          "expPct": -12.496,
+          "medianPct": -12.496,
+          "pctNeg": 100,
+          "pf": 0,
+          "netUsd": -51.3
+        },
+        "major:ranging": {
+          "trades": 1,
+          "expPct": 9.647,
+          "medianPct": 9.647,
+          "pctNeg": 0,
+          "pf": 99,
+          "netUsd": 15.62
+        },
+        "mid:trending": {
+          "trades": 60,
+          "expPct": -1.297,
+          "medianPct": -3.368,
+          "pctNeg": 56.7,
+          "pf": 0.81,
+          "netUsd": -161.8
+        },
+        "mid:ranging": {
+          "trades": 95,
+          "expPct": -2.368,
+          "medianPct": -4.619,
+          "pctNeg": 61.1,
+          "pf": 0.44,
+          "netUsd": -829.3
+        },
+        "low_cap:trending": {
+          "trades": 200,
+          "expPct": 1.087,
+          "medianPct": -4.825,
+          "pctNeg": 62.5,
+          "pf": 1.08,
+          "netUsd": 247.22
+        },
+        "low_cap:ranging": {
+          "trades": 419,
+          "expPct": -0.009,
+          "medianPct": -2.725,
+          "pctNeg": 58.7,
+          "pf": 0.97,
+          "netUsd": -162.52
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    },
+    "B": {
+      "arm": "B",
+      "enforceK50": true,
+      "enforceKillSwitch": true,
+      "trades": 807,
+      "winRatePct": 42.4,
+      "pctNegative": 57.6,
+      "finalEquity": 9578.9,
+      "totalNetUsd": -421.17,
+      "totalPriceOnlyNetUsd": -493.26,
+      "totalFundingCostUsd": -72.11,
+      "totalReturnPct": -4.21,
+      "maxDdPct": 13.02,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "expectancyPct": 0.078,
+      "medianPct": -2.68,
+      "profitFactor": 0.96,
+      "top1Trade": "MOVRUSDT(2026-04-17):$286.4",
+      "exTop1NetUsd": -707.57,
+      "exTop10NetUsd": -2598.79,
+      "exTop10ExpPct": -1.216,
+      "isTrades": 147,
+      "isExpPct": -1.141,
+      "oosTrades": 660,
+      "oosExpPct": 0.35,
+      "fresh2426Trades": 681,
+      "fresh2426ExpPct": 0.325,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 269,
+          "expPct": -0.98,
+          "positive": false
+        },
+        {
+          "fold": 2,
+          "trades": 269,
+          "expPct": 0.315,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 269,
+          "expPct": 0.9,
+          "positive": true
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 138,
+        "time_stop": 669,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 473,
+      "missingK": 76,
+      "skippedByBudget": 43,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "major:ranging": {
+          "trades": 1,
+          "expPct": 9.647,
+          "medianPct": 9.647,
+          "pctNeg": 0,
+          "pf": 99,
+          "netUsd": 15.09
+        },
+        "mid:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:ranging": {
+          "trades": 132,
+          "expPct": -1.912,
+          "medianPct": -4.03,
+          "pctNeg": 56.8,
+          "pf": 0.58,
+          "netUsd": -790.35
+        },
+        "low_cap:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "low_cap:ranging": {
+          "trades": 674,
+          "expPct": 0.454,
+          "medianPct": -2.651,
+          "pctNeg": 57.9,
+          "pf": 1.04,
+          "netUsd": 354.09
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    },
+    "C": {
+      "arm": "C",
+      "enforceK50": true,
+      "enforceKillSwitch": true,
+      "trades": 136,
+      "winRatePct": 44.1,
+      "pctNegative": 55.9,
+      "finalEquity": 9224.8,
+      "totalNetUsd": -775.19,
+      "totalPriceOnlyNetUsd": -780.15,
+      "totalFundingCostUsd": -4.96,
+      "totalReturnPct": -7.75,
+      "maxDdPct": 9.35,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "expectancyPct": -1.697,
+      "medianPct": -3.078,
+      "profitFactor": 0.59,
+      "top1Trade": "ZEREBROUSDT(2025-10-11):$188.47",
+      "exTop1NetUsd": -963.66,
+      "exTop10NetUsd": -1341.9,
+      "exTop10ExpPct": -4.539,
+      "isTrades": 44,
+      "isExpPct": -2.771,
+      "oosTrades": 92,
+      "oosExpPct": -1.183,
+      "fresh2426Trades": 103,
+      "fresh2426ExpPct": -1.603,
+      "wfPassed": 1,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 45,
+          "expPct": -2.814,
+          "positive": false
+        },
+        {
+          "fold": 2,
+          "trades": 45,
+          "expPct": -3.334,
+          "positive": false
+        },
+        {
+          "fold": 3,
+          "trades": 46,
+          "expPct": 0.997,
+          "positive": true
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 17,
+        "time_stop": 119,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 94,
+      "missingK": 0,
+      "skippedByBudget": 15,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "major:ranging": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:ranging": {
+          "trades": 136,
+          "expPct": -1.697,
+          "medianPct": -3.078,
+          "pctNeg": 55.9,
+          "pf": 0.59,
+          "netUsd": -775.19
+        },
+        "low_cap:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "low_cap:ranging": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    }
+  },
+  "resultsK50KillOffContext": {
+    "A": {
+      "arm": "A",
+      "enforceK50": true,
+      "enforceKillSwitch": false,
+      "trades": 1614,
+      "winRatePct": 42.1,
+      "pctNegative": 57.9,
+      "finalEquity": 9382.46,
+      "totalNetUsd": -617.6,
+      "totalPriceOnlyNetUsd": -733.88,
+      "totalFundingCostUsd": -116.34,
+      "totalReturnPct": -6.18,
+      "maxDdPct": 19.03,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "expectancyPct": 0.142,
+      "medianPct": -3.009,
+      "profitFactor": 0.97,
+      "top1Trade": "UNFIUSDT(2022-06-07):$961.11",
+      "exTop1NetUsd": -1578.71,
+      "exTop10NetUsd": -3681.99,
+      "exTop10ExpPct": -0.744,
+      "isTrades": 247,
+      "isExpPct": 0.133,
+      "oosTrades": 1367,
+      "oosExpPct": 0.143,
+      "fresh2426Trades": 1399,
+      "fresh2426ExpPct": 0.151,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 538,
+          "expPct": 0.053,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 538,
+          "expPct": -0.385,
+          "positive": false
+        },
+        {
+          "fold": 3,
+          "trades": 538,
+          "expPct": 0.758,
+          "positive": true
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 281,
+        "time_stop": 1333,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 734,
+      "missingK": 76,
+      "skippedByBudget": 66,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 2,
+          "expPct": -12.496,
+          "medianPct": -12.496,
+          "pctNeg": 100,
+          "pf": 0,
+          "netUsd": -51.3
+        },
+        "major:ranging": {
+          "trades": 1,
+          "expPct": 9.647,
+          "medianPct": 9.647,
+          "pctNeg": 0,
+          "pf": 99,
+          "netUsd": 15.62
+        },
+        "mid:trending": {
+          "trades": 72,
+          "expPct": -0.923,
+          "medianPct": -2.989,
+          "pctNeg": 56.9,
+          "pf": 0.86,
+          "netUsd": -128.67
+        },
+        "mid:ranging": {
+          "trades": 132,
+          "expPct": -1.912,
+          "medianPct": -4.03,
+          "pctNeg": 56.8,
+          "pf": 0.57,
+          "netUsd": -824.29
+        },
+        "low_cap:trending": {
+          "trades": 736,
+          "expPct": 0.446,
+          "medianPct": -3.258,
+          "pctNeg": 58,
+          "pf": 1.01,
+          "netUsd": 140.27
+        },
+        "low_cap:ranging": {
+          "trades": 671,
+          "expPct": 0.35,
+          "medianPct": -2.68,
+          "pctNeg": 58.1,
+          "pf": 1.02,
+          "netUsd": 230.77
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    },
+    "B": {
+      "arm": "B",
+      "enforceK50": true,
+      "enforceKillSwitch": false,
+      "trades": 807,
+      "winRatePct": 42.4,
+      "pctNegative": 57.6,
+      "finalEquity": 9578.9,
+      "totalNetUsd": -421.17,
+      "totalPriceOnlyNetUsd": -493.26,
+      "totalFundingCostUsd": -72.11,
+      "totalReturnPct": -4.21,
+      "maxDdPct": 13.02,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "expectancyPct": 0.078,
+      "medianPct": -2.68,
+      "profitFactor": 0.96,
+      "top1Trade": "MOVRUSDT(2026-04-17):$286.4",
+      "exTop1NetUsd": -707.57,
+      "exTop10NetUsd": -2598.79,
+      "exTop10ExpPct": -1.216,
+      "isTrades": 147,
+      "isExpPct": -1.141,
+      "oosTrades": 660,
+      "oosExpPct": 0.35,
+      "fresh2426Trades": 681,
+      "fresh2426ExpPct": 0.325,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 269,
+          "expPct": -0.98,
+          "positive": false
+        },
+        {
+          "fold": 2,
+          "trades": 269,
+          "expPct": 0.315,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 269,
+          "expPct": 0.9,
+          "positive": true
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 138,
+        "time_stop": 669,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 473,
+      "missingK": 76,
+      "skippedByBudget": 43,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "major:ranging": {
+          "trades": 1,
+          "expPct": 9.647,
+          "medianPct": 9.647,
+          "pctNeg": 0,
+          "pf": 99,
+          "netUsd": 15.09
+        },
+        "mid:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:ranging": {
+          "trades": 132,
+          "expPct": -1.912,
+          "medianPct": -4.03,
+          "pctNeg": 56.8,
+          "pf": 0.58,
+          "netUsd": -790.35
+        },
+        "low_cap:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "low_cap:ranging": {
+          "trades": 674,
+          "expPct": 0.454,
+          "medianPct": -2.651,
+          "pctNeg": 57.9,
+          "pf": 1.04,
+          "netUsd": 354.09
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    },
+    "C": {
+      "arm": "C",
+      "enforceK50": true,
+      "enforceKillSwitch": false,
+      "trades": 136,
+      "winRatePct": 44.1,
+      "pctNegative": 55.9,
+      "finalEquity": 9224.8,
+      "totalNetUsd": -775.19,
+      "totalPriceOnlyNetUsd": -780.15,
+      "totalFundingCostUsd": -4.96,
+      "totalReturnPct": -7.75,
+      "maxDdPct": 9.35,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "expectancyPct": -1.697,
+      "medianPct": -3.078,
+      "profitFactor": 0.59,
+      "top1Trade": "ZEREBROUSDT(2025-10-11):$188.47",
+      "exTop1NetUsd": -963.66,
+      "exTop10NetUsd": -1341.9,
+      "exTop10ExpPct": -4.539,
+      "isTrades": 44,
+      "isExpPct": -2.771,
+      "oosTrades": 92,
+      "oosExpPct": -1.183,
+      "fresh2426Trades": 103,
+      "fresh2426ExpPct": -1.603,
+      "wfPassed": 1,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 45,
+          "expPct": -2.814,
+          "positive": false
+        },
+        {
+          "fold": 2,
+          "trades": 45,
+          "expPct": -3.334,
+          "positive": false
+        },
+        {
+          "fold": 3,
+          "trades": 46,
+          "expPct": 0.997,
+          "positive": true
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 17,
+        "time_stop": 119,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 94,
+      "missingK": 0,
+      "skippedByBudget": 15,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "major:ranging": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:ranging": {
+          "trades": 136,
+          "expPct": -1.697,
+          "medianPct": -3.078,
+          "pctNeg": 55.9,
+          "pf": 0.59,
+          "netUsd": -775.19
+        },
+        "low_cap:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "low_cap:ranging": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    }
+  },
+  "resultsUngatedKillOn": {
+    "A": {
+      "arm": "A",
+      "enforceK50": false,
+      "enforceKillSwitch": true,
+      "trades": 734,
+      "winRatePct": 41.4,
+      "pctNegative": 58.6,
+      "finalEquity": 9139.23,
+      "totalNetUsd": -860.79,
+      "totalPriceOnlyNetUsd": -899.7,
+      "totalFundingCostUsd": -38.93,
+      "totalReturnPct": -8.61,
+      "maxDdPct": 15.1,
+      "killSwitchTriggered": true,
+      "killSwitchDate": "2025-10-02",
+      "expectancyPct": -0.364,
+      "medianPct": -2.673,
+      "profitFactor": 0.91,
+      "top1Trade": "UNFIUSDT(2022-06-07):$968.93",
+      "exTop1NetUsd": -1829.72,
+      "exTop10NetUsd": -3350.05,
+      "exTop10ExpPct": -1.894,
+      "isTrades": 288,
+      "isExpPct": 0.53,
+      "oosTrades": 446,
+      "oosExpPct": -0.941,
+      "fresh2426Trades": 486,
+      "fresh2426ExpPct": -0.513,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 244,
+          "expPct": 0.071,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 244,
+          "expPct": 0.508,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 246,
+          "expPct": -1.66,
+          "positive": false
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 87,
+        "time_stop": 647,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 0,
+      "missingK": 0,
+      "skippedByBudget": 125,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 2,
+          "expPct": -12.496,
+          "medianPct": -12.496,
+          "pctNeg": 100,
+          "pf": 0,
+          "netUsd": -51.52
+        },
+        "major:ranging": {
+          "trades": 1,
+          "expPct": 18.465,
+          "medianPct": 18.465,
+          "pctNeg": 0,
+          "pf": 99,
+          "netUsd": 67.05
+        },
+        "mid:trending": {
+          "trades": 48,
+          "expPct": -2.109,
+          "medianPct": -3.027,
+          "pctNeg": 56.3,
+          "pf": 0.69,
+          "netUsd": -204.84
+        },
+        "mid:ranging": {
+          "trades": 96,
+          "expPct": -2.608,
+          "medianPct": -4.03,
+          "pctNeg": 59.4,
+          "pf": 0.45,
+          "netUsd": -773.61
+        },
+        "low_cap:trending": {
+          "trades": 190,
+          "expPct": 2.358,
+          "medianPct": -2.946,
+          "pctNeg": 57.4,
+          "pf": 1.32,
+          "netUsd": 851.93
+        },
+        "low_cap:ranging": {
+          "trades": 397,
+          "expPct": -0.899,
+          "medianPct": -2.081,
+          "pctNeg": 59.2,
+          "pf": 0.85,
+          "netUsd": -749.8
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    },
+    "B": {
+      "arm": "B",
+      "enforceK50": false,
+      "enforceKillSwitch": true,
+      "trades": 985,
+      "winRatePct": 43.2,
+      "pctNegative": 56.8,
+      "finalEquity": 10013,
+      "totalNetUsd": 13.17,
+      "totalPriceOnlyNetUsd": -69.6,
+      "totalFundingCostUsd": -82.77,
+      "totalReturnPct": 0.13,
+      "maxDdPct": 13.34,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "expectancyPct": 0.194,
+      "medianPct": -2.445,
+      "profitFactor": 1,
+      "top1Trade": "MOVRUSDT(2026-04-17):$296.9",
+      "exTop1NetUsd": -283.73,
+      "exTop10NetUsd": -2228.34,
+      "exTop10ExpPct": -0.88,
+      "isTrades": 177,
+      "isExpPct": -0.491,
+      "oosTrades": 808,
+      "oosExpPct": 0.344,
+      "fresh2426Trades": 837,
+      "fresh2426ExpPct": 0.469,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 328,
+          "expPct": -0.567,
+          "positive": false
+        },
+        {
+          "fold": 2,
+          "trades": 328,
+          "expPct": 0.265,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 329,
+          "expPct": 0.881,
+          "positive": true
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 158,
+        "time_stop": 827,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 0,
+      "missingK": 0,
+      "skippedByBudget": 380,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "major:ranging": {
+          "trades": 1,
+          "expPct": 18.465,
+          "medianPct": 18.465,
+          "pctNeg": 0,
+          "pf": 99,
+          "netUsd": 63.88
+        },
+        "mid:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:ranging": {
+          "trades": 153,
+          "expPct": -1.513,
+          "medianPct": -2.727,
+          "pctNeg": 55.6,
+          "pf": 0.65,
+          "netUsd": -712.83
+        },
+        "low_cap:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "low_cap:ranging": {
+          "trades": 831,
+          "expPct": 0.486,
+          "medianPct": -2.426,
+          "pctNeg": 57,
+          "pf": 1.06,
+          "netUsd": 662.12
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    },
+    "C": {
+      "arm": "C",
+      "enforceK50": false,
+      "enforceKillSwitch": true,
+      "trades": 161,
+      "winRatePct": 44.1,
+      "pctNegative": 55.9,
+      "finalEquity": 9222.7,
+      "totalNetUsd": -777.31,
+      "totalPriceOnlyNetUsd": -784.87,
+      "totalFundingCostUsd": -7.57,
+      "totalReturnPct": -7.77,
+      "maxDdPct": 9.08,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "expectancyPct": -1.59,
+      "medianPct": -3.164,
+      "profitFactor": 0.64,
+      "top1Trade": "ZEREBROUSDT(2025-10-11):$189.79",
+      "exTop1NetUsd": -967.1,
+      "exTop10NetUsd": -1425.58,
+      "exTop10ExpPct": -4.122,
+      "isTrades": 56,
+      "isExpPct": -2.456,
+      "oosTrades": 105,
+      "oosExpPct": -1.128,
+      "fresh2426Trades": 120,
+      "fresh2426ExpPct": -0.895,
+      "wfPassed": 1,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 53,
+          "expPct": -2.919,
+          "positive": false
+        },
+        {
+          "fold": 2,
+          "trades": 53,
+          "expPct": -2.294,
+          "positive": false
+        },
+        {
+          "fold": 3,
+          "trades": 55,
+          "expPct": 0.368,
+          "positive": true
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 20,
+        "time_stop": 141,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 0,
+      "missingK": 0,
+      "skippedByBudget": 79,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "major:ranging": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:ranging": {
+          "trades": 161,
+          "expPct": -1.59,
+          "medianPct": -3.164,
+          "pctNeg": 55.9,
+          "pf": 0.64,
+          "netUsd": -777.31
+        },
+        "low_cap:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "low_cap:ranging": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    }
+  },
+  "resultsUngatedKillOffContext": {
+    "A": {
+      "arm": "A",
+      "enforceK50": false,
+      "enforceKillSwitch": false,
+      "trades": 1898,
+      "winRatePct": 42.9,
+      "pctNegative": 57.1,
+      "finalEquity": 9973.73,
+      "totalNetUsd": -26.37,
+      "totalPriceOnlyNetUsd": -154.69,
+      "totalFundingCostUsd": -128.48,
+      "totalReturnPct": -0.26,
+      "maxDdPct": 17.12,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "expectancyPct": 0.236,
+      "medianPct": -2.675,
+      "profitFactor": 1,
+      "top1Trade": "UNFIUSDT(2022-06-07):$968.93",
+      "exTop1NetUsd": -995.3,
+      "exTop10NetUsd": -3161,
+      "exTop10ExpPct": -0.499,
+      "isTrades": 288,
+      "isExpPct": 0.53,
+      "oosTrades": 1610,
+      "oosExpPct": 0.184,
+      "fresh2426Trades": 1650,
+      "fresh2426ExpPct": 0.283,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 632,
+          "expPct": 0.011,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 632,
+          "expPct": -0.002,
+          "positive": false
+        },
+        {
+          "fold": 3,
+          "trades": 634,
+          "expPct": 0.698,
+          "positive": true
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 311,
+        "time_stop": 1587,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 0,
+      "missingK": 0,
+      "skippedByBudget": 533,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 2,
+          "expPct": -12.496,
+          "medianPct": -12.496,
+          "pctNeg": 100,
+          "pf": 0,
+          "netUsd": -51.52
+        },
+        "major:ranging": {
+          "trades": 1,
+          "expPct": 18.465,
+          "medianPct": 18.465,
+          "pctNeg": 0,
+          "pf": 99,
+          "netUsd": 67.05
+        },
+        "mid:trending": {
+          "trades": 83,
+          "expPct": -1.462,
+          "medianPct": -3.306,
+          "pctNeg": 59,
+          "pf": 0.77,
+          "netUsd": -259.54
+        },
+        "mid:ranging": {
+          "trades": 152,
+          "expPct": -1.543,
+          "medianPct": -2.945,
+          "pctNeg": 55.9,
+          "pf": 0.64,
+          "netUsd": -752.39
+        },
+        "low_cap:trending": {
+          "trades": 832,
+          "expPct": 0.551,
+          "medianPct": -2.783,
+          "pctNeg": 57,
+          "pf": 1.03,
+          "netUsd": 399.82
+        },
+        "low_cap:ranging": {
+          "trades": 828,
+          "expPct": 0.426,
+          "medianPct": -2.545,
+          "pctNeg": 57.2,
+          "pf": 1.05,
+          "netUsd": 570.21
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    },
+    "B": {
+      "arm": "B",
+      "enforceK50": false,
+      "enforceKillSwitch": false,
+      "trades": 985,
+      "winRatePct": 43.2,
+      "pctNegative": 56.8,
+      "finalEquity": 10013,
+      "totalNetUsd": 13.17,
+      "totalPriceOnlyNetUsd": -69.6,
+      "totalFundingCostUsd": -82.77,
+      "totalReturnPct": 0.13,
+      "maxDdPct": 13.34,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "expectancyPct": 0.194,
+      "medianPct": -2.445,
+      "profitFactor": 1,
+      "top1Trade": "MOVRUSDT(2026-04-17):$296.9",
+      "exTop1NetUsd": -283.73,
+      "exTop10NetUsd": -2228.34,
+      "exTop10ExpPct": -0.88,
+      "isTrades": 177,
+      "isExpPct": -0.491,
+      "oosTrades": 808,
+      "oosExpPct": 0.344,
+      "fresh2426Trades": 837,
+      "fresh2426ExpPct": 0.469,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 328,
+          "expPct": -0.567,
+          "positive": false
+        },
+        {
+          "fold": 2,
+          "trades": 328,
+          "expPct": 0.265,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 329,
+          "expPct": 0.881,
+          "positive": true
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 158,
+        "time_stop": 827,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 0,
+      "missingK": 0,
+      "skippedByBudget": 380,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "major:ranging": {
+          "trades": 1,
+          "expPct": 18.465,
+          "medianPct": 18.465,
+          "pctNeg": 0,
+          "pf": 99,
+          "netUsd": 63.88
+        },
+        "mid:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:ranging": {
+          "trades": 153,
+          "expPct": -1.513,
+          "medianPct": -2.727,
+          "pctNeg": 55.6,
+          "pf": 0.65,
+          "netUsd": -712.83
+        },
+        "low_cap:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "low_cap:ranging": {
+          "trades": 831,
+          "expPct": 0.486,
+          "medianPct": -2.426,
+          "pctNeg": 57,
+          "pf": 1.06,
+          "netUsd": 662.12
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    },
+    "C": {
+      "arm": "C",
+      "enforceK50": false,
+      "enforceKillSwitch": false,
+      "trades": 161,
+      "winRatePct": 44.1,
+      "pctNegative": 55.9,
+      "finalEquity": 9222.7,
+      "totalNetUsd": -777.31,
+      "totalPriceOnlyNetUsd": -784.87,
+      "totalFundingCostUsd": -7.57,
+      "totalReturnPct": -7.77,
+      "maxDdPct": 9.08,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "expectancyPct": -1.59,
+      "medianPct": -3.164,
+      "profitFactor": 0.64,
+      "top1Trade": "ZEREBROUSDT(2025-10-11):$189.79",
+      "exTop1NetUsd": -967.1,
+      "exTop10NetUsd": -1425.58,
+      "exTop10ExpPct": -4.122,
+      "isTrades": 56,
+      "isExpPct": -2.456,
+      "oosTrades": 105,
+      "oosExpPct": -1.128,
+      "fresh2426Trades": 120,
+      "fresh2426ExpPct": -0.895,
+      "wfPassed": 1,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 53,
+          "expPct": -2.919,
+          "positive": false
+        },
+        {
+          "fold": 2,
+          "trades": 53,
+          "expPct": -2.294,
+          "positive": false
+        },
+        {
+          "fold": 3,
+          "trades": 55,
+          "expPct": 0.368,
+          "positive": true
+        }
+      ],
+      "exitCounts": {
+        "stop_loss": 20,
+        "time_stop": 141,
+        "kill_switch": 0
+      },
+      "gapThroughStops": 0,
+      "skippedByK": 0,
+      "missingK": 0,
+      "skippedByBudget": 79,
+      "skippedBySlot": 0,
+      "skippedByCash": 0,
+      "byCell": {
+        "major:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "major:ranging": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "mid:ranging": {
+          "trades": 161,
+          "expPct": -1.59,
+          "medianPct": -3.164,
+          "pctNeg": 55.9,
+          "pf": 0.64,
+          "netUsd": -777.31
+        },
+        "low_cap:trending": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        },
+        "low_cap:ranging": {
+          "trades": 0,
+          "expPct": 0,
+          "medianPct": 0,
+          "pctNeg": 0,
+          "pf": 0,
+          "netUsd": 0
+        }
+      },
+      "gatePassed": false,
+      "beatsBaseRate": false,
+      "overallPass": false
+    }
+  },
+  "finalDecision": "ARCHIVE"
+}

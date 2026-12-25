@@ -17,13 +17,14 @@ if [ ! -f dist/server/index.js ] || [ ! -f dist/client/index.html ]; then
   npm run build
 fi
 
-# Stop any prior instance started by this script
+# Stop any prior instance started by this script (including child node process)
 if [ -f logs/engine.pid ]; then
   OLD_PID="$(cat logs/engine.pid || true)"
   if [ -n "${OLD_PID:-}" ] && kill -0 "$OLD_PID" 2>/dev/null; then
-    echo "Stopping previous Krutons Desk supervisor (PID $OLD_PID)..."
+    echo "Stopping previous Krutons Desk supervisor (PID $OLD_PID) and child process..."
+    pkill -P "$OLD_PID" 2>/dev/null || true
     kill "$OLD_PID" 2>/dev/null || true
-    sleep 1
+    sleep 2
   fi
 fi
 

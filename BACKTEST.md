@@ -651,6 +651,48 @@ Rule: A variant is **ENABLED** only if it passes **all 7 locked gates AND all 3/
 - **Coordination clearly helps risk-adjusted survival out of sample.** Uncoordinated duplicate stacking lost `-11.24%` (`50.93%` max DD) on the disjoint 2022–2024 holdout; coordinated entries flipped it positive (`+12.49%`, PF `1.15`) and cut max drawdown roughly in half across all three universes (`39.5%→24.9%`, `24.4%→11.0%`, `50.9%→18.4%`).
 - Honest nuance: pairwise `>0.80` corr + `35%` cluster cap traded raw return for drawdown protection compared to `dedup_ev_only` (`+12.5%` vs `+29.5%` on Fresh, `+40.0%` vs `+75.0%` on Primary). Wired in **`enforce`** mode in `src/server/planner.ts` + `src/server/engine.ts`, logging every decision to the Lessons tab.
 
+## Round 7 — Targeted Fixes for VWAP / Volume Profile & Mean Reversion (`rel-BTC`)
+
+- **Run timestamp:** `2026-12-23T04:21:54Z` (`src/server/research-round7.ts` → `data/round7_results.json`)
+- **Gate (LOCKED):** `0.1%` fee + `10 bps` slippage/side, `65/35` IS/OOS, min `5` trades, `PF > 1.0`, non-INIT check, positive expectancy in aggregate **AND** IS **AND** OOS on **Primary 12**, **Old Holdout 12**, and **Fresh 2022–2024 Holdout 12**, plus 3-fold walk-forward.
+- **Result:** **`0 of 20`** variants passed all locked gates → **0 new strategies enabled**. Live engine remains untouched at **`1 of 9` enabled (`don_r5_1d_20_10_bb_ema200`)** at **`Krutons ≥ 50`**.
+
+### (a) VWAP / Volume Profile Fixes (`10` variants)
+
+| Variant ID | Prim T / Exp (IS / OOS) | Prim PF | non-INIT | Old Hold T / Exp (PF) | Fresh 22–24 T / Exp (IS / OOS) | Fresh PF | WF | Verdict |
+| --- | --- | ---: | ---: | --- | --- | ---: | :---: | --- |
+| `vwap_r7_reclaim_vol150` | 48t / **-0.16%** (-0.08% / -0.23%) | 0.89 | — | 44t / +6.81% (3.24) | 76t / +1.84% (+2.33% / +1.07%) | 1.66 | 3/3 | **FAIL** (Prim) |
+| `vwap_r7_reclaim_2bar_confirm` | 62t / **-4.09%** (-3.19% / -5.25%) | 0.40 | — | 72t / +5.70% (2.62) | 123t / +2.44% (+3.57% / +0.48%) | 1.89 | 2/3 | **FAIL** (Prim) |
+| `vwap_r7_reclaim_ema200_vol125` | 24t / **-1.39%** (-0.57% / -1.89%) | 0.63 | — | 13t / +10.41% (3.82) | 58t / +1.26% (+1.18% / +1.44%) | 1.51 | 3/3 | **FAIL** (Prim) |
+| `vwap_r7_reclaim_30d_vol125` | 54t / **-1.14%** (+0.26% / -3.18%) | 0.90 | — | 60t / +4.68% (2.72) | 106t / +3.18% (+5.03% / +0.25%) | 2.22 | 3/3 | **FAIL** (Prim) |
+| `vwap_r7_reclaim_trail30_e20exit` | 62t / **-0.03%** (-2.29% / +2.90%) | 1.22 | — | 56t / +4.00% (2.53) | 99t / +6.74% (+4.83% / +10.08%) | 3.39 | 3/3 | **FAIL** (Prim IS/agg) |
+| `vwap_r7_vah_30d_vol150_e200` | 27t / **-4.07%** (-5.93% / -2.79%) | 0.64 | — | 25t / +16.44% (2.65) | 85t / +0.69% (**-2.43%** / +8.17%) | 1.15 | 2/3 | **FAIL** (Prim & Fresh IS) |
+| `vwap_r7_vah_2bar_e200` | 24t / **-1.07%** (-1.54% / -0.68%) | 0.88 | — | 31t / +5.80% (2.80) | 96t / +4.41% (+3.73% / +6.15%) | 2.26 | 3/3 | **FAIL** (Prim) |
+| `vwap_r7_vah_e200_trail30_low10` | 25t / **-1.67%** (-4.21% / +0.03%) | 0.91 | — | 34t / +10.36% (2.25) | 96t / +6.34% (+4.17% / +12.85%) | 2.66 | 3/3 | **FAIL** (Prim) |
+| `vwap_r7_reclaim_trail30_btc_up` | 45t / +2.93% (+0.03% / +5.95%) | 1.84 | **-1.68%** (43t) | 43t / +2.83% (2.50, IS **-2.95%**) | 84t / +8.64% (+6.19% / +13.28%) | 4.02 | 3/3 | **REJECTED** (INIT-only Prim & Old IS) |
+| `vwap_r7_vah_2bar_e200_trail30` | 21t / +3.72% (**-3.25%** / +11.39%) | 1.78 | **-0.13%** (19t) | 24t / +13.27% (4.19) | 80t / +9.70% (+6.13% / +18.55%) | 3.55 | 3/3 | **NEAR** (Prim IS & non-INIT) |
+
+### (b) Mean Reversion `rel-BTC` & Absolute Control Fixes (`10` variants)
+
+| Variant ID | Prim T / Exp (IS / OOS) | Prim PF | non-INIT | Old Hold T / Exp (PF) | Fresh 22–24 T / Exp (IS / OOS) | Fresh PF | WF | Verdict |
+| --- | --- | ---: | ---: | --- | --- | ---: | :---: | --- |
+| `mr_r7_relbtc_z25_green` | 7t / **-6.07%** (-5.99% / -6.57%) | 0.16 | — | 6t / +11.96% (4.18) | 29t / +4.50% (+4.39% / +5.39%) | 1.91 | 3/3 | **FAIL** (Prim) |
+| `mr_r7_relbtc_z30_20d` | 18t / **-1.63%** (-2.54% / +0.71%) | 1.18 | — | 10t / **-1.68%** (1.14) | 24t / +9.12% (+9.11% / +9.21%) | 2.79 | 2/3 | **FAIL** (Prim & Old) |
+| `mr_r7_relbtc_z25_30d` | 45t / **-4.06%** (-7.96% / +5.52%) | 0.79 | — | 44t / +1.42% (1.60) | 81t / +11.55% (+10.56% / +15.28%) | 4.28 | 2/3 | **FAIL** (Prim) |
+| `mr_r7_relbtc_z22_40d_green` | 32t / **-6.89%** (-9.91% / +0.82%) | 0.62 | — | 20t / +5.06% (2.41) | 67t / +9.87% (+8.71% / +14.70%) | 3.17 | 2/3 | **FAIL** (Prim) |
+| `mr_r7_relbtc_z25_btc_up` | 13t / +2.81% (**-0.45%** / +4.25%) | 1.53 | **+2.46%** (12t) | 10t / +16.49% (7.85) | 64t / +1.65% (+1.47% / +2.38%) | 1.58 | **3/3** | **NEAR** (missed only Prim IS `-0.45%` / 4t) |
+| `mr_r7_relbtc_z25_exit_pos05` | 64t / +2.05% (+3.07% / +0.10%) | 1.19 | — | 49t / +1.61% (1.39) | 98t / **-0.27%** (-1.10% / +2.94%) | 0.97 | 1/3 | **FAIL** (Fresh) |
+| `mr_r7_relbtc_abs_combo` | 10t / **-10.46%** (-13.87% / -2.52%) | 0.19 | — | 6t / +17.85% (8.21) | 12t / +2.45% (+3.56% / **-9.76%**) | 1.05 | 3/3 | **FAIL** (Prim & Fresh OOS) |
+| `mr_r7_abs_z28_40d_green` | 4t / **-40.54%** (-40.54% / 0t) | 0.00 | — | 3t / +0.32% (1.95) | 6t / +7.96% (+7.96% / 0t) | 2.16 | 2/3 | **FAIL** (<5t & Prim bleed) |
+| `mr_r7_relbtc_z22_btc_up` | 29t / +0.90% (**-3.93%** / +4.31%) | 1.16 | — | 28t / +8.08% (3.55) | 107t / +3.14% (+4.46% / **-0.42%**) | 1.76 | 3/3 | **FAIL** (Prim IS & Fresh OOS) |
+| `mr_r7_relbtc_z25_btc_up_pos05` | 13t / +2.75% (+2.01% / +3.07%) | 1.44 | — | 10t / +11.18% (5.84) | 65t / **-2.34%** (-2.68% / -0.99%) | 0.75 | 2/3 | **FAIL** (Fresh) |
+
+### Walk-Forward Folds & Honest Interpretation
+- **`mr_r7_relbtc_z25_btc_up`** (`WF 3/3`: Fold 1 `51t +1.47%` PF `1.70` · Fold 2 `15t +3.82%` PF `1.27` · Fold 3 `21t +8.34%` PF `4.31`): **Closest honest near-passer** — passed Primary agg (`+2.81%`, PF `1.53`), Primary OOS (`+4.25%`), **non-INIT (`+2.46%`)**, Old Holdout (`+16.49%`, PF `7.85`, IS `+1.17%` / OOS `+26.71%`), and Fresh 2022–24 (`+1.65%`, PF `1.58`, IS `+1.47%` / OOS `+2.38%`), missing **only** Primary IS (`-0.45%` across `4` trades). Kept **disabled** because Primary IS was negative.
+- **`vwap_r7_reclaim_trail30_btc_up`** (`WF 3/3`: `+6.19%`, `+8.06%`, `+3.59%`) and **`vwap_r7_vah_2bar_e200_trail30`** (`WF 3/3`: `+4.76%`, `+16.94%`, `+11.05%`): Both showed strong `2022–2024` and Old Holdout numbers, **but** the `non-INIT` Primary check exposed that their positive Primary aggregate came from `INITUSDT` (`non-INIT -1.68%` and `-0.13%`), and Primary IS / Old IS failed.
+- **Takeaway:** On the `2024–2026` Primary low-cap alt universe (`PNUT`, `MIRA`, `BMT`, `HOME`, `BANK`, `LAYER`, `MEME`), both VWAP reclaims and `rel-BTC` dip-buys suffer sustained alt-bleed during BTC drawdowns unless gated by `BTC > EMA50` — and even with `BTC > EMA50`, none cleared every single sub-gate cleanly. **`don_r5_1d_20_10_bb_ema200`** remains the sole enabled live strategy (`Krutons ≥ 50`).
+
+
 
 
 

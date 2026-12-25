@@ -1,4 +1,4 @@
-import type { ExchangeSource, KrutonsScore, MarketRegime, WhaleActivity } from './types';
+import type { ExchangeSource, ExecutionGuardDecision, KrutonsScore, MarketRegime, WhaleActivity } from './types';
 
 export type ManualSide = 'long' | 'short';
 export type ManualOrderType = 'market' | 'limit';
@@ -120,6 +120,7 @@ export interface ManualBotHint {
   volumeSurge: number;
   priceChange24h: number;
   whale?: WhaleActivity | null;
+  guard?: ExecutionGuardDecision | null;
   note: string;
 }
 

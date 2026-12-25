@@ -1,0 +1,2716 @@
+{
+  "stage": "Stage J — Dot's Stressed-Risk Portfolio Budget Experiment",
+  "runAt": "2026-12-24T03:20:38.642Z",
+  "elapsedSeconds": 37.4,
+  "researchOnly": true,
+  "frozenSpec": {
+    "stressedRiskPerPosPct": 0.5,
+    "stressedPortfolioBudgetPct": 2,
+    "stressedAtrMult": 0.5,
+    "execCostRoundTripPct": 0.4,
+    "killSwitchDdPct": 15,
+    "maxConcurrent": 5,
+    "maxAllocPct": 25,
+    "feeRatePerSidePct": 0.1,
+    "slippagePerSideBps": 10,
+    "lowCapS125SizeMult": 1,
+    "lowCapS125MinK": 50
+  },
+  "universeDisclosure": "611 canonical coins (410 spot + 201 perp-primary, delisted included, actual perp funding accrued). Because fapi.binance.com returns HTTP 451 from this host, real 1h Krutons K>=50 gating is available ONLY for Spot 410 (cached via data-api.binance.vision); therefore BOTH 611 (K>=0, full delisted+perp universe) AND Spot 410 (strict real K>=50) are reported separately side by side — never conflated.",
+  "primary611KillOn": {
+    "vwap": {
+      "A": {
+        "arm": "A",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | Existing sizing (2% risk, 25% alloc cap) [611, KILL=ON]",
+        "universeCount": 611,
+        "trades": 33,
+        "winRatePct": 30.3,
+        "finalEquity": 13371.11,
+        "totalNetUsd": 3371.11,
+        "totalReturnPct": 33.71,
+        "maxMtmDdPct": 15.56,
+        "maxClosedDdPct": 10.64,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2020-05-24",
+        "killSwitchDdPct": 15.52,
+        "expectancyPct": 4.964,
+        "profitFactor": 2.18,
+        "avgCapitalUtilizationPct": 4.7,
+        "maxCapitalUtilizationPct": 61.59,
+        "avgOpenStressedRiskPct": 0.79,
+        "maxOpenStressedRiskPct": 12.87,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 0,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 6,
+        "skippedByClusterCap": 5,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 33,
+        "isExpPct": 4.964,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 11,
+            "expPct": 11.727,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 11,
+            "expPct": 10.489,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 11,
+            "expPct": -7.323,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "DOGEUSDT",
+        "top1NetUsd": 1737.13,
+        "exTop1NetUsd": 1633.98,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 33,
+            "expPct": 4.964,
+            "pf": 2.18,
+            "netUsd": 3371.11
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | Fixed 0.5% stressed risk per trade [611, KILL=ON]",
+        "universeCount": 611,
+        "trades": 681,
+        "winRatePct": 26.3,
+        "finalEquity": 15101.01,
+        "totalNetUsd": 5101.01,
+        "totalReturnPct": 51.01,
+        "maxMtmDdPct": 15.33,
+        "maxClosedDdPct": 13.61,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2026-08-07",
+        "killSwitchDdPct": 15.32,
+        "expectancyPct": 3.356,
+        "profitFactor": 1.32,
+        "avgCapitalUtilizationPct": 3.99,
+        "maxCapitalUtilizationPct": 24.28,
+        "avgOpenStressedRiskPct": 0.81,
+        "maxOpenStressedRiskPct": 5.64,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 1344,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 126,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 352,
+        "isExpPct": 7.596,
+        "oosTrades": 329,
+        "oosExpPct": -1.181,
+        "fresh2426Trades": 305,
+        "fresh2426ExpPct": -1.36,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 227,
+            "expPct": 10.064,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 227,
+            "expPct": 1.079,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 227,
+            "expPct": -1.077,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "MANAUSDT",
+        "top1NetUsd": 1363.8,
+        "exTop1NetUsd": 3737.21,
+        "fundingUsd": -43.65,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 681,
+            "expPct": 3.356,
+            "pf": 1.32,
+            "netUsd": 5101.01
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | 0.5% stressed risk + shared 2.0% portfolio budget [611, KILL=ON]",
+        "universeCount": 611,
+        "trades": 673,
+        "winRatePct": 26.2,
+        "finalEquity": 19854.69,
+        "totalNetUsd": 9854.69,
+        "totalReturnPct": 98.55,
+        "maxMtmDdPct": 13.07,
+        "maxClosedDdPct": 12.21,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 5.678,
+        "profitFactor": 1.76,
+        "avgCapitalUtilizationPct": 3.45,
+        "maxCapitalUtilizationPct": 20.92,
+        "avgOpenStressedRiskPct": 0.69,
+        "maxOpenStressedRiskPct": 5.22,
+        "skippedByRiskBudget": 300,
+        "skippedBySlotCap": 1375,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 142,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 322,
+        "isExpPct": 6.484,
+        "oosTrades": 351,
+        "oosExpPct": 4.938,
+        "fresh2426Trades": 336,
+        "fresh2426ExpPct": 4.963,
+        "wfPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 224,
+            "expPct": 7.384,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 224,
+            "expPct": 0.865,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 225,
+            "expPct": 8.771,
+            "positive": true
+          }
+        ],
+        "top1Symbol": "IRYSUSDT",
+        "top1NetUsd": 5184.41,
+        "exTop1NetUsd": 4670.28,
+        "fundingUsd": -43.9,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 673,
+            "expPct": 5.678,
+            "pf": 1.76,
+            "netUsd": 9854.69
+          }
+        },
+        "verdict": "PASS"
+      }
+    },
+    "s125": {
+      "A": {
+        "arm": "A",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Existing sizing (2% risk, 25% alloc cap) [611, KILL=ON]",
+        "universeCount": 611,
+        "trades": 41,
+        "winRatePct": 36.6,
+        "finalEquity": 10101.01,
+        "totalNetUsd": 101.01,
+        "totalReturnPct": 1.01,
+        "maxMtmDdPct": 15.02,
+        "maxClosedDdPct": 12.36,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-11-20",
+        "killSwitchDdPct": 15.02,
+        "expectancyPct": 0.198,
+        "profitFactor": 1.03,
+        "avgCapitalUtilizationPct": 6.13,
+        "maxCapitalUtilizationPct": 92.67,
+        "avgOpenStressedRiskPct": 0.8,
+        "maxOpenStressedRiskPct": 10.18,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 0,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 28,
+        "skippedByClusterCap": 5,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 41,
+        "isExpPct": 0.198,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 13,
+            "expPct": 2.718,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 13,
+            "expPct": 1.172,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 15,
+            "expPct": -2.829,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "ADAUSDT",
+        "top1NetUsd": 949.29,
+        "exTop1NetUsd": -848.28,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 25,
+            "expPct": 2.304,
+            "pf": 1.45,
+            "netUsd": 813.76
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 16,
+            "expPct": -3.092,
+            "pf": 0.58,
+            "netUsd": -712.74
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Fixed 0.5% stressed risk per trade [611, KILL=ON]",
+        "universeCount": 611,
+        "trades": 743,
+        "winRatePct": 35.9,
+        "finalEquity": 21318.24,
+        "totalNetUsd": 11318.24,
+        "totalReturnPct": 113.18,
+        "maxMtmDdPct": 15.06,
+        "maxClosedDdPct": 14.65,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2025-02-27",
+        "killSwitchDdPct": 15.05,
+        "expectancyPct": 4.811,
+        "profitFactor": 1.46,
+        "avgCapitalUtilizationPct": 6.06,
+        "maxCapitalUtilizationPct": 31.03,
+        "avgOpenStressedRiskPct": 1,
+        "maxOpenStressedRiskPct": 5.65,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 3720,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 143,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 559,
+        "isExpPct": 7.403,
+        "oosTrades": 184,
+        "oosExpPct": -3.065,
+        "fresh2426Trades": 161,
+        "fresh2426ExpPct": -3.966,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 247,
+            "expPct": 14.187,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 247,
+            "expPct": 2.274,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 249,
+            "expPct": -1.973,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 1916.93,
+        "exTop1NetUsd": 9401.31,
+        "fundingUsd": -3.11,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 269,
+            "expPct": -0.35,
+            "pf": 1.02,
+            "netUsd": 180.79
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 474,
+            "expPct": 7.74,
+            "pf": 1.76,
+            "netUsd": 11137.45
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | 0.5% stressed risk + shared 2.0% portfolio budget [611, KILL=ON]",
+        "universeCount": 611,
+        "trades": 743,
+        "winRatePct": 35.3,
+        "finalEquity": 19614.7,
+        "totalNetUsd": 9614.7,
+        "totalReturnPct": 96.15,
+        "maxMtmDdPct": 15.02,
+        "maxClosedDdPct": 15.08,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2025-05-30",
+        "killSwitchDdPct": 15.01,
+        "expectancyPct": 4.324,
+        "profitFactor": 1.48,
+        "avgCapitalUtilizationPct": 5.34,
+        "maxCapitalUtilizationPct": 27.3,
+        "avgOpenStressedRiskPct": 0.91,
+        "maxOpenStressedRiskPct": 4.48,
+        "skippedByRiskBudget": 65,
+        "skippedBySlotCap": 3982,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 154,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 551,
+        "isExpPct": 6.997,
+        "oosTrades": 192,
+        "oosExpPct": -3.344,
+        "fresh2426Trades": 173,
+        "fresh2426ExpPct": -4.215,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 247,
+            "expPct": 12.996,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 247,
+            "expPct": 2.201,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 249,
+            "expPct": -2.172,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 1752.68,
+        "exTop1NetUsd": 7862.02,
+        "fundingUsd": -13.33,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 278,
+            "expPct": -0.449,
+            "pf": 1.05,
+            "netUsd": 439.44
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 465,
+            "expPct": 7.178,
+            "pf": 1.77,
+            "netUsd": 9175.26
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    "combined": {
+      "A": {
+        "arm": "A",
+        "label": "VWAP + _125 combined | Existing sizing (2% risk, 25% alloc cap) [611, KILL=ON]",
+        "universeCount": 611,
+        "trades": 45,
+        "winRatePct": 28.9,
+        "finalEquity": 10448.95,
+        "totalNetUsd": 448.95,
+        "totalReturnPct": 4.49,
+        "maxMtmDdPct": 15.1,
+        "maxClosedDdPct": 10.65,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-11-08",
+        "killSwitchDdPct": 15.06,
+        "expectancyPct": 0.713,
+        "profitFactor": 1.12,
+        "avgCapitalUtilizationPct": 7.53,
+        "maxCapitalUtilizationPct": 97.74,
+        "avgOpenStressedRiskPct": 1.08,
+        "maxOpenStressedRiskPct": 14.5,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 1,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 29,
+        "skippedByClusterCap": 11,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 45,
+        "isExpPct": 0.713,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 15,
+            "expPct": 1.985,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 15,
+            "expPct": 5.209,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 15,
+            "expPct": -5.055,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "ADAUSDT",
+        "top1NetUsd": 1188.92,
+        "exTop1NetUsd": -739.97,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 12,
+            "expPct": 10.522,
+            "pf": 3.08,
+            "netUsd": 1768.47
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 20,
+            "expPct": -1.707,
+            "pf": 0.67,
+            "netUsd": -523.24
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 13,
+            "expPct": -4.619,
+            "pf": 0.41,
+            "netUsd": -796.27
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "VWAP + _125 combined | Fixed 0.5% stressed risk per trade [611, KILL=ON]",
+        "universeCount": 611,
+        "trades": 823,
+        "winRatePct": 32.6,
+        "finalEquity": 20776.48,
+        "totalNetUsd": 10776.48,
+        "totalReturnPct": 107.76,
+        "maxMtmDdPct": 15.02,
+        "maxClosedDdPct": 15.16,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2025-05-31",
+        "killSwitchDdPct": 15.01,
+        "expectancyPct": 4.217,
+        "profitFactor": 1.41,
+        "avgCapitalUtilizationPct": 6.51,
+        "maxCapitalUtilizationPct": 33.46,
+        "avgOpenStressedRiskPct": 1.22,
+        "maxOpenStressedRiskPct": 5.4,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 5350,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 166,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 592,
+        "isExpPct": 6.866,
+        "oosTrades": 231,
+        "oosExpPct": -2.57,
+        "fresh2426Trades": 205,
+        "fresh2426ExpPct": -3.516,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 274,
+            "expPct": 13.309,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 274,
+            "expPct": 1.37,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 275,
+            "expPct": -2.004,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 1840.01,
+        "exTop1NetUsd": 8936.47,
+        "fundingUsd": -4.34,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 292,
+            "expPct": 7.478,
+            "pf": 1.77,
+            "netUsd": 6417.63
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 190,
+            "expPct": -1.493,
+            "pf": 0.89,
+            "netUsd": -772.24
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 341,
+            "expPct": 4.607,
+            "pf": 1.46,
+            "netUsd": 5131.09
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "VWAP + _125 combined | 0.5% stressed risk + shared 2.0% portfolio budget [611, KILL=ON]",
+        "universeCount": 611,
+        "trades": 779,
+        "winRatePct": 31.8,
+        "finalEquity": 17554.43,
+        "totalNetUsd": 7554.43,
+        "totalReturnPct": 75.54,
+        "maxMtmDdPct": 15.07,
+        "maxClosedDdPct": 14.55,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2025-02-24",
+        "killSwitchDdPct": 15.06,
+        "expectancyPct": 3.275,
+        "profitFactor": 1.39,
+        "avgCapitalUtilizationPct": 5.38,
+        "maxCapitalUtilizationPct": 26.81,
+        "avgOpenStressedRiskPct": 1.01,
+        "maxOpenStressedRiskPct": 4.07,
+        "skippedByRiskBudget": 162,
+        "skippedBySlotCap": 4826,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 175,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 572,
+        "isExpPct": 5.926,
+        "oosTrades": 207,
+        "oosExpPct": -4.048,
+        "fresh2426Trades": 185,
+        "fresh2426ExpPct": -4.574,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 259,
+            "expPct": 11.6,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 259,
+            "expPct": 1.609,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 261,
+            "expPct": -3.332,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 1648.23,
+        "exTop1NetUsd": 5906.2,
+        "fundingUsd": -0.68,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 275,
+            "expPct": 4.34,
+            "pf": 1.55,
+            "netUsd": 3414.99
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 185,
+            "expPct": -0.854,
+            "pf": 0.97,
+            "netUsd": -152.53
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 319,
+            "expPct": 4.752,
+            "pf": 1.51,
+            "netUsd": 4291.97
+          }
+        },
+        "verdict": "FAIL"
+      }
+    }
+  },
+  "primary611KillOffContext": {
+    "vwap": {
+      "A": {
+        "arm": "A",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | Existing sizing (2% risk, 25% alloc cap) [611, KILL=OFF ctx]",
+        "universeCount": 611,
+        "trades": 715,
+        "winRatePct": 26.4,
+        "finalEquity": 200968.27,
+        "totalNetUsd": 190968.27,
+        "totalReturnPct": 1909.68,
+        "maxMtmDdPct": 54.44,
+        "maxClosedDdPct": 52.59,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 6.407,
+        "profitFactor": 1.6,
+        "avgCapitalUtilizationPct": 18.94,
+        "maxCapitalUtilizationPct": 97.39,
+        "avgOpenStressedRiskPct": 3.96,
+        "maxOpenStressedRiskPct": 25.05,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 1580,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 123,
+        "skippedByClusterCap": 41,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 344,
+        "isExpPct": 7.534,
+        "oosTrades": 371,
+        "oosExpPct": 5.363,
+        "fresh2426Trades": 347,
+        "fresh2426ExpPct": 5.658,
+        "wfPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 238,
+            "expPct": 9.641,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 238,
+            "expPct": 0.033,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 239,
+            "expPct": 9.536,
+            "positive": true
+          }
+        ],
+        "top1Symbol": "IRYSUSDT",
+        "top1NetUsd": 164174.02,
+        "exTop1NetUsd": 26794.25,
+        "fundingUsd": -1851.68,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 715,
+            "expPct": 6.407,
+            "pf": 1.6,
+            "netUsd": 190968.27
+          }
+        },
+        "verdict": "PASS"
+      },
+      "B": {
+        "arm": "B",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | Fixed 0.5% stressed risk per trade [611, KILL=OFF ctx]",
+        "universeCount": 611,
+        "trades": 731,
+        "winRatePct": 26.5,
+        "finalEquity": 25113.46,
+        "totalNetUsd": 15113.46,
+        "totalReturnPct": 151.13,
+        "maxMtmDdPct": 15.82,
+        "maxClosedDdPct": 14.93,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 6.343,
+        "profitFactor": 1.86,
+        "avgCapitalUtilizationPct": 4.16,
+        "maxCapitalUtilizationPct": 24.28,
+        "avgOpenStressedRiskPct": 0.85,
+        "maxOpenStressedRiskPct": 6.67,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 1626,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 127,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 352,
+        "isExpPct": 7.596,
+        "oosTrades": 379,
+        "oosExpPct": 5.18,
+        "fresh2426Trades": 355,
+        "fresh2426ExpPct": 5.456,
+        "wfPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 243,
+            "expPct": 9.481,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 243,
+            "expPct": 0.495,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 245,
+            "expPct": 9.033,
+            "positive": true
+          }
+        ],
+        "top1Symbol": "IRYSUSDT",
+        "top1NetUsd": 9169.9,
+        "exTop1NetUsd": 5943.56,
+        "fundingUsd": -62.58,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 731,
+            "expPct": 6.343,
+            "pf": 1.86,
+            "netUsd": 15113.46
+          }
+        },
+        "verdict": "PASS"
+      },
+      "C": {
+        "arm": "C",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | 0.5% stressed risk + shared 2.0% portfolio budget [611, KILL=OFF ctx]",
+        "universeCount": 611,
+        "trades": 673,
+        "winRatePct": 26.2,
+        "finalEquity": 19854.69,
+        "totalNetUsd": 9854.69,
+        "totalReturnPct": 98.55,
+        "maxMtmDdPct": 13.07,
+        "maxClosedDdPct": 12.21,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 5.678,
+        "profitFactor": 1.76,
+        "avgCapitalUtilizationPct": 3.45,
+        "maxCapitalUtilizationPct": 20.92,
+        "avgOpenStressedRiskPct": 0.69,
+        "maxOpenStressedRiskPct": 5.22,
+        "skippedByRiskBudget": 300,
+        "skippedBySlotCap": 1375,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 142,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 322,
+        "isExpPct": 6.484,
+        "oosTrades": 351,
+        "oosExpPct": 4.938,
+        "fresh2426Trades": 336,
+        "fresh2426ExpPct": 4.963,
+        "wfPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 224,
+            "expPct": 7.384,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 224,
+            "expPct": 0.865,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 225,
+            "expPct": 8.771,
+            "positive": true
+          }
+        ],
+        "top1Symbol": "IRYSUSDT",
+        "top1NetUsd": 5184.41,
+        "exTop1NetUsd": 4670.28,
+        "fundingUsd": -43.9,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 673,
+            "expPct": 5.678,
+            "pf": 1.76,
+            "netUsd": 9854.69
+          }
+        },
+        "verdict": "PASS"
+      }
+    },
+    "s125": {
+      "A": {
+        "arm": "A",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Existing sizing (2% risk, 25% alloc cap) [611, KILL=OFF ctx]",
+        "universeCount": 611,
+        "trades": 942,
+        "winRatePct": 34.9,
+        "finalEquity": 320517.89,
+        "totalNetUsd": 297924.2,
+        "totalReturnPct": 3105.18,
+        "maxMtmDdPct": 60.45,
+        "maxClosedDdPct": 62.37,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 4.294,
+        "profitFactor": 1.16,
+        "avgCapitalUtilizationPct": 26.43,
+        "maxCapitalUtilizationPct": 99.46,
+        "avgOpenStressedRiskPct": 5.19,
+        "maxOpenStressedRiskPct": 23.23,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 6018,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 155,
+        "skippedByClusterCap": 26,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 549,
+        "isExpPct": 8.019,
+        "oosTrades": 393,
+        "oosExpPct": -0.91,
+        "fresh2426Trades": 370,
+        "fresh2426ExpPct": -1.168,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 314,
+            "expPct": 10.422,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 314,
+            "expPct": 3.428,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 314,
+            "expPct": -0.969,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 131284.16,
+        "exTop1NetUsd": 166640.04,
+        "fundingUsd": -4788.58,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 306,
+            "expPct": 0.498,
+            "pf": 1.03,
+            "netUsd": 16230.2
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 636,
+            "expPct": 6.12,
+            "pf": 1.2,
+            "netUsd": 281694
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Fixed 0.5% stressed risk per trade [611, KILL=OFF ctx]",
+        "universeCount": 611,
+        "trades": 954,
+        "winRatePct": 34.9,
+        "finalEquity": 22644.82,
+        "totalNetUsd": 12438.4,
+        "totalReturnPct": 126.45,
+        "maxMtmDdPct": 18.14,
+        "maxClosedDdPct": 18.37,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 3.989,
+        "profitFactor": 1.37,
+        "avgCapitalUtilizationPct": 6.41,
+        "maxCapitalUtilizationPct": 31.03,
+        "avgOpenStressedRiskPct": 1.22,
+        "maxOpenStressedRiskPct": 5.65,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 6042,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 152,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 558,
+        "isExpPct": 7.412,
+        "oosTrades": 396,
+        "oosExpPct": -0.834,
+        "fresh2426Trades": 373,
+        "fresh2426ExpPct": -1.085,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 318,
+            "expPct": 10.345,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 318,
+            "expPct": 2.65,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 318,
+            "expPct": -1.028,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 1916.93,
+        "exTop1NetUsd": 10521.47,
+        "fundingUsd": -82.58,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 311,
+            "expPct": -0.202,
+            "pf": 1.03,
+            "netUsd": 388.14
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 643,
+            "expPct": 6.016,
+            "pf": 1.54,
+            "netUsd": 12050.26
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | 0.5% stressed risk + shared 2.0% portfolio budget [611, KILL=OFF ctx]",
+        "universeCount": 611,
+        "trades": 932,
+        "winRatePct": 34.1,
+        "finalEquity": 21626.95,
+        "totalNetUsd": 11491.87,
+        "totalReturnPct": 116.27,
+        "maxMtmDdPct": 15.78,
+        "maxClosedDdPct": 16.23,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 3.687,
+        "profitFactor": 1.42,
+        "avgCapitalUtilizationPct": 5.46,
+        "maxCapitalUtilizationPct": 27.3,
+        "avgOpenStressedRiskPct": 1.04,
+        "maxOpenStressedRiskPct": 4.48,
+        "skippedByRiskBudget": 76,
+        "skippedBySlotCap": 5990,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 160,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 550,
+        "isExpPct": 7.005,
+        "oosTrades": 382,
+        "oosExpPct": -1.089,
+        "fresh2426Trades": 363,
+        "fresh2426ExpPct": -1.386,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 310,
+            "expPct": 10.015,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 310,
+            "expPct": 2.135,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 312,
+            "expPct": -1.058,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 1752.68,
+        "exTop1NetUsd": 9739.19,
+        "fundingUsd": -75.71,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 310,
+            "expPct": -0.242,
+            "pf": 1.09,
+            "netUsd": 831.61
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 622,
+            "expPct": 5.646,
+            "pf": 1.59,
+            "netUsd": 10660.26
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    "combined": {
+      "A": {
+        "arm": "A",
+        "label": "VWAP + _125 combined | Existing sizing (2% risk, 25% alloc cap) [611, KILL=OFF ctx]",
+        "universeCount": 611,
+        "trades": 999,
+        "winRatePct": 31.6,
+        "finalEquity": 242626.57,
+        "totalNetUsd": 224157.27,
+        "totalReturnPct": 2326.27,
+        "maxMtmDdPct": 60.34,
+        "maxClosedDdPct": 62.65,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 3.78,
+        "profitFactor": 1.16,
+        "avgCapitalUtilizationPct": 28.57,
+        "maxCapitalUtilizationPct": 99.46,
+        "avgOpenStressedRiskPct": 5.95,
+        "maxOpenStressedRiskPct": 23.99,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 8036,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 171,
+        "skippedByClusterCap": 31,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 581,
+        "isExpPct": 6.797,
+        "oosTrades": 418,
+        "oosExpPct": -0.413,
+        "fresh2426Trades": 392,
+        "fresh2426ExpPct": -0.765,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 333,
+            "expPct": 9.212,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 333,
+            "expPct": 2.301,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 333,
+            "expPct": -0.172,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 100752.4,
+        "exTop1NetUsd": 123404.87,
+        "fundingUsd": -3518.58,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 317,
+            "expPct": 6.227,
+            "pf": 1.16,
+            "netUsd": 70974.25
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 219,
+            "expPct": -1.12,
+            "pf": 0.98,
+            "netUsd": -4990.78
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 463,
+            "expPct": 4.423,
+            "pf": 1.21,
+            "netUsd": 158173.8
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "VWAP + _125 combined | Fixed 0.5% stressed risk per trade [611, KILL=OFF ctx]",
+        "universeCount": 611,
+        "trades": 1010,
+        "winRatePct": 32.1,
+        "finalEquity": 23209.31,
+        "totalNetUsd": 13002.65,
+        "totalReturnPct": 132.09,
+        "maxMtmDdPct": 15.11,
+        "maxClosedDdPct": 15.59,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 3.863,
+        "profitFactor": 1.37,
+        "avgCapitalUtilizationPct": 6.78,
+        "maxCapitalUtilizationPct": 33.46,
+        "avgOpenStressedRiskPct": 1.38,
+        "maxOpenStressedRiskPct": 5.4,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 8070,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 172,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 591,
+        "isExpPct": 6.873,
+        "oosTrades": 419,
+        "oosExpPct": -0.384,
+        "fresh2426Trades": 393,
+        "fresh2426ExpPct": -0.733,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 336,
+            "expPct": 10.082,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 336,
+            "expPct": 1.654,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 338,
+            "expPct": -0.124,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 1840.01,
+        "exTop1NetUsd": 11162.64,
+        "fundingUsd": -91.76,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 324,
+            "expPct": 6.259,
+            "pf": 1.6,
+            "netUsd": 5762.99
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 221,
+            "expPct": -1.346,
+            "pf": 0.89,
+            "netUsd": -886.49
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 465,
+            "expPct": 4.669,
+            "pf": 1.48,
+            "netUsd": 8126.15
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "VWAP + _125 combined | 0.5% stressed risk + shared 2.0% portfolio budget [611, KILL=OFF ctx]",
+        "universeCount": 611,
+        "trades": 985,
+        "winRatePct": 31.6,
+        "finalEquity": 19267.55,
+        "totalNetUsd": 9152.29,
+        "totalReturnPct": 92.68,
+        "maxMtmDdPct": 17.15,
+        "maxClosedDdPct": 16.99,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 2.958,
+        "profitFactor": 1.35,
+        "avgCapitalUtilizationPct": 5.5,
+        "maxCapitalUtilizationPct": 26.81,
+        "avgOpenStressedRiskPct": 1.14,
+        "maxOpenStressedRiskPct": 4.07,
+        "skippedByRiskBudget": 168,
+        "skippedBySlotCap": 7921,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 187,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 0,
+        "missingKrutons": 0,
+        "isTrades": 571,
+        "isExpPct": 5.932,
+        "oosTrades": 414,
+        "oosExpPct": -1.144,
+        "fresh2426Trades": 392,
+        "fresh2426ExpPct": -1.229,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 328,
+            "expPct": 8.478,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 328,
+            "expPct": 1.074,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 329,
+            "expPct": -0.668,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 1616.32,
+        "exTop1NetUsd": 7535.97,
+        "fundingUsd": -63.56,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 314,
+            "expPct": 3.131,
+            "pf": 1.4,
+            "netUsd": 2867.7
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 221,
+            "expPct": -0.782,
+            "pf": 0.96,
+            "netUsd": -231.89
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 450,
+            "expPct": 4.674,
+            "pf": 1.51,
+            "netUsd": 6516.49
+          }
+        },
+        "verdict": "FAIL"
+      }
+    }
+  },
+  "spot410K50KillOn": {
+    "vwap": {
+      "A": {
+        "arm": "A",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | Existing sizing (2% risk, 25% alloc cap) [Spot410 K>=50, KILL=ON]",
+        "universeCount": 410,
+        "trades": 56,
+        "winRatePct": 33.9,
+        "finalEquity": 15695.56,
+        "totalNetUsd": 5695.56,
+        "totalReturnPct": 56.96,
+        "maxMtmDdPct": 15.84,
+        "maxClosedDdPct": 9.18,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2020-09-21",
+        "killSwitchDdPct": 15.84,
+        "expectancyPct": 4.433,
+        "profitFactor": 1.94,
+        "avgCapitalUtilizationPct": 6.45,
+        "maxCapitalUtilizationPct": 62.91,
+        "avgOpenStressedRiskPct": 1.16,
+        "maxOpenStressedRiskPct": 12.87,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 3,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 10,
+        "skippedByClusterCap": 8,
+        "skippedByKrutons": 7,
+        "missingKrutons": 0,
+        "isTrades": 56,
+        "isExpPct": 4.433,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 18,
+            "expPct": 14.708,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 18,
+            "expPct": -0.176,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 20,
+            "expPct": -0.668,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "VETUSDT",
+        "top1NetUsd": 2043.66,
+        "exTop1NetUsd": 3651.9,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 56,
+            "expPct": 4.433,
+            "pf": 1.94,
+            "netUsd": 5695.56
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | Fixed 0.5% stressed risk per trade [Spot410 K>=50, KILL=ON]",
+        "universeCount": 410,
+        "trades": 552,
+        "winRatePct": 27,
+        "finalEquity": 13813.27,
+        "totalNetUsd": 3813.27,
+        "totalReturnPct": 38.13,
+        "maxMtmDdPct": 15.04,
+        "maxClosedDdPct": 13.5,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2025-06-25",
+        "killSwitchDdPct": 15.02,
+        "expectancyPct": 3.432,
+        "profitFactor": 1.32,
+        "avgCapitalUtilizationPct": 3.82,
+        "maxCapitalUtilizationPct": 26.8,
+        "avgOpenStressedRiskPct": 0.77,
+        "maxOpenStressedRiskPct": 5.17,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 898,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 92,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 68,
+        "missingKrutons": 7,
+        "isTrades": 340,
+        "isExpPct": 7.467,
+        "oosTrades": 212,
+        "oosExpPct": -3.039,
+        "fresh2426Trades": 186,
+        "fresh2426ExpPct": -3.497,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 184,
+            "expPct": 13.502,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 184,
+            "expPct": 0.231,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 184,
+            "expPct": -3.437,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "MANAUSDT",
+        "top1NetUsd": 1377.86,
+        "exTop1NetUsd": 2435.41,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 552,
+            "expPct": 3.432,
+            "pf": 1.32,
+            "netUsd": 3813.27
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | 0.5% stressed risk + shared 2.0% portfolio budget [Spot410 K>=50, KILL=ON]",
+        "universeCount": 410,
+        "trades": 599,
+        "winRatePct": 26,
+        "finalEquity": 13309.75,
+        "totalNetUsd": 3309.75,
+        "totalReturnPct": 33.1,
+        "maxMtmDdPct": 15.3,
+        "maxClosedDdPct": 14.09,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2026-08-11",
+        "killSwitchDdPct": 15.29,
+        "expectancyPct": 3.27,
+        "profitFactor": 1.29,
+        "avgCapitalUtilizationPct": 3.24,
+        "maxCapitalUtilizationPct": 22.47,
+        "avgOpenStressedRiskPct": 0.63,
+        "maxOpenStressedRiskPct": 4.58,
+        "skippedByRiskBudget": 178,
+        "skippedBySlotCap": 944,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 158,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 89,
+        "missingKrutons": 12,
+        "isTrades": 313,
+        "isExpPct": 7.395,
+        "oosTrades": 286,
+        "oosExpPct": -1.244,
+        "fresh2426Trades": 274,
+        "fresh2426ExpPct": -1.467,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 199,
+            "expPct": 10.067,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 199,
+            "expPct": 0.254,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 201,
+            "expPct": -0.473,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 1201.41,
+        "exTop1NetUsd": 2108.34,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 599,
+            "expPct": 3.27,
+            "pf": 1.29,
+            "netUsd": 3309.75
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    "s125": {
+      "A": {
+        "arm": "A",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Existing sizing (2% risk, 25% alloc cap) [Spot410 K>=50, KILL=ON]",
+        "universeCount": 410,
+        "trades": 30,
+        "winRatePct": 30,
+        "finalEquity": 10079.87,
+        "totalNetUsd": 79.87,
+        "totalReturnPct": 0.8,
+        "maxMtmDdPct": 15.05,
+        "maxClosedDdPct": 10.53,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-08-24",
+        "killSwitchDdPct": 15.03,
+        "expectancyPct": 0.109,
+        "profitFactor": 1.03,
+        "avgCapitalUtilizationPct": 5.07,
+        "maxCapitalUtilizationPct": 92.67,
+        "avgOpenStressedRiskPct": 0.68,
+        "maxOpenStressedRiskPct": 10.18,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 0,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 17,
+        "skippedByClusterCap": 2,
+        "skippedByKrutons": 0,
+        "missingKrutons": 1,
+        "isTrades": 30,
+        "isExpPct": 0.109,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 10,
+            "expPct": -3.267,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 10,
+            "expPct": 9.359,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 10,
+            "expPct": -5.764,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "ADAUSDT",
+        "top1NetUsd": 949.29,
+        "exTop1NetUsd": -869.42,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 21,
+            "expPct": 1.971,
+            "pf": 1.34,
+            "netUsd": 553.5
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 9,
+            "expPct": -4.234,
+            "pf": 0.45,
+            "netUsd": -473.63
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Fixed 0.5% stressed risk per trade [Spot410 K>=50, KILL=ON]",
+        "universeCount": 410,
+        "trades": 696,
+        "winRatePct": 33,
+        "finalEquity": 20325.09,
+        "totalNetUsd": 10325.09,
+        "totalReturnPct": 103.25,
+        "maxMtmDdPct": 15.16,
+        "maxClosedDdPct": 13.96,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2025-02-27",
+        "killSwitchDdPct": 15.16,
+        "expectancyPct": 4.86,
+        "profitFactor": 1.42,
+        "avgCapitalUtilizationPct": 5.84,
+        "maxCapitalUtilizationPct": 30.02,
+        "avgOpenStressedRiskPct": 1,
+        "maxOpenStressedRiskPct": 5.32,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 3284,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 135,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 192,
+        "missingKrutons": 163,
+        "isTrades": 524,
+        "isExpPct": 7.433,
+        "oosTrades": 172,
+        "oosExpPct": -2.978,
+        "fresh2426Trades": 149,
+        "fresh2426ExpPct": -3.723,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 232,
+            "expPct": 14.773,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 232,
+            "expPct": 1.976,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 232,
+            "expPct": -2.169,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "DOGEUSDT",
+        "top1NetUsd": 2477.74,
+        "exTop1NetUsd": 7847.35,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 313,
+            "expPct": 1.154,
+            "pf": 1.14,
+            "netUsd": 1679.73
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 383,
+            "expPct": 7.889,
+            "pf": 1.71,
+            "netUsd": 8645.37
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | 0.5% stressed risk + shared 2.0% portfolio budget [Spot410 K>=50, KILL=ON]",
+        "universeCount": 410,
+        "trades": 780,
+        "winRatePct": 32.2,
+        "finalEquity": 16023.55,
+        "totalNetUsd": 6023.55,
+        "totalReturnPct": 60.24,
+        "maxMtmDdPct": 15.02,
+        "maxClosedDdPct": 14.6,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2026-07-12",
+        "killSwitchDdPct": 15,
+        "expectancyPct": 3.398,
+        "profitFactor": 1.3,
+        "avgCapitalUtilizationPct": 5.18,
+        "maxCapitalUtilizationPct": 26.37,
+        "avgOpenStressedRiskPct": 1,
+        "maxOpenStressedRiskPct": 3.47,
+        "skippedByRiskBudget": 78,
+        "skippedBySlotCap": 4352,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 159,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 277,
+        "missingKrutons": 204,
+        "isTrades": 513,
+        "isExpPct": 6.34,
+        "oosTrades": 267,
+        "oosExpPct": -2.256,
+        "fresh2426Trades": 244,
+        "fresh2426ExpPct": -2.603,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 260,
+            "expPct": 12.161,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 260,
+            "expPct": 0.363,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 260,
+            "expPct": -2.33,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "MANAUSDT",
+        "top1NetUsd": 1415.32,
+        "exTop1NetUsd": 4608.23,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 338,
+            "expPct": -1.193,
+            "pf": 0.92,
+            "netUsd": -731.8
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 442,
+            "expPct": 6.908,
+            "pf": 1.66,
+            "netUsd": 6755.36
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    "combined": {
+      "A": {
+        "arm": "A",
+        "label": "VWAP + _125 combined | Existing sizing (2% risk, 25% alloc cap) [Spot410 K>=50, KILL=ON]",
+        "universeCount": 410,
+        "trades": 47,
+        "winRatePct": 34,
+        "finalEquity": 10371.16,
+        "totalNetUsd": 371.16,
+        "totalReturnPct": 3.71,
+        "maxMtmDdPct": 15.41,
+        "maxClosedDdPct": 10.99,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-11-18",
+        "killSwitchDdPct": 15.38,
+        "expectancyPct": 0.698,
+        "profitFactor": 1.1,
+        "avgCapitalUtilizationPct": 7.95,
+        "maxCapitalUtilizationPct": 97.74,
+        "avgOpenStressedRiskPct": 1.15,
+        "maxOpenStressedRiskPct": 14.5,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 1,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 29,
+        "skippedByClusterCap": 11,
+        "skippedByKrutons": 0,
+        "missingKrutons": 2,
+        "isTrades": 47,
+        "isExpPct": 0.698,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 15,
+            "expPct": 1.8,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 15,
+            "expPct": 5.33,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 17,
+            "expPct": -4.363,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "ADAUSDT",
+        "top1NetUsd": 1184.31,
+        "exTop1NetUsd": -813.15,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 13,
+            "expPct": 9.359,
+            "pf": 2.87,
+            "netUsd": 1701.16
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 20,
+            "expPct": -1.459,
+            "pf": 0.7,
+            "netUsd": -457.54
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 14,
+            "expPct": -4.263,
+            "pf": 0.4,
+            "netUsd": -872.46
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "VWAP + _125 combined | Fixed 0.5% stressed risk per trade [Spot410 K>=50, KILL=ON]",
+        "universeCount": 410,
+        "trades": 741,
+        "winRatePct": 32.4,
+        "finalEquity": 25445.43,
+        "totalNetUsd": 15445.43,
+        "totalReturnPct": 154.45,
+        "maxMtmDdPct": 15.1,
+        "maxClosedDdPct": 10.06,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2024-12-28",
+        "killSwitchDdPct": 15.09,
+        "expectancyPct": 6.122,
+        "profitFactor": 1.59,
+        "avgCapitalUtilizationPct": 6.48,
+        "maxCapitalUtilizationPct": 28.94,
+        "avgOpenStressedRiskPct": 1.24,
+        "maxOpenStressedRiskPct": 6.96,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 4334,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 149,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 252,
+        "missingKrutons": 206,
+        "isTrades": 563,
+        "isExpPct": 8.916,
+        "oosTrades": 178,
+        "oosExpPct": -2.717,
+        "fresh2426Trades": 160,
+        "fresh2426ExpPct": -2.925,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 247,
+            "expPct": 17.518,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 247,
+            "expPct": 2.06,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 247,
+            "expPct": -1.213,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "DOGEUSDT",
+        "top1NetUsd": 2937.28,
+        "exTop1NetUsd": 12508.15,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 306,
+            "expPct": 7.16,
+            "pf": 1.57,
+            "netUsd": 5964.11
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 196,
+            "expPct": 2.125,
+            "pf": 1.29,
+            "netUsd": 2366.47
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 239,
+            "expPct": 8.071,
+            "pf": 1.94,
+            "netUsd": 7114.84
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "VWAP + _125 combined | 0.5% stressed risk + shared 2.0% portfolio budget [Spot410 K>=50, KILL=ON]",
+        "universeCount": 410,
+        "trades": 747,
+        "winRatePct": 32.7,
+        "finalEquity": 19088.4,
+        "totalNetUsd": 9088.4,
+        "totalReturnPct": 90.88,
+        "maxMtmDdPct": 15.02,
+        "maxClosedDdPct": 14.78,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2025-04-10",
+        "killSwitchDdPct": 15.01,
+        "expectancyPct": 4.526,
+        "profitFactor": 1.47,
+        "avgCapitalUtilizationPct": 5.23,
+        "maxCapitalUtilizationPct": 24.54,
+        "avgOpenStressedRiskPct": 1.02,
+        "maxOpenStressedRiskPct": 4.26,
+        "skippedByRiskBudget": 159,
+        "skippedBySlotCap": 4228,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 173,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 256,
+        "missingKrutons": 213,
+        "isTrades": 549,
+        "isExpPct": 7.018,
+        "oosTrades": 198,
+        "oosExpPct": -2.383,
+        "fresh2426Trades": 177,
+        "fresh2426ExpPct": -3.298,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 249,
+            "expPct": 15.622,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 249,
+            "expPct": -0.071,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 249,
+            "expPct": -1.971,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "DOGEUSDT",
+        "top1NetUsd": 2443.21,
+        "exTop1NetUsd": 6645.19,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 301,
+            "expPct": 3.842,
+            "pf": 1.39,
+            "netUsd": 2632.89
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 203,
+            "expPct": 1.617,
+            "pf": 1.31,
+            "netUsd": 1919.09
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 243,
+            "expPct": 7.804,
+            "pf": 1.72,
+            "netUsd": 4536.42
+          }
+        },
+        "verdict": "FAIL"
+      }
+    }
+  },
+  "spot410K50KillOffContext": {
+    "vwap": {
+      "A": {
+        "arm": "A",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | Existing sizing (2% risk, 25% alloc cap) [Spot410 K>=50, KILL=OFF ctx]",
+        "universeCount": 410,
+        "trades": 684,
+        "winRatePct": 26.3,
+        "finalEquity": 44055.78,
+        "totalNetUsd": 34055.78,
+        "totalReturnPct": 340.56,
+        "maxMtmDdPct": 65.48,
+        "maxClosedDdPct": 63.53,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 3.549,
+        "profitFactor": 1.12,
+        "avgCapitalUtilizationPct": 18.02,
+        "maxCapitalUtilizationPct": 99.98,
+        "avgOpenStressedRiskPct": 3.64,
+        "maxOpenStressedRiskPct": 25.31,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 1179,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 154,
+        "skippedByClusterCap": 60,
+        "skippedByKrutons": 100,
+        "missingKrutons": 9,
+        "isTrades": 327,
+        "isExpPct": 8.523,
+        "oosTrades": 357,
+        "oosExpPct": -1.007,
+        "fresh2426Trades": 331,
+        "fresh2426ExpPct": -1.099,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 228,
+            "expPct": 11.064,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 228,
+            "expPct": -0.603,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 228,
+            "expPct": 0.185,
+            "positive": true
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 22980.46,
+        "exTop1NetUsd": 11075.32,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 684,
+            "expPct": 3.549,
+            "pf": 1.12,
+            "netUsd": 34055.78
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | Fixed 0.5% stressed risk per trade [Spot410 K>=50, KILL=OFF ctx]",
+        "universeCount": 410,
+        "trades": 695,
+        "winRatePct": 26.8,
+        "finalEquity": 14287.65,
+        "totalNetUsd": 4287.65,
+        "totalReturnPct": 42.88,
+        "maxMtmDdPct": 18.49,
+        "maxClosedDdPct": 17.63,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 3.121,
+        "profitFactor": 1.28,
+        "avgCapitalUtilizationPct": 4.06,
+        "maxCapitalUtilizationPct": 26.8,
+        "avgOpenStressedRiskPct": 0.79,
+        "maxOpenStressedRiskPct": 6.62,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 1244,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 151,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 104,
+        "missingKrutons": 11,
+        "isTrades": 340,
+        "isExpPct": 7.467,
+        "oosTrades": 355,
+        "oosExpPct": -1.041,
+        "fresh2426Trades": 329,
+        "fresh2426ExpPct": -1.142,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 231,
+            "expPct": 11.388,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 231,
+            "expPct": -1.972,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 233,
+            "expPct": -0.026,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "MANAUSDT",
+        "top1NetUsd": 1377.86,
+        "exTop1NetUsd": 2909.79,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 695,
+            "expPct": 3.121,
+            "pf": 1.28,
+            "netUsd": 4287.65
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "VWAP alone (maj:r, mid:r, low:t) | 0.5% stressed risk + shared 2.0% portfolio budget [Spot410 K>=50, KILL=OFF ctx]",
+        "universeCount": 410,
+        "trades": 641,
+        "winRatePct": 25.7,
+        "finalEquity": 13686.78,
+        "totalNetUsd": 3686.78,
+        "totalReturnPct": 36.87,
+        "maxMtmDdPct": 15.4,
+        "maxClosedDdPct": 15.69,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 2.954,
+        "profitFactor": 1.3,
+        "avgCapitalUtilizationPct": 3.32,
+        "maxCapitalUtilizationPct": 22.47,
+        "avgOpenStressedRiskPct": 0.65,
+        "maxOpenStressedRiskPct": 4.68,
+        "skippedByRiskBudget": 228,
+        "skippedBySlotCap": 1058,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 162,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 104,
+        "missingKrutons": 13,
+        "isTrades": 313,
+        "isExpPct": 7.395,
+        "oosTrades": 328,
+        "oosExpPct": -1.285,
+        "fresh2426Trades": 316,
+        "fresh2426ExpPct": -1.479,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 213,
+            "expPct": 9.561,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 213,
+            "expPct": -0.189,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 215,
+            "expPct": -0.479,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "OGUSDT",
+        "top1NetUsd": 1201.41,
+        "exTop1NetUsd": 2485.37,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 641,
+            "expPct": 2.954,
+            "pf": 1.3,
+            "netUsd": 3686.78
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    "s125": {
+      "A": {
+        "arm": "A",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Existing sizing (2% risk, 25% alloc cap) [Spot410 K>=50, KILL=OFF ctx]",
+        "universeCount": 410,
+        "trades": 804,
+        "winRatePct": 32.5,
+        "finalEquity": 174542.46,
+        "totalNetUsd": 159512.52,
+        "totalReturnPct": 1645.42,
+        "maxMtmDdPct": 60.91,
+        "maxClosedDdPct": 60.18,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 4.404,
+        "profitFactor": 1.12,
+        "avgCapitalUtilizationPct": 27.73,
+        "maxCapitalUtilizationPct": 99.49,
+        "avgOpenStressedRiskPct": 5.74,
+        "maxOpenStressedRiskPct": 22.48,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 4785,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 150,
+        "skippedByClusterCap": 34,
+        "skippedByKrutons": 302,
+        "missingKrutons": 204,
+        "isTrades": 512,
+        "isExpPct": 7.746,
+        "oosTrades": 292,
+        "oosExpPct": -1.456,
+        "fresh2426Trades": 269,
+        "fresh2426ExpPct": -1.771,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 268,
+            "expPct": 13.768,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 268,
+            "expPct": 1.165,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 268,
+            "expPct": -1.722,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "FETUSDT",
+        "top1NetUsd": 68414.05,
+        "exTop1NetUsd": 91098.47,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 345,
+            "expPct": 1.33,
+            "pf": 0.92,
+            "netUsd": -42624.43
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 459,
+            "expPct": 6.713,
+            "pf": 1.26,
+            "netUsd": 202136.95
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Fixed 0.5% stressed risk per trade [Spot410 K>=50, KILL=OFF ctx]",
+        "universeCount": 410,
+        "trades": 818,
+        "winRatePct": 32.4,
+        "finalEquity": 20355.89,
+        "totalNetUsd": 10236.86,
+        "totalReturnPct": 103.56,
+        "maxMtmDdPct": 18.39,
+        "maxClosedDdPct": 17.65,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 4.197,
+        "profitFactor": 1.35,
+        "avgCapitalUtilizationPct": 6.3,
+        "maxCapitalUtilizationPct": 30.02,
+        "avgOpenStressedRiskPct": 1.23,
+        "maxOpenStressedRiskPct": 5.32,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 4809,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 146,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 302,
+        "missingKrutons": 207,
+        "isTrades": 523,
+        "isExpPct": 7.442,
+        "oosTrades": 295,
+        "oosExpPct": -1.556,
+        "fresh2426Trades": 272,
+        "fresh2426ExpPct": -1.843,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 272,
+            "expPct": 13.98,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 272,
+            "expPct": 0.331,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 274,
+            "expPct": -1.677,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "DOGEUSDT",
+        "top1NetUsd": 2477.74,
+        "exTop1NetUsd": 7759.12,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 351,
+            "expPct": 1.009,
+            "pf": 1.12,
+            "netUsd": 1613.43
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 467,
+            "expPct": 6.593,
+            "pf": 1.55,
+            "netUsd": 8623.44
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | 0.5% stressed risk + shared 2.0% portfolio budget [Spot410 K>=50, KILL=OFF ctx]",
+        "universeCount": 410,
+        "trades": 801,
+        "winRatePct": 31.8,
+        "finalEquity": 16354.46,
+        "totalNetUsd": 6300.92,
+        "totalReturnPct": 63.54,
+        "maxMtmDdPct": 16.27,
+        "maxClosedDdPct": 16.05,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 3.413,
+        "profitFactor": 1.31,
+        "avgCapitalUtilizationPct": 5.28,
+        "maxCapitalUtilizationPct": 26.37,
+        "avgOpenStressedRiskPct": 1.04,
+        "maxOpenStressedRiskPct": 3.47,
+        "skippedByRiskBudget": 78,
+        "skippedBySlotCap": 4733,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 159,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 300,
+        "missingKrutons": 217,
+        "isTrades": 512,
+        "isExpPct": 6.348,
+        "oosTrades": 289,
+        "oosExpPct": -1.787,
+        "fresh2426Trades": 266,
+        "fresh2426ExpPct": -2.065,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 267,
+            "expPct": 11.59,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 267,
+            "expPct": 0.761,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 267,
+            "expPct": -2.113,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "MANAUSDT",
+        "top1NetUsd": 1415.32,
+        "exTop1NetUsd": 4885.6,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 344,
+            "expPct": -0.972,
+            "pf": 0.95,
+            "netUsd": -479.42
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 457,
+            "expPct": 6.713,
+            "pf": 1.63,
+            "netUsd": 6780.34
+          }
+        },
+        "verdict": "FAIL"
+      }
+    },
+    "combined": {
+      "A": {
+        "arm": "A",
+        "label": "VWAP + _125 combined | Existing sizing (2% risk, 25% alloc cap) [Spot410 K>=50, KILL=OFF ctx]",
+        "universeCount": 410,
+        "trades": 857,
+        "winRatePct": 32.3,
+        "finalEquity": 183823,
+        "totalNetUsd": 169420.11,
+        "totalReturnPct": 1738.23,
+        "maxMtmDdPct": 60.13,
+        "maxClosedDdPct": 58.88,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 4.354,
+        "profitFactor": 1.15,
+        "avgCapitalUtilizationPct": 30.66,
+        "maxCapitalUtilizationPct": 99.49,
+        "avgOpenStressedRiskPct": 6.75,
+        "maxOpenStressedRiskPct": 22.96,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 6406,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 158,
+        "skippedByClusterCap": 46,
+        "skippedByKrutons": 402,
+        "missingKrutons": 249,
+        "isTrades": 549,
+        "isExpPct": 7.719,
+        "oosTrades": 308,
+        "oosExpPct": -1.645,
+        "fresh2426Trades": 286,
+        "fresh2426ExpPct": -1.834,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 285,
+            "expPct": 14.102,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 285,
+            "expPct": 0.869,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 287,
+            "expPct": -1.867,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "ZECUSDT",
+        "top1NetUsd": 86771.35,
+        "exTop1NetUsd": 82648.76,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 346,
+            "expPct": 5.495,
+            "pf": 0.97,
+            "netUsd": -13089.33
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 214,
+            "expPct": -0.51,
+            "pf": 0.91,
+            "netUsd": -24428.04
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 297,
+            "expPct": 6.529,
+            "pf": 1.54,
+            "netUsd": 206937.48
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "B": {
+        "arm": "B",
+        "label": "VWAP + _125 combined | Fixed 0.5% stressed risk per trade [Spot410 K>=50, KILL=OFF ctx]",
+        "universeCount": 410,
+        "trades": 875,
+        "winRatePct": 31.5,
+        "finalEquity": 25348.28,
+        "totalNetUsd": 15205.08,
+        "totalReturnPct": 153.48,
+        "maxMtmDdPct": 20.45,
+        "maxClosedDdPct": 16.03,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 5.027,
+        "profitFactor": 1.47,
+        "avgCapitalUtilizationPct": 6.9,
+        "maxCapitalUtilizationPct": 28.94,
+        "avgOpenStressedRiskPct": 1.44,
+        "maxOpenStressedRiskPct": 6.96,
+        "skippedByRiskBudget": 0,
+        "skippedBySlotCap": 6459,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 160,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 406,
+        "missingKrutons": 260,
+        "isTrades": 562,
+        "isExpPct": 8.928,
+        "oosTrades": 313,
+        "oosExpPct": -1.978,
+        "fresh2426Trades": 295,
+        "fresh2426ExpPct": -2.045,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 291,
+            "expPct": 16.413,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 291,
+            "expPct": 0.704,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 293,
+            "expPct": -1.988,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "DOGEUSDT",
+        "top1NetUsd": 2937.28,
+        "exTop1NetUsd": 12267.8,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 352,
+            "expPct": 6.023,
+            "pf": 1.54,
+            "netUsd": 6583.8
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 220,
+            "expPct": 1.28,
+            "pf": 1.15,
+            "netUsd": 1391.71
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 303,
+            "expPct": 6.59,
+            "pf": 1.68,
+            "netUsd": 7229.58
+          }
+        },
+        "verdict": "FAIL"
+      },
+      "C": {
+        "arm": "C",
+        "label": "VWAP + _125 combined | 0.5% stressed risk + shared 2.0% portfolio budget [Spot410 K>=50, KILL=OFF ctx]",
+        "universeCount": 410,
+        "trades": 848,
+        "winRatePct": 32.1,
+        "finalEquity": 19858.16,
+        "totalNetUsd": 9795.61,
+        "totalReturnPct": 98.58,
+        "maxMtmDdPct": 16.32,
+        "maxClosedDdPct": 15.91,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "expectancyPct": 4.137,
+        "profitFactor": 1.44,
+        "avgCapitalUtilizationPct": 5.55,
+        "maxCapitalUtilizationPct": 24.54,
+        "avgOpenStressedRiskPct": 1.18,
+        "maxOpenStressedRiskPct": 5.12,
+        "skippedByRiskBudget": 162,
+        "skippedBySlotCap": 6299,
+        "skippedByCash": 0,
+        "skippedByCorrelation": 182,
+        "skippedByClusterCap": 0,
+        "skippedByKrutons": 404,
+        "missingKrutons": 263,
+        "isTrades": 548,
+        "isExpPct": 7.026,
+        "oosTrades": 300,
+        "oosExpPct": -1.141,
+        "fresh2426Trades": 279,
+        "fresh2426ExpPct": -1.628,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 282,
+            "expPct": 14.003,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 282,
+            "expPct": -0.18,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 284,
+            "expPct": -1.374,
+            "positive": false
+          }
+        ],
+        "top1Symbol": "DOGEUSDT",
+        "top1NetUsd": 2443.21,
+        "exTop1NetUsd": 7352.4,
+        "fundingUsd": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 331,
+            "expPct": 3.73,
+            "pf": 1.45,
+            "netUsd": 3391.53
+          },
+          "scan_squeeze_vol_1d_125": {
+            "trades": 220,
+            "expPct": 1.154,
+            "pf": 1.19,
+            "netUsd": 1336.15
+          },
+          "scan_squeeze_vol_1d_125_low_trending": {
+            "trades": 297,
+            "expPct": 6.8,
+            "pf": 1.64,
+            "netUsd": 5067.93
+          }
+        },
+        "verdict": "FAIL"
+      }
+    }
+  }
+}

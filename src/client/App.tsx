@@ -43,6 +43,8 @@ import {
   tierClass
 } from './format';
 import { BotDirectionReadoutBox } from './BotDirectionReadoutBox';
+import { ExecutionGuardBadge } from './ExecutionGuardBadge';
+import { VenueLiquidityPanel } from './VenueLiquidityPanel';
 import { LiveChart } from './LiveChart';
 import { ManualTrading } from './ManualTrading';
 import { TokenSearchPanel } from './TokenSearchPanel';
@@ -751,7 +753,14 @@ export function App() {
                           ) — display only
                         </div>
                       )}
+                      <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                        <ExecutionGuardBadge guard={selectedScanner.guard} showReason />
+                        <span className="muted" style={{ fontSize: 11 }}>
+                          Log-only · never blocks live entries or protective exits
+                        </span>
+                      </div>
                       <BotDirectionReadoutBox direction={selectedScanner.botDirection} />
+                      <VenueLiquidityPanel symbol={selectedScanner.symbol} />
                     </div>
                   )}
                 </section>
@@ -882,9 +891,12 @@ export function App() {
                               </td>
                               <td>{REGIME_LABELS[s.regime]}</td>
                               <td>
-                                <span className={`tag ${s.accepted ? 'up' : 'amber'}`}>
-                                  {s.accepted ? 'Entered' : 'Filtered'}
-                                </span>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
+                                  <span className={`tag ${s.accepted ? 'up' : 'amber'}`}>
+                                    {s.accepted ? 'Entered' : 'Filtered'}
+                                  </span>
+                                  {s.guard && <ExecutionGuardBadge guard={s.guard} compact />}
+                                </div>
                               </td>
                               <td className="wrap muted" style={{ fontSize: 11.5 }}>
                                 {s.accepted ? s.reasoning : s.rejectReason}
@@ -1722,6 +1734,175 @@ export function App() {
                       ))}
                     </tbody>
                   </table>
+                )}
+              </div>
+            </section>
+
+            {/* Shadow Learning Ledger (Separate from Main Wallet & Stats) */}
+            <section className="panel" data-testid="shadow-learning-section">
+              <div className="panel-header">
+                <div>
+                  <h3 className="panel-title">Shadow learning ledger (paused strategies)</h3>
+                  <div className="panel-sub">
+                    Isolated minimum-size ledger for paused strategies. Shadow trades feed regime-blocking and Krutons
+                    weight learning only — they never touch the main wallet, main stats, or re-enable a strategy on
+                    their own.
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <span className="tag amber">SHADOW · ISOLATED</span>
+                  <span className="tag info tabular">
+                    Min ${snap.shadow?.minNotionalUsd ?? 25} (1x) · Krutons ≥ {snap.risk.defaultKrutonsThreshold}
+                  </span>
+                  <span className="tag tabular">
+                    {snap.shadow?.openPositions.length ?? 0} open · {snap.shadow?.totalClosedTrades ?? 0} closed ·{' '}
+                    <span className={(snap.shadow?.totalNetPnlUsd ?? 0) >= 0 ? 'up' : 'down'}>
+                      {fmtUsd(snap.shadow?.totalNetPnlUsd ?? 0, true)}
+                    </span>
+                  </span>
+                </div>
+              </div>
+
+              <div className="table-wrap">
+                {!snap.shadow || snap.shadow.byStrategy.length === 0 ? (
+                  <div className="empty-state">No paused strategies currently tracked in shadow mode.</div>
+                ) : (
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Paused strategy</th>
+                        <th className="num">Open</th>
+                        <th className="num">Closed</th>
+                        <th className="num">Win rate</th>
+                        <th className="num">Expectancy</th>
+                        <th className="num">Shadow P&amp;L</th>
+                        <th>Promotion rule</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {snap.shadow.byStrategy.map((row) => (
+                        <tr key={row.strategy}>
+                          <td>
+                            <span className="tag amber" style={{ marginRight: 6 }}>SHADOW</span>
+                            {row.name}
+                          </td>
+                          <td className="num tabular">{row.openCount}</td>
+                          <td className="num tabular">{row.closedCount}</td>
+                          <td className="num tabular">{row.closedCount > 0 ? `${row.winRate.toFixed(1)}%` : '—'}</td>
+                          <td className={`num tabular ${row.closedCount > 0 ? (row.expectancyPct >= 0 ? 'up' : 'down') : 'muted'}`}>
+                            {row.closedCount > 0 ? `${row.expectancyPct >= 0 ? '+' : ''}${row.expectancyPct.toFixed(3)}%` : '—'}
+                          </td>
+                          <td className={`num tabular ${row.closedCount > 0 ? (row.netPnlUsd >= 0 ? 'up' : 'down') : 'muted'}`}>
+                            {row.closedCount > 0 ? fmtUsd(row.netPnlUsd, true) : '$0.00'}
+                          </td>
+                          <td className="muted" style={{ fontSize: 11.5 }}>
+                            Requires fresh honest re-validation (never shadow P&amp;L)
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+
+              <div className="panel-body" style={{ borderTop: '1px solid var(--border)' }}>
+                <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8 }}>
+                  Open shadow positions ({snap.shadow?.openPositions.length ?? 0})
+                </div>
+                {!snap.shadow || snap.shadow.openPositions.length === 0 ? (
+                  <div className="muted" style={{ fontSize: 12 }}>
+                    No open shadow positions right now. Waiting for a paused strategy setup at Krutons ≥{' '}
+                    {snap.risk.defaultKrutonsThreshold}.
+                  </div>
+                ) : (
+                  <div className="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Pair</th>
+                          <th>Strategy</th>
+                          <th className="num">Size</th>
+                          <th className="num">Entry</th>
+                          <th className="num">Current</th>
+                          <th className="num">Stop / Target</th>
+                          <th className="num">Shadow P&amp;L</th>
+                          <th className="num">Krutons</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {snap.shadow.openPositions.map((p) => (
+                          <tr key={p.id}>
+                            <td className="tabular" style={{ fontWeight: 500 }}>
+                              <span className="tag amber" style={{ marginRight: 6 }}>SHADOW</span>
+                              {p.symbol}
+                            </td>
+                            <td>{STRATEGY_META[p.strategy]?.name ?? p.strategy}</td>
+                            <td className="num tabular">${p.notional.toFixed(2)} (1x)</td>
+                            <td className="num tabular">{fmtPrice(p.entryPrice)}</td>
+                            <td className="num tabular">{fmtPrice(p.currentPrice)}</td>
+                            <td className="num tabular">
+                              <span className="down">{fmtPrice(p.stopPrice)}</span> /{' '}
+                              <span className="up">{fmtPrice(p.targetPrice)}</span>
+                            </td>
+                            <td className={`num tabular ${p.unrealizedPnl >= 0 ? 'up' : 'down'}`}>
+                              {fmtUsd(p.unrealizedPnl, true)} ({p.unrealizedPnlPct >= 0 ? '+' : ''}
+                              {p.unrealizedPnlPct.toFixed(2)}%)
+                            </td>
+                            <td className="num tabular">{p.krutons.total.toFixed(1)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+
+              <div className="panel-body" style={{ borderTop: '1px solid var(--border)' }}>
+                <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 8 }}>
+                  Closed shadow trade journal ({snap.shadow?.totalClosedTrades ?? 0})
+                </div>
+                {!snap.shadow || snap.shadow.recentTrades.length === 0 ? (
+                  <div className="muted" style={{ fontSize: 12 }}>
+                    No closed shadow trades yet. Closed shadow trades appear here with a SHADOW flag and feed
+                    regime-blocking + Krutons weight learning.
+                  </div>
+                ) : (
+                  <div className="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Exit</th>
+                          <th>Pair</th>
+                          <th>Strategy</th>
+                          <th>Regime</th>
+                          <th className="num">Size</th>
+                          <th className="num">Net P&amp;L</th>
+                          <th className="num">Krutons</th>
+                          <th>Review</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {snap.shadow.recentTrades.map((t) => (
+                          <tr key={t.id}>
+                            <td className="tabular muted">{fmtDateTime(t.exitTime)}</td>
+                            <td className="tabular" style={{ fontWeight: 500 }}>
+                              <span className="tag amber" style={{ marginRight: 6 }}>SHADOW</span>
+                              {t.symbol}
+                            </td>
+                            <td>{STRATEGY_META[t.strategy]?.name ?? t.strategy}</td>
+                            <td>{REGIME_LABELS[t.regime]}</td>
+                            <td className="num tabular">${t.notional.toFixed(2)}</td>
+                            <td className={`num tabular ${t.netPnl >= 0 ? 'up' : 'down'}`}>
+                              {fmtUsd(t.netPnl, true)} ({t.netPnlPct >= 0 ? '+' : ''}
+                              {t.netPnlPct.toFixed(2)}%)
+                            </td>
+                            <td className="num tabular">{t.krutons.total.toFixed(1)}</td>
+                            <td className="wrap" style={{ fontSize: 11.5 }}>{t.reviewSummary}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
               </div>
             </section>

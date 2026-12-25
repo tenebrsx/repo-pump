@@ -11,6 +11,8 @@ export type StrategyId =
   | 'scan_squeeze_vol_1d_150'
   | 'squeeze_conf_1d_4h_uptrend'
   | 'squeeze_conf_1d_4h_up_vol'
+  | 'rs_r9_fix6_top2'
+  | 'vwap_r7_reclaim_trail30_btc_up'
   | 'don_r5_1d_20_10_bb_ema200';
 export type MarketRegime =
   | 'trending_up'
@@ -150,6 +152,7 @@ export interface ScannerEntry {
   ask?: number;
   whale?: WhaleActivity | null;
   botDirection?: BotDirectionReadout | null;
+  guard?: ExecutionGuardDecision | null;
 }
 
 export interface SignalEvent {
@@ -168,6 +171,7 @@ export interface SignalEvent {
   reasoning: string;
   accepted: boolean;
   rejectReason?: string;
+  guard?: ExecutionGuardDecision | null;
 }
 
 export interface Position {
@@ -250,6 +254,7 @@ export interface ClosedTrade {
   reviewTags: string[];
   reviewSummary: string;
   postExit: PostExitFollowUp;
+  isShadow?: boolean;
 }
 
 export interface BacktestMetrics {
@@ -523,6 +528,54 @@ export interface PlannerState {
   decisions: PlannerDecision[];
 }
 
+export interface ShadowPosition {
+  id: string;
+  symbol: string;
+  source: ExchangeSource;
+  strategy: StrategyId;
+  side: 'long';
+  entryTime: number;
+  entryPrice: number;
+  rawEntryPrice: number;
+  currentPrice: number;
+  qty: number;
+  notional: number;
+  entryFee: number;
+  entrySlippageUsd: number;
+  stopPrice: number;
+  targetPrice: number;
+  highestPrice: number;
+  unrealizedPnl: number;
+  unrealizedPnlPct: number;
+  krutons: KrutonsScore;
+  indicators: IndicatorSnapshot;
+  regime: MarketRegime;
+  reasoning: string;
+  isShadow: true;
+}
+
+export interface ShadowStrategySummary {
+  strategy: StrategyId;
+  name: string;
+  openCount: number;
+  closedCount: number;
+  wins: number;
+  winRate: number;
+  expectancyPct: number;
+  netPnlUsd: number;
+}
+
+export interface ShadowState {
+  enabled: true;
+  minNotionalUsd: number;
+  openPositions: ShadowPosition[];
+  recentTrades: ClosedTrade[];
+  totalClosedTrades: number;
+  totalNetPnlUsd: number;
+  byStrategy: ShadowStrategySummary[];
+  note: string;
+}
+
 export interface DashboardSnapshot {
   paperOnly: true;
   engine: EngineStatus;
@@ -537,22 +590,22 @@ export interface DashboardSnapshot {
   learning: LearningState;
   backtests: StrategyBacktestReport[];
   planner?: PlannerState;
+  shadow?: ShadowState;
   timestamp: number;
 }
 
 export const ALL_STRATEGY_IDS: StrategyId[] = [
-  'don_r5_1d_20_10_bb_ema200',
+  'scan_squeeze_vol_1d_125',
+  'rs_r9_fix6_top2',
+  'vwap_r7_reclaim_trail30_btc_up',
   'squeeze_conf_1d_4h_uptrend',
   'squeeze_1d_bb30_atr25',
   'squeeze_conf_1d_4h_up_vol',
-  'scan_squeeze_vol_1d_125',
   'scan_squeeze_vol_1d_150',
   'mean_reversion',
   'momentum_breakout',
   'volatility_scanner'
 ];
-
-export const DAILY_DONCHIAN_STRATEGIES: StrategyId[] = ['don_r5_1d_20_10_bb_ema200'];
 
 export const DAILY_SQUEEZE_STRATEGIES: StrategyId[] = [
   'squeeze_conf_1d_4h_uptrend',
@@ -602,6 +655,16 @@ export const STRATEGY_META: Record<StrategyId, { name: string; description: stri
     name: 'Squeeze 1d + 4h uptrend + vol≥1.25x',
     description:
       'Daily BB compression (<=30th pct) + 4h uptrend (close > EMA50 > EMA200) + daily rel volume >=1.25x. 2.0x ATR stop, 2.5x ATR trail.'
+  },
+  rs_r9_fix6_top2: {
+    name: 'RS rotation 14d Top-2 (12.5% ea)',
+    description:
+      'Round 9 winner (EXP94 2018–26): weekly Top-2 14d momentum rotation while BTC > SMA200 (12.5% equity per slot, no stop; exits on weekly rebalance or BTC <= SMA200). Per-tier gated: mid & low_cap allowed; major blocked.'
+  },
+  vwap_r7_reclaim_trail30_btc_up: {
+    name: 'VWAP 20d reclaim (BTC>EMA50, 3.0x ATR trail)',
+    description:
+      'Stage C winner (611 coins, PIT tiers): 1d 20d-VWAP reclaim + close > EMA50 + rel vol >= 1.25x while BTC > EMA50. 2.0x ATR stop, 3.0x ATR trail, exit < d1 EMA20. Cell-gated: major:ranging, mid:ranging, low_cap:trending at global K≥50.'
   },
   don_r5_1d_20_10_bb_ema200: {
     name: 'Donchian 1d (20/10, BB≤30, >EMA200)',
@@ -660,3 +723,331 @@ export const LOSS_TAG_LABELS: Record<string, string> = {
   time_stop_stagnant: 'Stagnant trade hit time stop',
   regime_mismatch: 'Strategy mismatched market regime'
 };
+
+// =====================================================================
+// Stage G — Immutable Callout / Indication Layer (measurement + API)
+// =====================================================================
+
+export type CalloutDirection = 'long' | 'short';
+export type CalloutExecutionStatus = 'fired' | 'blocked';
+export type CalloutOutcomeStatus = 'open' | 'target_hit' | 'stopped' | 'expired';
+
+export interface CalloutRecord {
+  id: string;
+  symbol: string;
+  source: ExchangeSource;
+  tier: 'major' | 'mid' | 'low_cap';
+  regime: 'trending' | 'ranging';
+  rawRegime: MarketRegime;
+  cell: string; // `${tier}:${regime}`
+  strategy: StrategyId;
+  direction: CalloutDirection;
+  entryPrice: number;
+  stopPrice: number;
+  targetPrice: number;
+  timestamp: number; // Unix ms
+  krutonsTotal: number;
+  krutonsTier: KrutonsTier;
+  krutonsComponents: KrutonsComponents;
+  cellBacktestExpectancyPct: number | null;
+  cellBacktestSource: string | null;
+  cellBacktestTrades: number | null;
+  cellBacktestVerdict: string | null;
+  executionStatus: CalloutExecutionStatus;
+  blockReason: string | null;
+  horizonHours: number;
+  expiresAt: number; // Unix ms
+  reasoning: string;
+  guard?: ExecutionGuardDecision | null;
+  publishedLiquidity?: CalloutLiquiditySnapshot | null;
+}
+
+export interface CalloutOutcome {
+  calloutId: string;
+  status: 'target_hit' | 'stopped' | 'expired';
+  resolvedAt: number; // Unix ms
+  exitPrice: number;
+  grossReturnPct: number;
+  netReturnPct: number;
+  hitR: number | null;
+  holdingHours: number;
+  mfePct: number;
+  maePct: number;
+}
+
+export interface CalloutWithOutcome {
+  callout: CalloutRecord;
+  outcome: CalloutOutcome | null;
+  status: CalloutOutcomeStatus;
+}
+
+export interface CalloutFilter {
+  strategy?: StrategyId;
+  symbol?: string;
+  tier?: 'major' | 'mid' | 'low_cap';
+  regime?: 'trending' | 'ranging';
+  cell?: string;
+  status?: CalloutOutcomeStatus;
+  executionStatus?: CalloutExecutionStatus;
+  limit?: number;
+  offset?: number;
+}
+
+export interface CalloutAccuracyBucket {
+  strategy: StrategyId;
+  cell: string;
+  tier: 'major' | 'mid' | 'low_cap';
+  regime: 'trending' | 'ranging';
+  totalCallouts: number;
+  firedCount: number;
+  blockedCount: number;
+  openCount: number;
+  resolvedCount: number;
+  targetHitCount: number;
+  stoppedCount: number;
+  expiredCount: number;
+  hitRatePct: number | null;
+  winRatePct: number | null;
+  expectancyGrossPct: number | null;
+  expectancyNetPct: number | null;
+  avgHoldingHours: number | null;
+  cellBacktestExpectancyPct: number | null;
+  cellBacktestVerdict: string | null;
+  cellBacktestSource: string | null;
+}
+
+export interface CalloutAccuracyReport {
+  paperOnly: true;
+  generatedAt: number;
+  totals: {
+    totalCallouts: number;
+    firedCount: number;
+    blockedCount: number;
+    openCount: number;
+    resolvedCount: number;
+    targetHitCount: number;
+    stoppedCount: number;
+    expiredCount: number;
+    hitRatePct: number | null;
+    winRatePct: number | null;
+    expectancyGrossPct: number | null;
+    expectancyNetPct: number | null;
+  };
+  byStrategyCell: CalloutAccuracyBucket[];
+}
+
+// =====================================================================
+// Stage I — Execution Quality Guard (LOG-ONLY, separate from Krutons)
+// =====================================================================
+
+export type GuardVerdict = 'clear' | 'deferred' | 'rejected';
+
+export interface DepthBandsUsd {
+  bps10: number;
+  bps25: number;
+  bps50: number;
+}
+
+export interface CrowdingFlag {
+  crowded: boolean;
+  status: 'clear' | 'crowded' | 'unavailable';
+  reasons: string[];
+  bookImbalance50bps: number | null; // -1..+1 ((bid50-ask50)/(bid50+ask50))
+  funding24hCumPct: number | null;
+  fundingPercentile90d: number | null;
+  oiChange24hPct: number | null;
+  experimental: true;
+}
+
+export interface ExecutionGuardDecision {
+  verdict: GuardVerdict;
+  reason: string;
+  reasons: string[];
+  symbol: string;
+  side: 'long' | 'short';
+  orderNotionalUsd: number;
+  spreadBps: number | null;
+  trailingMedianSpreadBps: number | null;
+  trailingSamples: number;
+  spreadShockMult: number | null;
+  bidDepth: DepthBandsUsd | null;
+  askDepth: DepthBandsUsd | null;
+  oppositeDepth50BpsUsd: number | null;
+  oppositeDepthToNotionalRatio: number | null;
+  vwapFillPrice: number | null;
+  estOneWayCostBps: number | null;
+  bookLevelsUsed: number;
+  depthFilledFully: boolean;
+  deferWindowMs: number;
+  dataSource: 'live_book' | 'collector_snapshot' | 'missing';
+  legacyDepthOnly?: boolean;
+  crowding: CrowdingFlag;
+  logOnly: true;
+  evaluatedAt: number;
+}
+
+// =====================================================================
+// Stage O — Frozen Forward Validation (24h Maturity + Matched Benchmark)
+// =====================================================================
+
+export type LiquidityBand = 'tight' | 'normal' | 'wide' | 'unknown';
+export type ValidationVerdict = 'INCONCLUSIVE' | 'PASS' | 'FAIL';
+export type PaperValidationStatus = 'PENDING' | 'PASS' | 'FAIL';
+
+export interface CalloutLiquiditySnapshot {
+  spreadBps: number | null;
+  depth1PctUsd: number | null;
+  quoteVolume24h: number | null;
+  oppositeDepth50BpsUsd: number | null;
+  liquidityBand: LiquidityBand;
+  capturedAt: number;
+}
+
+export interface MatchedBenchmarkPeer {
+  symbol: string;
+  source: ExchangeSource;
+  tier: 'major' | 'mid' | 'low_cap';
+  liquidityBand: LiquidityBand;
+  direction: CalloutDirection;
+  pubPrice: number;
+  spreadBps: number | null;
+  depth1PctUsd: number | null;
+}
+
+export interface CalloutMatchedBenchmark {
+  calloutId: string;
+  createdAt: number; // publication timestamp (no lookahead)
+  targetTier: 'major' | 'mid' | 'low_cap';
+  targetLiquidityBand: LiquidityBand;
+  targetDirection: CalloutDirection;
+  matchQuality: 'exact' | 'no_match';
+  universeSizeAtPub: number;
+  peers: MatchedBenchmarkPeer[];
+}
+
+export interface MatchedPeerOutcome24h {
+  symbol: string;
+  source: ExchangeSource;
+  pubPrice: number;
+  exitPrice: number | null;
+  grossReturnPct: number | null;
+  netReturnPct: number | null;
+  priceMissing: boolean;
+}
+
+export interface Callout24hOutcome {
+  calloutId: string;
+  maturesAt: number; // exact callout.timestamp + 24h
+  resolvedAt: number; // Unix ms
+  delayMs: number;
+  feeRatePct: number;
+  slippageBps: number;
+  calloutEntryPrice: number;
+  calloutExitPrice: number | null;
+  calloutPriceMissing: boolean;
+  calloutGrossReturnPct: number | null;
+  calloutNetReturnPct: number | null;
+  benchmarkPeerCount: number;
+  benchmarkResolvedPeerCount: number;
+  benchmarkNetReturnPct: number | null;
+  excessReturnPct: number | null;
+  peerOutcomes: MatchedPeerOutcome24h[];
+}
+
+export interface FreezeIntegrityFileResult {
+  file: string;
+  expectedSha256: string;
+  actualSha256: string | null;
+  ok: boolean;
+}
+
+export interface FreezeIntegrityReport {
+  freezeId: string;
+  frozenAtIso: string;
+  intact: boolean;
+  checkedCount: number;
+  mismatches: string[];
+  files: FreezeIntegrityFileResult[];
+}
+
+export interface ValidationBucketSummary {
+  key: string;
+  maturedCount: number;
+  matchedMaturedCount: number;
+  meanNetReturnPct: number | null;
+  meanExcessReturnPct: number | null;
+  winRatePct: number | null;
+}
+
+export interface ValidationStatusReport {
+  paperOnly: true;
+  generatedAt: number;
+  freezeId: string;
+  frozenAtIso: string;
+  horizonHours: 24;
+  costModel: {
+    feeRatePctPerSide: number;
+    slippageBpsPerSide: number;
+    roundTripNominalPct: number;
+  };
+  gates: {
+    minMaturedCallouts: number;
+    minDaysElapsed: number;
+    bootstrapResamples: number;
+    bootstrapMethod: string;
+    bootstrapSeed: number;
+  };
+  verdict: ValidationVerdict;
+  verdictReason: string;
+  calloutsPass: boolean | null;
+  paperStatus: PaperValidationStatus;
+  branchingDiagnosis: string;
+  daysElapsed: number;
+  totalCallouts: number;
+  pending24hCount: number;
+  maturedCount: number;
+  matchedMaturedCount: number;
+  unmatchedMaturedCount: number;
+  missingPriceCount: number;
+  blockCount: number;
+  meanGrossReturnPct: number | null;
+  meanNetReturnPct: number | null;
+  medianNetReturnPct: number | null;
+  winRatePct: number | null;
+  netReturnCi95: [number, number] | null;
+  meanBenchmarkNetReturnPct: number | null;
+  meanExcessReturnPct: number | null;
+  medianExcessReturnPct: number | null;
+  excessReturnCi95: [number, number] | null;
+  byTier: ValidationBucketSummary[];
+  byStrategy: ValidationBucketSummary[];
+  byExecutionStatus: ValidationBucketSummary[];
+  paperPortfolio: {
+    startingBalance: number;
+    equity: number;
+    cash: number;
+    drawdownPct: number;
+    peakEquity: number;
+    killSwitchTriggered: boolean;
+    killSwitchLimitPct: number;
+    paused: boolean;
+    pauseReason: string | null;
+    realizedPnlUsd: number;
+    unrealizedPnlUsd: number;
+    totalFeesUsd: number;
+    totalSlippageUsd: number;
+    openPositionsCount: number;
+    closedTradesCount: number;
+    fillsRecorded: number;
+    skippedEntriesCount: number;
+    totalSignalsRecorded: number;
+  };
+  freezeIntegrity: FreezeIntegrityReport;
+}
+
+export interface ValidationCalloutEntry {
+  callout: CalloutRecord;
+  benchmark: CalloutMatchedBenchmark | null;
+  outcome24h: Callout24hOutcome | null;
+  maturityStatus: 'pending' | 'matured' | 'missing_price';
+}

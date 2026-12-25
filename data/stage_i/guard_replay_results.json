@@ -1,0 +1,808 @@
+{
+  "stage": "Stage I — Execution Quality Guard Replay (Real Collector Data Only)",
+  "runAt": "2026-12-24T02:51:14.169Z",
+  "config": {
+    "maxSpreadBps": 20,
+    "maxSpreadShockMult": 3,
+    "minTrailingSamples": 3,
+    "trailingWindowMs": 1800000,
+    "maxEstOneWayCostBps": 25,
+    "minOppositeDepth50BpsMult": 5,
+    "deferWindowMs": 300000,
+    "crowdingFundingPct90d": 90,
+    "crowdingOiRise24hPct": 10,
+    "defaultRefNotionalUsd": 1000,
+    "logOnly": true
+  },
+  "dataDisclosure": {
+    "sourceFile": "data/stage_h/liquidity_snapshots.ndjson",
+    "totalLines": 990,
+    "parsedSnapshots": 990,
+    "legacy1PctDepthOnlyRows": 990,
+    "upgraded10_25_50BpsRows": 0,
+    "uniqueSymbols": 36,
+    "windowStart": "2026-12-24T02:01:30.728Z",
+    "windowEnd": "2026-12-24T02:50:07.902Z",
+    "durationMinutes": 48.6,
+    "note": "Pre-upgrade rows contain spreadBps + ±1% depth only (no raw book levels); walk-the-book sweep impact defaults honestly to half-spread for legacy rows. Zero synthetic historical spread/depth/OI invented. Perp funding/OI unavailable (fapi HTTP 451).",
+    "liveOverlap": {
+      "overlappingSignals": 0,
+      "overlappingCallouts": 0,
+      "overlappingTrades": 0
+    }
+  },
+  "replays": {
+    "notional1000": {
+      "orderNotionalUsd": 1000,
+      "totalSnapshots": 990,
+      "clearCount": 899,
+      "deferredCount": 0,
+      "rejectedCount": 91,
+      "clearRatePct": 90.81,
+      "deferredRatePct": 0,
+      "rejectedRatePct": 9.19,
+      "reasonCounts": {
+        "spread_gt_20bps": 63,
+        "opp_depth_lt_5x_notional": 54
+      },
+      "avgSpreadAllBps": 8.29,
+      "avgSpreadGuardKeptBps": 6.81,
+      "avgSpreadGuardSkippedBps": 22.97,
+      "avgSpreadRandomKeptBps": 8.33,
+      "avgCostAllBps": 4.15,
+      "avgCostGuardKeptBps": 3.41,
+      "avgCostRandomKeptBps": 4.17,
+      "avgOppDepthAllUsd": 159669.45,
+      "avgOppDepthGuardKeptUsd": 175081.79,
+      "avgOppDepthRandomKeptUsd": 155056.57,
+      "perCoin": [
+        {
+          "symbol": "TLMUSDT",
+          "total": 48,
+          "clear": 10,
+          "deferred": 0,
+          "rejected": 38,
+          "avgSpreadBps": 24.35,
+          "avgOppDepthUsd": 5582.32,
+          "topReason": "spread_gt_20bps"
+        },
+        {
+          "symbol": "DIAUSDT",
+          "total": 40,
+          "clear": 15,
+          "deferred": 0,
+          "rejected": 25,
+          "avgSpreadBps": 20.01,
+          "avgOppDepthUsd": 7453.34,
+          "topReason": "spread_gt_20bps"
+        },
+        {
+          "symbol": "ZILUSDT",
+          "total": 49,
+          "clear": 32,
+          "deferred": 0,
+          "rejected": 17,
+          "avgSpreadBps": 12.3,
+          "avgOppDepthUsd": 5468.64,
+          "topReason": "opp_depth_lt_5x_notional"
+        },
+        {
+          "symbol": "SOMIUSDT",
+          "total": 49,
+          "clear": 43,
+          "deferred": 0,
+          "rejected": 6,
+          "avgSpreadBps": 16.81,
+          "avgOppDepthUsd": 7338.58,
+          "topReason": "spread_gt_20bps"
+        },
+        {
+          "symbol": "RVNUSDT",
+          "total": 35,
+          "clear": 33,
+          "deferred": 0,
+          "rejected": 2,
+          "avgSpreadBps": 17.52,
+          "avgOppDepthUsd": 21424.67,
+          "topReason": "spread_gt_20bps"
+        },
+        {
+          "symbol": "HOMEUSDT",
+          "total": 1,
+          "clear": 0,
+          "deferred": 0,
+          "rejected": 1,
+          "avgSpreadBps": 25.45,
+          "avgOppDepthUsd": 72003.35,
+          "topReason": "spread_gt_20bps"
+        },
+        {
+          "symbol": "PLUMEUSDT",
+          "total": 4,
+          "clear": 3,
+          "deferred": 0,
+          "rejected": 1,
+          "avgSpreadBps": 15.06,
+          "avgOppDepthUsd": 61919.91,
+          "topReason": "spread_gt_20bps"
+        },
+        {
+          "symbol": "ARKUSDT",
+          "total": 5,
+          "clear": 4,
+          "deferred": 0,
+          "rejected": 1,
+          "avgSpreadBps": 14.04,
+          "avgOppDepthUsd": 5555.25,
+          "topReason": "opp_depth_lt_5x_notional"
+        },
+        {
+          "symbol": "FRAXUSDT",
+          "total": 28,
+          "clear": 28,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 10.82,
+          "avgOppDepthUsd": 8983.29,
+          "topReason": null
+        },
+        {
+          "symbol": "MMTUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 10.11,
+          "avgOppDepthUsd": 27854.61,
+          "topReason": null
+        },
+        {
+          "symbol": "LDOUSDT",
+          "total": 7,
+          "clear": 7,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 9.46,
+          "avgOppDepthUsd": 30577.11,
+          "topReason": null
+        },
+        {
+          "symbol": "JTOUSDT",
+          "total": 44,
+          "clear": 44,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 8.48,
+          "avgOppDepthUsd": 19715.48,
+          "topReason": null
+        },
+        {
+          "symbol": "ENAUSDT",
+          "total": 45,
+          "clear": 45,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 7.95,
+          "avgOppDepthUsd": 465165.17,
+          "topReason": null
+        },
+        {
+          "symbol": "VIRTUALUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 7.87,
+          "avgOppDepthUsd": 42025.24,
+          "topReason": null
+        },
+        {
+          "symbol": "ADAUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 7.83,
+          "avgOppDepthUsd": 194325.77,
+          "topReason": null
+        },
+        {
+          "symbol": "MEGAUSDT",
+          "total": 35,
+          "clear": 35,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 7.46,
+          "avgOppDepthUsd": 18648.33,
+          "topReason": null
+        },
+        {
+          "symbol": "MONUSDT",
+          "total": 22,
+          "clear": 22,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 6.99,
+          "avgOppDepthUsd": 30698.07,
+          "topReason": null
+        },
+        {
+          "symbol": "MORPHOUSDT",
+          "total": 14,
+          "clear": 14,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 6.8,
+          "avgOppDepthUsd": 160280.58,
+          "topReason": null
+        },
+        {
+          "symbol": "ONDOUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 6.14,
+          "avgOppDepthUsd": 96037.77,
+          "topReason": null
+        },
+        {
+          "symbol": "TAOUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 5.88,
+          "avgOppDepthUsd": 222357.41,
+          "topReason": null
+        },
+        {
+          "symbol": "NIGHTUSDT",
+          "total": 14,
+          "clear": 14,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 5.44,
+          "avgOppDepthUsd": 43240.87,
+          "topReason": null
+        },
+        {
+          "symbol": "XPLUSDT",
+          "total": 39,
+          "clear": 39,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 4.38,
+          "avgOppDepthUsd": 77150.16,
+          "topReason": null
+        },
+        {
+          "symbol": "WLDUSDT",
+          "total": 47,
+          "clear": 47,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 3.9,
+          "avgOppDepthUsd": 127729.59,
+          "topReason": null
+        },
+        {
+          "symbol": "PUMPUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 3.61,
+          "avgOppDepthUsd": 105166.51,
+          "topReason": null
+        },
+        {
+          "symbol": "UNIUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 2.32,
+          "avgOppDepthUsd": 143689.84,
+          "topReason": null
+        },
+        {
+          "symbol": "BNBUSDT",
+          "total": 4,
+          "clear": 4,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 2.2,
+          "avgOppDepthUsd": 1307466.61,
+          "topReason": null
+        },
+        {
+          "symbol": "DOGEUSDT",
+          "total": 40,
+          "clear": 40,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 2.01,
+          "avgOppDepthUsd": 858261.66,
+          "topReason": null
+        },
+        {
+          "symbol": "AVAXUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.7,
+          "avgOppDepthUsd": 145034.55,
+          "topReason": null
+        },
+        {
+          "symbol": "SOLUSDT",
+          "total": 3,
+          "clear": 3,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.69,
+          "avgOppDepthUsd": 1671258.65,
+          "topReason": null
+        },
+        {
+          "symbol": "HYPEUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.46,
+          "avgOppDepthUsd": 768829.34,
+          "topReason": null
+        },
+        {
+          "symbol": "ZECUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.41,
+          "avgOppDepthUsd": 441414.68,
+          "topReason": null
+        },
+        {
+          "symbol": "XRPUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.29,
+          "avgOppDepthUsd": 1729214.38,
+          "topReason": null
+        },
+        {
+          "symbol": "AAVEUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.28,
+          "avgOppDepthUsd": 35360.73,
+          "topReason": null
+        },
+        {
+          "symbol": "LINKUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.28,
+          "avgOppDepthUsd": 89703.57,
+          "topReason": null
+        },
+        {
+          "symbol": "ETHUSDT",
+          "total": 19,
+          "clear": 19,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 0.07,
+          "avgOppDepthUsd": 119613.45,
+          "topReason": null
+        },
+        {
+          "symbol": "BTCUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 0,
+          "avgOppDepthUsd": 255601.23,
+          "topReason": null
+        }
+      ]
+    },
+    "notional2500": {
+      "orderNotionalUsd": 2500,
+      "totalSnapshots": 990,
+      "clearCount": 770,
+      "deferredCount": 0,
+      "rejectedCount": 220,
+      "clearRatePct": 77.78,
+      "deferredRatePct": 0,
+      "rejectedRatePct": 22.22,
+      "reasonCounts": {
+        "opp_depth_lt_5x_notional": 213,
+        "spread_gt_20bps": 63
+      },
+      "avgSpreadAllBps": 8.29,
+      "avgSpreadGuardKeptBps": 5.69,
+      "avgSpreadGuardSkippedBps": 17.4,
+      "avgSpreadRandomKeptBps": 8.33,
+      "avgCostAllBps": 4.15,
+      "avgCostGuardKeptBps": 2.85,
+      "avgCostRandomKeptBps": 4.17,
+      "avgOppDepthAllUsd": 159669.45,
+      "avgOppDepthGuardKeptUsd": 203231.93,
+      "avgOppDepthRandomKeptUsd": 159611.74,
+      "perCoin": [
+        {
+          "symbol": "SOMIUSDT",
+          "total": 49,
+          "clear": 0,
+          "deferred": 0,
+          "rejected": 49,
+          "avgSpreadBps": 16.81,
+          "avgOppDepthUsd": 7338.58,
+          "topReason": "opp_depth_lt_5x_notional"
+        },
+        {
+          "symbol": "ZILUSDT",
+          "total": 49,
+          "clear": 0,
+          "deferred": 0,
+          "rejected": 49,
+          "avgSpreadBps": 12.3,
+          "avgOppDepthUsd": 5468.64,
+          "topReason": "opp_depth_lt_5x_notional"
+        },
+        {
+          "symbol": "TLMUSDT",
+          "total": 48,
+          "clear": 0,
+          "deferred": 0,
+          "rejected": 48,
+          "avgSpreadBps": 24.35,
+          "avgOppDepthUsd": 5582.32,
+          "topReason": "opp_depth_lt_5x_notional"
+        },
+        {
+          "symbol": "DIAUSDT",
+          "total": 40,
+          "clear": 3,
+          "deferred": 0,
+          "rejected": 37,
+          "avgSpreadBps": 20.01,
+          "avgOppDepthUsd": 7453.34,
+          "topReason": "opp_depth_lt_5x_notional"
+        },
+        {
+          "symbol": "FRAXUSDT",
+          "total": 28,
+          "clear": 3,
+          "deferred": 0,
+          "rejected": 25,
+          "avgSpreadBps": 10.82,
+          "avgOppDepthUsd": 8983.29,
+          "topReason": "opp_depth_lt_5x_notional"
+        },
+        {
+          "symbol": "ARKUSDT",
+          "total": 5,
+          "clear": 0,
+          "deferred": 0,
+          "rejected": 5,
+          "avgSpreadBps": 14.04,
+          "avgOppDepthUsd": 5555.25,
+          "topReason": "opp_depth_lt_5x_notional"
+        },
+        {
+          "symbol": "RVNUSDT",
+          "total": 35,
+          "clear": 33,
+          "deferred": 0,
+          "rejected": 2,
+          "avgSpreadBps": 17.52,
+          "avgOppDepthUsd": 21424.67,
+          "topReason": "spread_gt_20bps"
+        },
+        {
+          "symbol": "ETHUSDT",
+          "total": 19,
+          "clear": 17,
+          "deferred": 0,
+          "rejected": 2,
+          "avgSpreadBps": 0.07,
+          "avgOppDepthUsd": 119613.45,
+          "topReason": "opp_depth_lt_5x_notional"
+        },
+        {
+          "symbol": "HOMEUSDT",
+          "total": 1,
+          "clear": 0,
+          "deferred": 0,
+          "rejected": 1,
+          "avgSpreadBps": 25.45,
+          "avgOppDepthUsd": 72003.35,
+          "topReason": "spread_gt_20bps"
+        },
+        {
+          "symbol": "PLUMEUSDT",
+          "total": 4,
+          "clear": 3,
+          "deferred": 0,
+          "rejected": 1,
+          "avgSpreadBps": 15.06,
+          "avgOppDepthUsd": 61919.91,
+          "topReason": "spread_gt_20bps"
+        },
+        {
+          "symbol": "JTOUSDT",
+          "total": 44,
+          "clear": 43,
+          "deferred": 0,
+          "rejected": 1,
+          "avgSpreadBps": 8.48,
+          "avgOppDepthUsd": 19715.48,
+          "topReason": "opp_depth_lt_5x_notional"
+        },
+        {
+          "symbol": "MMTUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 10.11,
+          "avgOppDepthUsd": 27854.61,
+          "topReason": null
+        },
+        {
+          "symbol": "LDOUSDT",
+          "total": 7,
+          "clear": 7,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 9.46,
+          "avgOppDepthUsd": 30577.11,
+          "topReason": null
+        },
+        {
+          "symbol": "ENAUSDT",
+          "total": 45,
+          "clear": 45,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 7.95,
+          "avgOppDepthUsd": 465165.17,
+          "topReason": null
+        },
+        {
+          "symbol": "VIRTUALUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 7.87,
+          "avgOppDepthUsd": 42025.24,
+          "topReason": null
+        },
+        {
+          "symbol": "ADAUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 7.83,
+          "avgOppDepthUsd": 194325.77,
+          "topReason": null
+        },
+        {
+          "symbol": "MEGAUSDT",
+          "total": 35,
+          "clear": 35,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 7.46,
+          "avgOppDepthUsd": 18648.33,
+          "topReason": null
+        },
+        {
+          "symbol": "MONUSDT",
+          "total": 22,
+          "clear": 22,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 6.99,
+          "avgOppDepthUsd": 30698.07,
+          "topReason": null
+        },
+        {
+          "symbol": "MORPHOUSDT",
+          "total": 14,
+          "clear": 14,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 6.8,
+          "avgOppDepthUsd": 160280.58,
+          "topReason": null
+        },
+        {
+          "symbol": "ONDOUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 6.14,
+          "avgOppDepthUsd": 96037.77,
+          "topReason": null
+        },
+        {
+          "symbol": "TAOUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 5.88,
+          "avgOppDepthUsd": 222357.41,
+          "topReason": null
+        },
+        {
+          "symbol": "NIGHTUSDT",
+          "total": 14,
+          "clear": 14,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 5.44,
+          "avgOppDepthUsd": 43240.87,
+          "topReason": null
+        },
+        {
+          "symbol": "XPLUSDT",
+          "total": 39,
+          "clear": 39,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 4.38,
+          "avgOppDepthUsd": 77150.16,
+          "topReason": null
+        },
+        {
+          "symbol": "WLDUSDT",
+          "total": 47,
+          "clear": 47,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 3.9,
+          "avgOppDepthUsd": 127729.59,
+          "topReason": null
+        },
+        {
+          "symbol": "PUMPUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 3.61,
+          "avgOppDepthUsd": 105166.51,
+          "topReason": null
+        },
+        {
+          "symbol": "UNIUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 2.32,
+          "avgOppDepthUsd": 143689.84,
+          "topReason": null
+        },
+        {
+          "symbol": "BNBUSDT",
+          "total": 4,
+          "clear": 4,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 2.2,
+          "avgOppDepthUsd": 1307466.61,
+          "topReason": null
+        },
+        {
+          "symbol": "DOGEUSDT",
+          "total": 40,
+          "clear": 40,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 2.01,
+          "avgOppDepthUsd": 858261.66,
+          "topReason": null
+        },
+        {
+          "symbol": "AVAXUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.7,
+          "avgOppDepthUsd": 145034.55,
+          "topReason": null
+        },
+        {
+          "symbol": "SOLUSDT",
+          "total": 3,
+          "clear": 3,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.69,
+          "avgOppDepthUsd": 1671258.65,
+          "topReason": null
+        },
+        {
+          "symbol": "HYPEUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.46,
+          "avgOppDepthUsd": 768829.34,
+          "topReason": null
+        },
+        {
+          "symbol": "ZECUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.41,
+          "avgOppDepthUsd": 441414.68,
+          "topReason": null
+        },
+        {
+          "symbol": "XRPUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.29,
+          "avgOppDepthUsd": 1729214.38,
+          "topReason": null
+        },
+        {
+          "symbol": "AAVEUSDT",
+          "total": 49,
+          "clear": 49,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.28,
+          "avgOppDepthUsd": 35360.73,
+          "topReason": null
+        },
+        {
+          "symbol": "LINKUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 1.28,
+          "avgOppDepthUsd": 89703.57,
+          "topReason": null
+        },
+        {
+          "symbol": "BTCUSDT",
+          "total": 1,
+          "clear": 1,
+          "deferred": 0,
+          "rejected": 0,
+          "avgSpreadBps": 0,
+          "avgOppDepthUsd": 255601.23,
+          "topReason": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,941 @@
+{
+  "stage": "Stage K — Dot's Binance Vision Archive Perp K>=50 Isolation",
+  "runAt": "2026-12-24T04:04:36.096Z",
+  "elapsedSeconds": 195,
+  "researchOnly": true,
+  "limitations": "Historical candles cannot reproduce live order-book spread/depth; Krutons liquidity input uses the identical historical fallback (spreadBps=8) as the validated Stage F spot run. Not full live parity. Missing or insufficient 1h archive data results in NO entry (never auto-pass). Live fapi HTTP 451 restriction remains unchanged — do NOT enable perp trading live.",
+  "irysCandidateKScores": [
+    {
+      "date": "2026-10-21",
+      "krutons": 59.6
+    },
+    {
+      "date": "2026-08-01",
+      "krutons": 50.1
+    }
+  ],
+  "audit": {
+    "generatedAt": "2026-12-24T04:04:21.146Z",
+    "spotReproduction": {
+      "sampleSize": 40,
+      "pre2025MsCount": 20,
+      "post2025UsCount": 20,
+      "zipsFetchedOk": 74,
+      "zipsChecksumVerified": 74,
+      "exactMatchesWithin01": 40,
+      "matchRatePct": 100,
+      "maxAbsDiff": 0,
+      "mismatches": []
+    },
+    "perpArchive": {
+      "uniqueSymbols": 192,
+      "totalCandidates": 1101,
+      "scoredCandidates": 1099,
+      "unscoredCandidates": 2,
+      "zipsRequested": 960,
+      "zipsOk": 950,
+      "zipsChecksumVerified": 950,
+      "zipsMissing404": 10,
+      "zipsChecksumFailed": 0,
+      "zipsError": 0,
+      "totalGapHoursInsideZips": 0,
+      "missingZipsSample": [
+        "TRADOORUSDT:2026-12",
+        "POWERUSDT:2026-12",
+        "ZETAUSDT:2026-12",
+        "ARCUSDT:2026-12",
+        "EDENUSDT:2026-12",
+        "ICNTUSDT:2026-12",
+        "CYSUSDT:2026-12",
+        "CCUSDT:2026-12",
+        "DIAUSDT:2026-12",
+        "TOWNSUSDT:2026-12"
+      ],
+      "checksumFails": []
+    }
+  },
+  "results611K50KillOn": {
+    "vwap": {
+      "label": "VWAP alone (maj:r, mid:r, low:t) | Arm C [611 consistent K>=50, KILL=ON]",
+      "universeCount": 611,
+      "trades": 530,
+      "spotTrades": 512,
+      "perpTrades": 18,
+      "winRatePct": 27.2,
+      "finalEquity": 12268.84,
+      "totalNetUsd": 2268.84,
+      "totalReturnPct": 22.69,
+      "maxMtmDdPct": 15.07,
+      "maxClosedDdPct": 13.87,
+      "killSwitchTriggered": true,
+      "killSwitchDate": "2025-08-24",
+      "killSwitchDdPct": 15.05,
+      "expectancyPct": 2.491,
+      "profitFactor": 1.25,
+      "avgCapitalUtilizationPct": 3.27,
+      "maxCapitalUtilizationPct": 22.47,
+      "avgOpenStressedRiskPct": 0.65,
+      "maxOpenStressedRiskPct": 4.58,
+      "skippedByRiskBudget": 173,
+      "skippedByKrutons": 71,
+      "missingKrutons": 9,
+      "skippedByCorrelation": 125,
+      "skippedBySlotCap": 905,
+      "isTrades": 312,
+      "isExpPct": 6.513,
+      "oosTrades": 218,
+      "oosExpPct": -3.266,
+      "fresh2426Trades": 206,
+      "fresh2426ExpPct": -3.68,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 176,
+          "expPct": 11.021,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 176,
+          "expPct": 0.373,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 178,
+          "expPct": -3.85,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "MANAUSDT",
+      "top1NetUsd": 1012.24,
+      "exTop1NetUsd": 1256.6,
+      "fundingUsd": -11.23,
+      "byStrategy": {
+        "vwap_r7_reclaim_trail30_btc_up": {
+          "trades": 530,
+          "expPct": 2.491,
+          "pf": 1.25,
+          "netUsd": 2268.84
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "s125": {
+      "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Arm C [611 consistent K>=50, KILL=ON]",
+      "universeCount": 611,
+      "trades": 712,
+      "spotTrades": 685,
+      "perpTrades": 27,
+      "winRatePct": 32.7,
+      "finalEquity": 16299.26,
+      "totalNetUsd": 6299.26,
+      "totalReturnPct": 62.99,
+      "maxMtmDdPct": 15.04,
+      "maxClosedDdPct": 14.77,
+      "killSwitchTriggered": true,
+      "killSwitchDate": "2025-05-31",
+      "killSwitchDdPct": 15.04,
+      "expectancyPct": 3.594,
+      "profitFactor": 1.35,
+      "avgCapitalUtilizationPct": 5.21,
+      "maxCapitalUtilizationPct": 26.37,
+      "avgOpenStressedRiskPct": 0.9,
+      "maxOpenStressedRiskPct": 3.47,
+      "skippedByRiskBudget": 85,
+      "skippedByKrutons": 213,
+      "missingKrutons": 180,
+      "skippedByCorrelation": 161,
+      "skippedBySlotCap": 3600,
+      "isTrades": 514,
+      "isExpPct": 6.333,
+      "oosTrades": 198,
+      "oosExpPct": -3.516,
+      "fresh2426Trades": 174,
+      "fresh2426ExpPct": -4.056,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 237,
+          "expPct": 13.044,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 237,
+          "expPct": 0.431,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 238,
+          "expPct": -2.666,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "MANAUSDT",
+      "top1NetUsd": 1460.39,
+      "exTop1NetUsd": 4838.87,
+      "fundingUsd": 24.06,
+      "byStrategy": {
+        "scan_squeeze_vol_1d_125": {
+          "trades": 322,
+          "expPct": -0.996,
+          "pf": 1,
+          "netUsd": -28.19
+        },
+        "scan_squeeze_vol_1d_125_low_trending": {
+          "trades": 390,
+          "expPct": 7.384,
+          "pf": 1.71,
+          "netUsd": 6327.46
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "combined": {
+      "label": "VWAP + _125 combined | Arm C [611 consistent K>=50, KILL=ON]",
+      "universeCount": 611,
+      "trades": 765,
+      "spotTrades": 739,
+      "perpTrades": 26,
+      "winRatePct": 32.4,
+      "finalEquity": 19076.3,
+      "totalNetUsd": 9076.3,
+      "totalReturnPct": 90.76,
+      "maxMtmDdPct": 15.07,
+      "maxClosedDdPct": 14.8,
+      "killSwitchTriggered": true,
+      "killSwitchDate": "2025-05-31",
+      "killSwitchDdPct": 15.06,
+      "expectancyPct": 4.306,
+      "profitFactor": 1.45,
+      "avgCapitalUtilizationPct": 5.4,
+      "maxCapitalUtilizationPct": 24.54,
+      "avgOpenStressedRiskPct": 1.04,
+      "maxOpenStressedRiskPct": 4.26,
+      "skippedByRiskBudget": 150,
+      "skippedByKrutons": 282,
+      "missingKrutons": 222,
+      "skippedByCorrelation": 189,
+      "skippedBySlotCap": 4733,
+      "isTrades": 552,
+      "isExpPct": 6.992,
+      "oosTrades": 213,
+      "oosExpPct": -2.656,
+      "fresh2426Trades": 192,
+      "fresh2426ExpPct": -3.529,
+      "wfPassed": 1,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 255,
+          "expPct": 15.221,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 255,
+          "expPct": -0.23,
+          "positive": false
+        },
+        {
+          "fold": 3,
+          "trades": 255,
+          "expPct": -2.074,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "DOGEUSDT",
+      "top1NetUsd": 2443.21,
+      "exTop1NetUsd": 6633.09,
+      "fundingUsd": 7.01,
+      "byStrategy": {
+        "vwap_r7_reclaim_trail30_btc_up": {
+          "trades": 306,
+          "expPct": 3.48,
+          "pf": 1.32,
+          "netUsd": 2303.47
+        },
+        "scan_squeeze_vol_1d_125": {
+          "trades": 211,
+          "expPct": 1.489,
+          "pf": 1.33,
+          "netUsd": 2123.81
+        },
+        "scan_squeeze_vol_1d_125_low_trending": {
+          "trades": 248,
+          "expPct": 7.721,
+          "pf": 1.73,
+          "netUsd": 4649.02
+        }
+      },
+      "verdict": "FAIL"
+    }
+  },
+  "results611K50KillOffContext": {
+    "vwap": {
+      "label": "VWAP alone (maj:r, mid:r, low:t) | Arm C [611 consistent K>=50, KILL=OFF ctx]",
+      "universeCount": 611,
+      "trades": 654,
+      "spotTrades": 596,
+      "perpTrades": 58,
+      "winRatePct": 26.5,
+      "finalEquity": 12405.84,
+      "totalNetUsd": 2405.84,
+      "totalReturnPct": 24.06,
+      "maxMtmDdPct": 17.48,
+      "maxClosedDdPct": 16.55,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "killSwitchDdPct": null,
+      "expectancyPct": 2.556,
+      "profitFactor": 1.21,
+      "avgCapitalUtilizationPct": 3.29,
+      "maxCapitalUtilizationPct": 22.47,
+      "avgOpenStressedRiskPct": 0.65,
+      "maxOpenStressedRiskPct": 4.58,
+      "skippedByRiskBudget": 205,
+      "skippedByKrutons": 113,
+      "missingKrutons": 14,
+      "skippedByCorrelation": 164,
+      "skippedBySlotCap": 1337,
+      "isTrades": 312,
+      "isExpPct": 6.513,
+      "oosTrades": 342,
+      "oosExpPct": -1.054,
+      "fresh2426Trades": 330,
+      "fresh2426ExpPct": -1.232,
+      "wfPassed": 1,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 218,
+          "expPct": 9.357,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 218,
+          "expPct": -1.367,
+          "positive": false
+        },
+        {
+          "fold": 3,
+          "trades": 218,
+          "expPct": -0.322,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "MANAUSDT",
+      "top1NetUsd": 1012.24,
+      "exTop1NetUsd": 1393.6,
+      "fundingUsd": 2.95,
+      "byStrategy": {
+        "vwap_r7_reclaim_trail30_btc_up": {
+          "trades": 654,
+          "expPct": 2.556,
+          "pf": 1.21,
+          "netUsd": 2405.84
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "s125": {
+      "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Arm C [611 consistent K>=50, KILL=OFF ctx]",
+      "universeCount": 611,
+      "trades": 876,
+      "spotTrades": 775,
+      "perpTrades": 101,
+      "winRatePct": 31.5,
+      "finalEquity": 17204.96,
+      "totalNetUsd": 7130.7,
+      "totalReturnPct": 72.05,
+      "maxMtmDdPct": 15.48,
+      "maxClosedDdPct": 15.21,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "killSwitchDdPct": null,
+      "expectancyPct": 2.999,
+      "profitFactor": 1.31,
+      "avgCapitalUtilizationPct": 5.47,
+      "maxCapitalUtilizationPct": 26.37,
+      "avgOpenStressedRiskPct": 1.03,
+      "maxOpenStressedRiskPct": 3.47,
+      "skippedByRiskBudget": 91,
+      "skippedByKrutons": 341,
+      "missingKrutons": 232,
+      "skippedByCorrelation": 165,
+      "skippedBySlotCap": 5451,
+      "isTrades": 513,
+      "isExpPct": 6.34,
+      "oosTrades": 363,
+      "oosExpPct": -1.724,
+      "fresh2426Trades": 339,
+      "fresh2426ExpPct": -1.874,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 292,
+          "expPct": 10.366,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 292,
+          "expPct": 0.482,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 292,
+          "expPct": -1.852,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "MANAUSDT",
+      "top1NetUsd": 1413.18,
+      "exTop1NetUsd": 5717.52,
+      "fundingUsd": 5.79,
+      "byStrategy": {
+        "scan_squeeze_vol_1d_125": {
+          "trades": 368,
+          "expPct": -0.908,
+          "pf": 1.02,
+          "netUsd": 227.43
+        },
+        "scan_squeeze_vol_1d_125_low_trending": {
+          "trades": 508,
+          "expPct": 5.829,
+          "pf": 1.55,
+          "netUsd": 6903.27
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "combined": {
+      "label": "VWAP + _125 combined | Arm C [611 consistent K>=50, KILL=OFF ctx]",
+      "universeCount": 611,
+      "trades": 926,
+      "spotTrades": 829,
+      "perpTrades": 97,
+      "winRatePct": 31.6,
+      "finalEquity": 19167.21,
+      "totalNetUsd": 9081.81,
+      "totalReturnPct": 91.67,
+      "maxMtmDdPct": 18.01,
+      "maxClosedDdPct": 17.86,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "killSwitchDdPct": null,
+      "expectancyPct": 3.562,
+      "profitFactor": 1.36,
+      "avgCapitalUtilizationPct": 5.62,
+      "maxCapitalUtilizationPct": 24.54,
+      "avgOpenStressedRiskPct": 1.15,
+      "maxOpenStressedRiskPct": 4.26,
+      "skippedByRiskBudget": 156,
+      "skippedByKrutons": 456,
+      "missingKrutons": 282,
+      "skippedByCorrelation": 193,
+      "skippedBySlotCap": 7261,
+      "isTrades": 551,
+      "isExpPct": 7,
+      "oosTrades": 375,
+      "oosExpPct": -1.489,
+      "fresh2426Trades": 354,
+      "fresh2426ExpPct": -1.893,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 308,
+          "expPct": 12.21,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 308,
+          "expPct": 0.305,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 310,
+          "expPct": -1.793,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "DOGEUSDT",
+      "top1NetUsd": 2443.21,
+      "exTop1NetUsd": 6638.6,
+      "fundingUsd": -52.06,
+      "byStrategy": {
+        "vwap_r7_reclaim_trail30_btc_up": {
+          "trades": 350,
+          "expPct": 2.72,
+          "pf": 1.24,
+          "netUsd": 1977
+        },
+        "scan_squeeze_vol_1d_125": {
+          "trades": 244,
+          "expPct": 0.964,
+          "pf": 1.24,
+          "netUsd": 1816.54
+        },
+        "scan_squeeze_vol_1d_125_low_trending": {
+          "trades": 332,
+          "expPct": 6.36,
+          "pf": 1.56,
+          "netUsd": 5288.27
+        }
+      },
+      "verdict": "FAIL"
+    }
+  },
+  "resultsExIrysK50KillOn": {
+    "vwap": {
+      "label": "VWAP alone (maj:r, mid:r, low:t) | Arm C [610 ex-IRYSUSDT, consistent K>=50, KILL=ON]",
+      "universeCount": 610,
+      "trades": 530,
+      "spotTrades": 512,
+      "perpTrades": 18,
+      "winRatePct": 27.2,
+      "finalEquity": 12268.84,
+      "totalNetUsd": 2268.84,
+      "totalReturnPct": 22.69,
+      "maxMtmDdPct": 15.07,
+      "maxClosedDdPct": 13.87,
+      "killSwitchTriggered": true,
+      "killSwitchDate": "2025-08-24",
+      "killSwitchDdPct": 15.05,
+      "expectancyPct": 2.491,
+      "profitFactor": 1.25,
+      "avgCapitalUtilizationPct": 3.27,
+      "maxCapitalUtilizationPct": 22.47,
+      "avgOpenStressedRiskPct": 0.65,
+      "maxOpenStressedRiskPct": 4.58,
+      "skippedByRiskBudget": 173,
+      "skippedByKrutons": 71,
+      "missingKrutons": 9,
+      "skippedByCorrelation": 125,
+      "skippedBySlotCap": 905,
+      "isTrades": 312,
+      "isExpPct": 6.513,
+      "oosTrades": 218,
+      "oosExpPct": -3.266,
+      "fresh2426Trades": 206,
+      "fresh2426ExpPct": -3.68,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 176,
+          "expPct": 11.021,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 176,
+          "expPct": 0.373,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 178,
+          "expPct": -3.85,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "MANAUSDT",
+      "top1NetUsd": 1012.24,
+      "exTop1NetUsd": 1256.6,
+      "fundingUsd": -11.23,
+      "byStrategy": {
+        "vwap_r7_reclaim_trail30_btc_up": {
+          "trades": 530,
+          "expPct": 2.491,
+          "pf": 1.25,
+          "netUsd": 2268.84
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "s125": {
+      "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Arm C [610 ex-IRYSUSDT, consistent K>=50, KILL=ON]",
+      "universeCount": 610,
+      "trades": 712,
+      "spotTrades": 685,
+      "perpTrades": 27,
+      "winRatePct": 32.7,
+      "finalEquity": 16299.26,
+      "totalNetUsd": 6299.26,
+      "totalReturnPct": 62.99,
+      "maxMtmDdPct": 15.04,
+      "maxClosedDdPct": 14.77,
+      "killSwitchTriggered": true,
+      "killSwitchDate": "2025-05-31",
+      "killSwitchDdPct": 15.04,
+      "expectancyPct": 3.594,
+      "profitFactor": 1.35,
+      "avgCapitalUtilizationPct": 5.21,
+      "maxCapitalUtilizationPct": 26.37,
+      "avgOpenStressedRiskPct": 0.9,
+      "maxOpenStressedRiskPct": 3.47,
+      "skippedByRiskBudget": 85,
+      "skippedByKrutons": 213,
+      "missingKrutons": 180,
+      "skippedByCorrelation": 161,
+      "skippedBySlotCap": 3600,
+      "isTrades": 514,
+      "isExpPct": 6.333,
+      "oosTrades": 198,
+      "oosExpPct": -3.516,
+      "fresh2426Trades": 174,
+      "fresh2426ExpPct": -4.056,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 237,
+          "expPct": 13.044,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 237,
+          "expPct": 0.431,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 238,
+          "expPct": -2.666,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "MANAUSDT",
+      "top1NetUsd": 1460.39,
+      "exTop1NetUsd": 4838.87,
+      "fundingUsd": 24.06,
+      "byStrategy": {
+        "scan_squeeze_vol_1d_125": {
+          "trades": 322,
+          "expPct": -0.996,
+          "pf": 1,
+          "netUsd": -28.19
+        },
+        "scan_squeeze_vol_1d_125_low_trending": {
+          "trades": 390,
+          "expPct": 7.384,
+          "pf": 1.71,
+          "netUsd": 6327.46
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "combined": {
+      "label": "VWAP + _125 combined | Arm C [610 ex-IRYSUSDT, consistent K>=50, KILL=ON]",
+      "universeCount": 610,
+      "trades": 765,
+      "spotTrades": 739,
+      "perpTrades": 26,
+      "winRatePct": 32.4,
+      "finalEquity": 19076.3,
+      "totalNetUsd": 9076.3,
+      "totalReturnPct": 90.76,
+      "maxMtmDdPct": 15.07,
+      "maxClosedDdPct": 14.8,
+      "killSwitchTriggered": true,
+      "killSwitchDate": "2025-05-31",
+      "killSwitchDdPct": 15.06,
+      "expectancyPct": 4.306,
+      "profitFactor": 1.45,
+      "avgCapitalUtilizationPct": 5.4,
+      "maxCapitalUtilizationPct": 24.54,
+      "avgOpenStressedRiskPct": 1.04,
+      "maxOpenStressedRiskPct": 4.26,
+      "skippedByRiskBudget": 150,
+      "skippedByKrutons": 282,
+      "missingKrutons": 222,
+      "skippedByCorrelation": 189,
+      "skippedBySlotCap": 4733,
+      "isTrades": 552,
+      "isExpPct": 6.992,
+      "oosTrades": 213,
+      "oosExpPct": -2.656,
+      "fresh2426Trades": 192,
+      "fresh2426ExpPct": -3.529,
+      "wfPassed": 1,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 255,
+          "expPct": 15.221,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 255,
+          "expPct": -0.23,
+          "positive": false
+        },
+        {
+          "fold": 3,
+          "trades": 255,
+          "expPct": -2.074,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "DOGEUSDT",
+      "top1NetUsd": 2443.21,
+      "exTop1NetUsd": 6633.09,
+      "fundingUsd": 7.01,
+      "byStrategy": {
+        "vwap_r7_reclaim_trail30_btc_up": {
+          "trades": 306,
+          "expPct": 3.48,
+          "pf": 1.32,
+          "netUsd": 2303.47
+        },
+        "scan_squeeze_vol_1d_125": {
+          "trades": 211,
+          "expPct": 1.489,
+          "pf": 1.33,
+          "netUsd": 2123.81
+        },
+        "scan_squeeze_vol_1d_125_low_trending": {
+          "trades": 248,
+          "expPct": 7.721,
+          "pf": 1.73,
+          "netUsd": 4649.02
+        }
+      },
+      "verdict": "FAIL"
+    }
+  },
+  "resultsExIrysK50KillOffContext": {
+    "vwap": {
+      "label": "VWAP alone (maj:r, mid:r, low:t) | Arm C [610 ex-IRYSUSDT, consistent K>=50, KILL=OFF ctx]",
+      "universeCount": 610,
+      "trades": 654,
+      "spotTrades": 596,
+      "perpTrades": 58,
+      "winRatePct": 26.5,
+      "finalEquity": 12405.84,
+      "totalNetUsd": 2405.84,
+      "totalReturnPct": 24.06,
+      "maxMtmDdPct": 17.48,
+      "maxClosedDdPct": 16.55,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "killSwitchDdPct": null,
+      "expectancyPct": 2.556,
+      "profitFactor": 1.21,
+      "avgCapitalUtilizationPct": 3.29,
+      "maxCapitalUtilizationPct": 22.47,
+      "avgOpenStressedRiskPct": 0.65,
+      "maxOpenStressedRiskPct": 4.58,
+      "skippedByRiskBudget": 205,
+      "skippedByKrutons": 113,
+      "missingKrutons": 14,
+      "skippedByCorrelation": 164,
+      "skippedBySlotCap": 1336,
+      "isTrades": 312,
+      "isExpPct": 6.513,
+      "oosTrades": 342,
+      "oosExpPct": -1.054,
+      "fresh2426Trades": 330,
+      "fresh2426ExpPct": -1.232,
+      "wfPassed": 1,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 218,
+          "expPct": 9.357,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 218,
+          "expPct": -1.367,
+          "positive": false
+        },
+        {
+          "fold": 3,
+          "trades": 218,
+          "expPct": -0.322,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "MANAUSDT",
+      "top1NetUsd": 1012.24,
+      "exTop1NetUsd": 1393.6,
+      "fundingUsd": 2.95,
+      "byStrategy": {
+        "vwap_r7_reclaim_trail30_btc_up": {
+          "trades": 654,
+          "expPct": 2.556,
+          "pf": 1.21,
+          "netUsd": 2405.84
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "s125": {
+      "label": "_125 alone (maj:r K50 1.0x, mid:r K55 0.75x, low:t K50 1.0x) | Arm C [610 ex-IRYSUSDT, consistent K>=50, KILL=OFF ctx]",
+      "universeCount": 610,
+      "trades": 876,
+      "spotTrades": 775,
+      "perpTrades": 101,
+      "winRatePct": 31.5,
+      "finalEquity": 17204.96,
+      "totalNetUsd": 7130.7,
+      "totalReturnPct": 72.05,
+      "maxMtmDdPct": 15.48,
+      "maxClosedDdPct": 15.21,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "killSwitchDdPct": null,
+      "expectancyPct": 2.999,
+      "profitFactor": 1.31,
+      "avgCapitalUtilizationPct": 5.47,
+      "maxCapitalUtilizationPct": 26.37,
+      "avgOpenStressedRiskPct": 1.03,
+      "maxOpenStressedRiskPct": 3.47,
+      "skippedByRiskBudget": 91,
+      "skippedByKrutons": 341,
+      "missingKrutons": 232,
+      "skippedByCorrelation": 165,
+      "skippedBySlotCap": 5450,
+      "isTrades": 513,
+      "isExpPct": 6.34,
+      "oosTrades": 363,
+      "oosExpPct": -1.724,
+      "fresh2426Trades": 339,
+      "fresh2426ExpPct": -1.874,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 292,
+          "expPct": 10.366,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 292,
+          "expPct": 0.482,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 292,
+          "expPct": -1.852,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "MANAUSDT",
+      "top1NetUsd": 1413.18,
+      "exTop1NetUsd": 5717.52,
+      "fundingUsd": 5.79,
+      "byStrategy": {
+        "scan_squeeze_vol_1d_125": {
+          "trades": 368,
+          "expPct": -0.908,
+          "pf": 1.02,
+          "netUsd": 227.43
+        },
+        "scan_squeeze_vol_1d_125_low_trending": {
+          "trades": 508,
+          "expPct": 5.829,
+          "pf": 1.55,
+          "netUsd": 6903.27
+        }
+      },
+      "verdict": "FAIL"
+    },
+    "combined": {
+      "label": "VWAP + _125 combined | Arm C [610 ex-IRYSUSDT, consistent K>=50, KILL=OFF ctx]",
+      "universeCount": 610,
+      "trades": 926,
+      "spotTrades": 829,
+      "perpTrades": 97,
+      "winRatePct": 31.6,
+      "finalEquity": 19167.21,
+      "totalNetUsd": 9081.81,
+      "totalReturnPct": 91.67,
+      "maxMtmDdPct": 18.01,
+      "maxClosedDdPct": 17.86,
+      "killSwitchTriggered": false,
+      "killSwitchDate": null,
+      "killSwitchDdPct": null,
+      "expectancyPct": 3.562,
+      "profitFactor": 1.36,
+      "avgCapitalUtilizationPct": 5.62,
+      "maxCapitalUtilizationPct": 24.54,
+      "avgOpenStressedRiskPct": 1.15,
+      "maxOpenStressedRiskPct": 4.26,
+      "skippedByRiskBudget": 156,
+      "skippedByKrutons": 456,
+      "missingKrutons": 282,
+      "skippedByCorrelation": 193,
+      "skippedBySlotCap": 7259,
+      "isTrades": 551,
+      "isExpPct": 7,
+      "oosTrades": 375,
+      "oosExpPct": -1.489,
+      "fresh2426Trades": 354,
+      "fresh2426ExpPct": -1.893,
+      "wfPassed": 2,
+      "folds": [
+        {
+          "fold": 1,
+          "trades": 308,
+          "expPct": 12.21,
+          "positive": true
+        },
+        {
+          "fold": 2,
+          "trades": 308,
+          "expPct": 0.305,
+          "positive": true
+        },
+        {
+          "fold": 3,
+          "trades": 310,
+          "expPct": -1.793,
+          "positive": false
+        }
+      ],
+      "top1Symbol": "DOGEUSDT",
+      "top1NetUsd": 2443.21,
+      "exTop1NetUsd": 6638.6,
+      "fundingUsd": -52.06,
+      "byStrategy": {
+        "vwap_r7_reclaim_trail30_btc_up": {
+          "trades": 350,
+          "expPct": 2.72,
+          "pf": 1.24,
+          "netUsd": 1977
+        },
+        "scan_squeeze_vol_1d_125": {
+          "trades": 244,
+          "expPct": 0.964,
+          "pf": 1.24,
+          "netUsd": 1816.54
+        },
+        "scan_squeeze_vol_1d_125_low_trending": {
+          "trades": 332,
+          "expPct": 6.36,
+          "pf": 1.56,
+          "netUsd": 5288.27
+        }
+      },
+      "verdict": "FAIL"
+    }
+  }
+}

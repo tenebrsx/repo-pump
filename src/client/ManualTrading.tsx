@@ -11,6 +11,7 @@ import type {
 import { estimateLiquidationPrice } from '../shared/manual-types';
 import type { Candle, ExchangeSource, ScannerEntry, Timeframe } from '../shared/types';
 import { REGIME_LABELS } from '../shared/types';
+import { ExecutionGuardBadge } from './ExecutionGuardBadge';
 import { fmtCompactUsd, fmtDateTime, fmtPct, fmtPrice, fmtTime, fmtUsd, tierClass } from './format';
 import { LiveChart, type ChartMode, type ChartPriceLineSpec } from './LiveChart';
 
@@ -474,6 +475,12 @@ export function ManualTrading({
                 </span>
                 {hint.whale.bigTradeCount > 0 ? ` · ${hint.whale.bigTradeCount} big` : ''}
               </span>
+            </>
+          )}
+          {hint?.guard && (
+            <>
+              <span className="mx-hint-sep">|</span>
+              <ExecutionGuardBadge guard={hint.guard} compact />
             </>
           )}
         </div>

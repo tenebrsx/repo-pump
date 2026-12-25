@@ -1,0 +1,484 @@
+{
+  "stage": "Stage E — Backtest-vs-Live Parity Portfolio Re-Run (611 Coins)",
+  "runAt": "2026-12-23T23:32:40.010Z",
+  "elapsedSeconds": 28.1,
+  "researchOnly": true,
+  "krutonsNote": "K>=0 in Stage E portfolio sim because per-trade historical 1h Krutons scores were not persisted in Stage C/D JSON. Krutons ranks setups and does NOT predict win probability (2022 losers 73.1 vs winners 72.7).",
+  "oldBaselines": {
+    "s125_live_cells_stageC_uncapped": {
+      "trades": 1864,
+      "totalNetUsd": 49728.75,
+      "majorRanging": {
+        "trades": 131,
+        "expPct": 7.443,
+        "pf": 3.38,
+        "maxClosedDdPct": 7.19,
+        "netUsd": 18432.93
+      },
+      "midRanging": {
+        "trades": 1733,
+        "expPct": 1.073,
+        "pf": 1.28,
+        "maxClosedDdPct": 39.44,
+        "netUsd": 31295.82
+      }
+    },
+    "rs_stageC_uncapped": {
+      "trades": 368,
+      "expPct": -2.689,
+      "pf": 0.79,
+      "maxClosedDdPct": 113.34,
+      "netUsd": -12369.1,
+      "note": "Stage C ranked major BEFORE tagging PIT tier (no pre-rank block)."
+    },
+    "vwap_live_cells_stageC_uncapped": {
+      "trades": 2597,
+      "expPct": 4.405,
+      "pf": 1.81,
+      "maxClosedDdPct": 25.87,
+      "netUsd": 153781.22
+    },
+    "vwap_live_cells_stageD_k50_uncapped": {
+      "trades": 2485,
+      "expPct": 4.426,
+      "pf": 1.81,
+      "maxClosedDdPct": 29.53,
+      "netUsd": 149998.15
+    }
+  },
+  "parityResults": {
+    "s125_live_cells": {
+      "label": "_125 live cells (major:ranging, mid:ranging)",
+      "withKillSwitch15Pct": {
+        "trades": 86,
+        "finalCash": 15114.54,
+        "finalEquity": 15114.54,
+        "totalNetUsd": 5114.54,
+        "totalReturnPct": 51.15,
+        "totalFundingUsd": 0,
+        "maxMarkToMarketDdPct": 16.04,
+        "maxClosedTradeDdPct": 7.69,
+        "maxConcurrentSeen": 5,
+        "minCashSeen": 58.27,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2020-10-30",
+        "killSwitchDdPct": 16.04,
+        "dailyLossPauseDays": 2,
+        "skippedBySlotCap": 58,
+        "skippedByCash": 0,
+        "skippedByDailyLoss": 2,
+        "skippedByKillSwitch": 0,
+        "winRatePct": 48.8,
+        "expectancyPct": 3.152,
+        "profitFactor": 1.98,
+        "isTrades": 86,
+        "isExpPct": 3.152,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 86,
+            "expPct": 3.152,
+            "pf": 1.98,
+            "netUsd": 5114.54
+          }
+        }
+      },
+      "diagnosticNoKillSwitch": {
+        "trades": 683,
+        "finalCash": 6683.29,
+        "finalEquity": 8329.37,
+        "totalNetUsd": -1658.51,
+        "totalReturnPct": -16.71,
+        "totalFundingUsd": 33.85,
+        "maxMarkToMarketDdPct": 83.47,
+        "maxClosedTradeDdPct": 83.62,
+        "maxConcurrentSeen": 5,
+        "minCashSeen": 58.27,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "dailyLossPauseDays": 16,
+        "skippedBySlotCap": 2309,
+        "skippedByCash": 0,
+        "skippedByDailyLoss": 16,
+        "skippedByKillSwitch": 0,
+        "winRatePct": 30.7,
+        "expectancyPct": -0.429,
+        "profitFactor": 0.98,
+        "isTrades": 359,
+        "isExpPct": 1.415,
+        "oosTrades": 324,
+        "oosExpPct": -2.472,
+        "fresh2426Trades": 304,
+        "fresh2426ExpPct": -2.141,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 683,
+            "expPct": -0.429,
+            "pf": 0.98,
+            "netUsd": -1658.51
+          }
+        }
+      }
+    },
+    "rs_live_tiers": {
+      "label": "RS rotation Top-2 (mid/low_cap, major blocked pre-rank)",
+      "withKillSwitch15Pct": {
+        "trades": 11,
+        "finalCash": 10585.82,
+        "finalEquity": 10585.82,
+        "totalNetUsd": 585.82,
+        "totalReturnPct": 5.86,
+        "totalFundingUsd": 0,
+        "maxMarkToMarketDdPct": 16.93,
+        "maxClosedTradeDdPct": 7.5,
+        "maxConcurrentSeen": 2,
+        "minCashSeen": 6634.3,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-05-30",
+        "killSwitchDdPct": 16.87,
+        "dailyLossPauseDays": 1,
+        "skippedBySlotCap": 0,
+        "skippedByCash": 0,
+        "skippedByDailyLoss": 0,
+        "skippedByKillSwitch": 0,
+        "winRatePct": 36.4,
+        "expectancyPct": 5.695,
+        "profitFactor": 1.44,
+        "isTrades": 11,
+        "isExpPct": 5.695,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "byStrategy": {
+          "rs_r9_fix6_top2": {
+            "trades": 11,
+            "expPct": 5.695,
+            "pf": 1.44,
+            "netUsd": 585.82
+          }
+        }
+      },
+      "diagnosticNoKillSwitch": {
+        "trades": 364,
+        "finalCash": 954.53,
+        "finalEquity": 954.53,
+        "totalNetUsd": -9045.47,
+        "totalReturnPct": -90.45,
+        "totalFundingUsd": -754.45,
+        "maxMarkToMarketDdPct": 92.51,
+        "maxClosedTradeDdPct": 91.08,
+        "maxConcurrentSeen": 2,
+        "minCashSeen": 781.72,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "dailyLossPauseDays": 34,
+        "skippedBySlotCap": 0,
+        "skippedByCash": 0,
+        "skippedByDailyLoss": 0,
+        "skippedByKillSwitch": 0,
+        "winRatePct": 32.1,
+        "expectancyPct": -4.252,
+        "profitFactor": 0.71,
+        "isTrades": 202,
+        "isExpPct": -1.791,
+        "oosTrades": 162,
+        "oosExpPct": -7.321,
+        "fresh2426Trades": 150,
+        "fresh2426ExpPct": -8.143,
+        "byStrategy": {
+          "rs_r9_fix6_top2": {
+            "trades": 364,
+            "expPct": -4.252,
+            "pf": 0.71,
+            "netUsd": -9045.47
+          }
+        }
+      }
+    },
+    "vwap_live_cells": {
+      "label": "VWAP reclaim live cells (major:r, mid:r, low_cap:t)",
+      "withKillSwitch15Pct": {
+        "trades": 35,
+        "finalCash": 15466.09,
+        "finalEquity": 15466.09,
+        "totalNetUsd": 5466.09,
+        "totalReturnPct": 54.66,
+        "totalFundingUsd": 0,
+        "maxMarkToMarketDdPct": 17.92,
+        "maxClosedTradeDdPct": 9.56,
+        "maxConcurrentSeen": 5,
+        "minCashSeen": 553.59,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2020-05-10",
+        "killSwitchDdPct": 17.92,
+        "dailyLossPauseDays": 3,
+        "skippedBySlotCap": 0,
+        "skippedByCash": 0,
+        "skippedByDailyLoss": 2,
+        "skippedByKillSwitch": 0,
+        "winRatePct": 37.1,
+        "expectancyPct": 7.636,
+        "profitFactor": 2.64,
+        "isTrades": 35,
+        "isExpPct": 7.636,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 35,
+            "expPct": 7.636,
+            "pf": 2.64,
+            "netUsd": 5466.09
+          }
+        }
+      },
+      "diagnosticNoKillSwitch": {
+        "trades": 738,
+        "finalCash": 367874.06,
+        "finalEquity": 367874.06,
+        "totalNetUsd": 357874.06,
+        "totalReturnPct": 3578.74,
+        "totalFundingUsd": -3981.73,
+        "maxMarkToMarketDdPct": 64.9,
+        "maxClosedTradeDdPct": 63.47,
+        "maxConcurrentSeen": 5,
+        "minCashSeen": 41.43,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "dailyLossPauseDays": 39,
+        "skippedBySlotCap": 1745,
+        "skippedByCash": 0,
+        "skippedByDailyLoss": 39,
+        "skippedByKillSwitch": 0,
+        "winRatePct": 27.5,
+        "expectancyPct": 6.777,
+        "profitFactor": 1.51,
+        "isTrades": 350,
+        "isExpPct": 8.971,
+        "oosTrades": 388,
+        "oosExpPct": 4.798,
+        "fresh2426Trades": 364,
+        "fresh2426ExpPct": 5.042,
+        "byStrategy": {
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 738,
+            "expPct": 6.777,
+            "pf": 1.51,
+            "netUsd": 357874.06
+          }
+        }
+      }
+    },
+    "combined_3_live": {
+      "label": "COMBINED 3 live strategies (shared $10k, 5-slot cap)",
+      "withKillSwitch15Pct": {
+        "trades": 45,
+        "finalCash": 13281.28,
+        "finalEquity": 13281.28,
+        "totalNetUsd": 3281.28,
+        "totalReturnPct": 32.81,
+        "totalFundingUsd": 0,
+        "maxMarkToMarketDdPct": 15.36,
+        "maxClosedTradeDdPct": 10,
+        "maxConcurrentSeen": 5,
+        "minCashSeen": 73.44,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-06-12",
+        "killSwitchDdPct": 15.3,
+        "dailyLossPauseDays": 5,
+        "skippedBySlotCap": 18,
+        "skippedByCash": 0,
+        "skippedByDailyLoss": 5,
+        "skippedByKillSwitch": 0,
+        "winRatePct": 33.3,
+        "expectancyPct": 4.466,
+        "profitFactor": 1.79,
+        "isTrades": 45,
+        "isExpPct": 4.466,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 18,
+            "expPct": 1.857,
+            "pf": 1.51,
+            "netUsd": 584.48
+          },
+          "rs_r9_fix6_top2": {
+            "trades": 13,
+            "expPct": 2.23,
+            "pf": 0.99,
+            "netUsd": -14.75
+          },
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 14,
+            "expPct": 9.897,
+            "pf": 4.29,
+            "netUsd": 2711.55
+          }
+        }
+      },
+      "diagnosticNoKillSwitch": {
+        "trades": 1099,
+        "finalCash": 12637.42,
+        "finalEquity": 15749.99,
+        "totalNetUsd": 5772.91,
+        "totalReturnPct": 57.5,
+        "totalFundingUsd": -19734.04,
+        "maxMarkToMarketDdPct": 90.88,
+        "maxClosedTradeDdPct": 90.35,
+        "maxConcurrentSeen": 5,
+        "minCashSeen": 73.44,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "dailyLossPauseDays": 92,
+        "skippedBySlotCap": 4750,
+        "skippedByCash": 0,
+        "skippedByDailyLoss": 92,
+        "skippedByKillSwitch": 0,
+        "winRatePct": 31.7,
+        "expectancyPct": 0.94,
+        "profitFactor": 1.01,
+        "isTrades": 580,
+        "isExpPct": 4.221,
+        "oosTrades": 519,
+        "oosExpPct": -2.726,
+        "fresh2426Trades": 493,
+        "fresh2426ExpPct": -3.335,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 378,
+            "expPct": -0.918,
+            "pf": 0.8,
+            "netUsd": -39729.45
+          },
+          "rs_r9_fix6_top2": {
+            "trades": 307,
+            "expPct": 0.257,
+            "pf": 0.9,
+            "netUsd": -34569.76
+          },
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 414,
+            "expPct": 3.143,
+            "pf": 1.35,
+            "netUsd": 80072.11
+          }
+        }
+      }
+    },
+    "combined_3_live_2020plus": {
+      "label": "COMBINED 3 live (2020-2026 valid years >=80 coins)",
+      "withKillSwitch15Pct": {
+        "trades": 16,
+        "finalCash": 14248.89,
+        "finalEquity": 14248.89,
+        "totalNetUsd": 4248.89,
+        "totalReturnPct": 42.49,
+        "totalFundingUsd": 0,
+        "maxMarkToMarketDdPct": 16.5,
+        "maxClosedTradeDdPct": 1.63,
+        "maxConcurrentSeen": 5,
+        "minCashSeen": 84.07,
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2020-02-24",
+        "killSwitchDdPct": 16.45,
+        "dailyLossPauseDays": 2,
+        "skippedBySlotCap": 8,
+        "skippedByCash": 0,
+        "skippedByDailyLoss": 2,
+        "skippedByKillSwitch": 0,
+        "winRatePct": 56.3,
+        "expectancyPct": 15.974,
+        "profitFactor": 6.75,
+        "isTrades": 16,
+        "isExpPct": 15.974,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 6,
+            "expPct": 6.857,
+            "pf": 10.33,
+            "netUsd": 727.14
+          },
+          "rs_r9_fix6_top2": {
+            "trades": 4,
+            "expPct": 39.468,
+            "pf": 11.51,
+            "netUsd": 2155.78
+          },
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 6,
+            "expPct": 9.429,
+            "pf": 4,
+            "netUsd": 1365.96
+          }
+        }
+      },
+      "diagnosticNoKillSwitch": {
+        "trades": 1024,
+        "finalCash": 10420.85,
+        "finalEquity": 12987.49,
+        "totalNetUsd": 3006.38,
+        "totalReturnPct": 29.87,
+        "totalFundingUsd": -16272.75,
+        "maxMarkToMarketDdPct": 90.88,
+        "maxClosedTradeDdPct": 90.35,
+        "maxConcurrentSeen": 5,
+        "minCashSeen": 82.93,
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "dailyLossPauseDays": 86,
+        "skippedBySlotCap": 4722,
+        "skippedByCash": 0,
+        "skippedByDailyLoss": 86,
+        "skippedByKillSwitch": 0,
+        "winRatePct": 31.4,
+        "expectancyPct": 0.857,
+        "profitFactor": 1,
+        "isTrades": 630,
+        "isExpPct": 3.711,
+        "oosTrades": 394,
+        "oosExpPct": -3.706,
+        "fresh2426Trades": 493,
+        "fresh2426ExpPct": -3.335,
+        "byStrategy": {
+          "scan_squeeze_vol_1d_125": {
+            "trades": 353,
+            "expPct": -1.044,
+            "pf": 0.8,
+            "netUsd": -32972.38
+          },
+          "rs_r9_fix6_top2": {
+            "trades": 276,
+            "expPct": 0.585,
+            "pf": 0.9,
+            "netUsd": -26960.94
+          },
+          "vwap_r7_reclaim_trail30_btc_up": {
+            "trades": 395,
+            "expPct": 2.746,
+            "pf": 1.34,
+            "netUsd": 62939.71
+          }
+        }
+      }
+    }
+  }
+}

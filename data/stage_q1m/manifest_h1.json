@@ -1,0 +1,2066 @@
+{
+  "stage": "Stage Q-1M Fetch Manifest (H1)",
+  "generatedAt": "2026-12-25T20:21:34.161Z",
+  "elapsedSeconds": 471.1,
+  "half": "h1",
+  "scopeDisclosure": "Targeted SHA-256-verified post-entry 1m windows (entry-2m .. entry+32d) and causal 1h warmup+post-entry series for all Stage A spot-410 candidate entry coins. Non-entry coin-months skipped to stay within local disk/bandwidth budget; never fabricated.",
+  "unreleasedNote": "2026-12 monthly ZIP and 2026-12-25..31 daily ZIPs are unreleased as of 2026-12-25.",
+  "stats": {
+    "candidatesInHalf": 801,
+    "uniqueEntrySymbols": 264,
+    "monthly1mRequested": 854,
+    "monthly1mOk": 827,
+    "monthly1mMiss": 27,
+    "dec1mCoins": 0,
+    "dec1mOk": 0,
+    "dec1mMiss": 0,
+    "checksumFail1m": 0,
+    "downloaded1mMB": 905.41,
+    "total1mBarsScanned": 35874540,
+    "saved1mWindowBars": 21495124,
+    "monthlyAndDaily1hOk": 1021,
+    "monthlyAndDaily1hMiss": 44,
+    "checksumFail1h": 0,
+    "downloaded1hMB": 32.22,
+    "saved1hBars": 739797
+  },
+  "failuresCount": 27,
+  "failuresSample": [
+    {
+      "kind": "1m_monthly",
+      "symbol": "ATAUSDT",
+      "period": "2026-06",
+      "status": "missing_404"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "FXSUSDT",
+      "period": "2026-02",
+      "status": "missing_404"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SHIBUSDT",
+      "period": "2026-05",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SLPUSDT",
+      "period": "2026-01",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SLPUSDT",
+      "period": "2026-02",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SLPUSDT",
+      "period": "2026-05",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SLPUSDT",
+      "period": "2026-06",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SNXUSDT",
+      "period": "2026-05",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SNXUSDT",
+      "period": "2026-06",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SOLUSDT",
+      "period": "2026-03",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SOLUSDT",
+      "period": "2026-04",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SOLUSDT",
+      "period": "2026-05",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SOLUSDT",
+      "period": "2026-06",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SOLVUSDT",
+      "period": "2026-04",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SOLVUSDT",
+      "period": "2026-05",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SPELLUSDT",
+      "period": "2026-01",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SPELLUSDT",
+      "period": "2026-02",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SPELLUSDT",
+      "period": "2026-04",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SPELLUSDT",
+      "period": "2026-05",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SSVUSDT",
+      "period": "2026-04",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SSVUSDT",
+      "period": "2026-05",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "SSVUSDT",
+      "period": "2026-06",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "STGUSDT",
+      "period": "2026-03",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "STGUSDT",
+      "period": "2026-04",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "STGUSDT",
+      "period": "2026-05",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "STGUSDT",
+      "period": "2026-06",
+      "status": "error",
+      "error": "fetch failed"
+    },
+    {
+      "kind": "1m_monthly",
+      "symbol": "TRUUSDT",
+      "period": "2026-05",
+      "status": "missing_404"
+    }
+  ],
+  "coins": [
+    {
+      "symbol": "ACEUSDT",
+      "winBars": 92166,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ACHUSDT",
+      "winBars": 144009,
+      "h1Bars": 4368,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "1000CHEEMSUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "1INCHUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AAVEUSDT",
+      "winBars": 82083,
+      "h1Bars": 2928,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "1MBABYDOGEUSDT",
+      "winBars": 48963,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ACTUSDT",
+      "winBars": 72003,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AGLDUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AEVOUSDT",
+      "winBars": 115206,
+      "h1Bars": 4344,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ADAUSDT",
+      "winBars": 53283,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AIUSDT",
+      "winBars": 95046,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AIXBTUSDT",
+      "winBars": 92166,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ALGOUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ALPINEUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ALICEUSDT",
+      "winBars": 51843,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ALTUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AMPUSDT",
+      "winBars": 66243,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "APEUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "API3USDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ANIMEUSDT",
+      "winBars": 57603,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ANKRUSDT",
+      "winBars": 148329,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "APTUSDT",
+      "winBars": 108003,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ARKMUSDT",
+      "winBars": 115206,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ARBUSDT",
+      "winBars": 96486,
+      "h1Bars": 4368,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ARKUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ARPAUSDT",
+      "winBars": 84963,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ARUSDT",
+      "winBars": 95046,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ATAUSDT",
+      "winBars": 57782,
+      "h1Bars": 1347,
+      "m1Ok": 2,
+      "m1Miss": 1
+    },
+    {
+      "symbol": "ASTERUSDT",
+      "winBars": 51843,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AUCTIONUSDT",
+      "winBars": 152646,
+      "h1Bars": 4344,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ASTRUSDT",
+      "winBars": 92166,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AUDIOUSDT",
+      "winBars": 80643,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AVNTUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "winBars": 125283,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AXLUSDT",
+      "winBars": 61923,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "AXSUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ATOMUSDT",
+      "winBars": 92166,
+      "h1Bars": 2880,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BABYUSDT",
+      "winBars": 69123,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BANANAUSDT",
+      "winBars": 79203,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BANANAS31USDT",
+      "winBars": 169929,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BANDUSDT",
+      "winBars": 92166,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BATUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BEAMXUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BCHUSDT",
+      "winBars": 110886,
+      "h1Bars": 4344,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BBUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BERAUSDT",
+      "winBars": 99366,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BICOUSDT",
+      "winBars": 190089,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BLURUSDT",
+      "winBars": 118086,
+      "h1Bars": 4368,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BMTUSDT",
+      "winBars": 142569,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BIOUSDT",
+      "winBars": 60483,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BELUSDT",
+      "winBars": 131046,
+      "h1Bars": 4344,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BTTCUSDT",
+      "winBars": 56163,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BOMEUSDT",
+      "winBars": 142569,
+      "h1Bars": 4368,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BROCCOLI714USDT",
+      "winBars": 109446,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CAKEUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BTCUSDT",
+      "winBars": 138246,
+      "h1Bars": 5088,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CELOUSDT",
+      "winBars": 79205,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BONKUSDT",
+      "winBars": 90723,
+      "h1Bars": 2208,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "BNBUSDT",
+      "winBars": 108002,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CELRUSDT",
+      "winBars": 51843,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CKBUSDT",
+      "winBars": 105126,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CETUSUSDT",
+      "winBars": 138249,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "COOKIEUSDT",
+      "winBars": 92166,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "COTIUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CHRUSDT",
+      "winBars": 93606,
+      "h1Bars": 4368,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "COWUSDT",
+      "winBars": 47523,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CTSIUSDT",
+      "winBars": 69123,
+      "h1Bars": 2928,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CVXUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CHZUSDT",
+      "winBars": 80643,
+      "h1Bars": 2208,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CTKUSDT",
+      "winBars": 112326,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "DENTUSDT",
+      "winBars": 95046,
+      "h1Bars": 2904,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "DGBUSDT",
+      "winBars": 46083,
+      "h1Bars": 2208,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "DASHUSDT",
+      "winBars": 164166,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "DODOUSDT",
+      "winBars": 102248,
+      "h1Bars": 2928,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "CYBERUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "winBars": 109443,
+      "h1Bars": 2208,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "DOGSUSDT",
+      "winBars": 96486,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "DOTUSDT",
+      "winBars": 95046,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "DYMUSDT",
+      "winBars": 51843,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "EDUUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "EGLDUSDT",
+      "winBars": 48963,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "DUSKUSDT",
+      "winBars": 46083,
+      "h1Bars": 2208,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "EIGENUSDT",
+      "winBars": 48963,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "DYDXUSDT",
+      "winBars": 92166,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ENJUSDT",
+      "winBars": 76323,
+      "h1Bars": 2208,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ENAUSDT",
+      "winBars": 119523,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ENSUSDT",
+      "winBars": 92166,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ERAUSDT",
+      "winBars": 67683,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ETCUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ETHFIUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "FETUSDT",
+      "winBars": 122406,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "winBars": 144006,
+      "h1Bars": 5088,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "FIDAUSDT",
+      "winBars": 61923,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "FFUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "FILUSDT",
+      "winBars": 120964,
+      "h1Bars": 4344,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "FLUXUSDT",
+      "winBars": 90723,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "FLOKIUSDT",
+      "winBars": 92166,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "FLOWUSDT",
+      "winBars": 46083,
+      "h1Bars": 2136,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "FTTUSDT",
+      "winBars": 47523,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "FORMUSDT",
+      "winBars": 172809,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "GALAUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "GMTUSDT",
+      "winBars": 47523,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "FXSUSDT",
+      "winBars": 7382,
+      "h1Bars": 1035,
+      "m1Ok": 1,
+      "m1Miss": 1
+    },
+    {
+      "symbol": "HBARUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "GTCUSDT",
+      "winBars": 125286,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "GRTUSDT",
+      "winBars": 54723,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "GLMRUSDT",
+      "winBars": 54723,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "GPSUSDT",
+      "winBars": 67683,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "HEIUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "HIGHUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "HOTUSDT",
+      "winBars": 97928,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "HEMIUSDT",
+      "winBars": 48963,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "HMSTRUSDT",
+      "winBars": 126726,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "HYPERUSDT",
+      "winBars": 136803,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "IDUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ICXUSDT",
+      "winBars": 47523,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "INITUSDT",
+      "winBars": 168489,
+      "h1Bars": 4344,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "IOTAUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "IMXUSDT",
+      "winBars": 97926,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "IOTXUSDT",
+      "winBars": 97926,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "IOUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "JASMYUSDT",
+      "winBars": 51843,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ICPUSDT",
+      "winBars": 133926,
+      "h1Bars": 4344,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ILVUSDT",
+      "winBars": 46083,
+      "h1Bars": 2136,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "JOEUSDT",
+      "winBars": 92166,
+      "h1Bars": 4344,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "KAIAUSDT",
+      "winBars": 92166,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "JSTUSDT",
+      "winBars": 57603,
+      "h1Bars": 2208,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "KNCUSDT",
+      "winBars": 102243,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "JTOUSDT",
+      "winBars": 192965,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "KAITOUSDT",
+      "winBars": 220331,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "KSMUSDT",
+      "winBars": 138249,
+      "h1Bars": 5088,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "LAYERUSDT",
+      "winBars": 47523,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "LINEAUSDT",
+      "winBars": 47523,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "LQTYUSDT",
+      "winBars": 54723,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "LISTAUSDT",
+      "winBars": 92166,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "LDOUSDT",
+      "winBars": 57603,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "LPTUSDT",
+      "winBars": 119526,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "LTCUSDT",
+      "winBars": 145449,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "KAVAUSDT",
+      "winBars": 106566,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "LUMIAUSDT",
+      "winBars": 105128,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "LINKUSDT",
+      "winBars": 171366,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "LUNCUSDT",
+      "winBars": 54723,
+      "h1Bars": 2208,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MAGICUSDT",
+      "winBars": 48963,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MASKUSDT",
+      "winBars": 96486,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MANTAUSDT",
+      "winBars": 123845,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MANAUSDT",
+      "winBars": 53283,
+      "h1Bars": 1416,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MAVUSDT",
+      "winBars": 56163,
+      "h1Bars": 2208,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MBLUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MEMEUSDT",
+      "winBars": 95046,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MORPHOUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MOVEUSDT",
+      "winBars": 47523,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MINAUSDT",
+      "winBars": 112326,
+      "h1Bars": 4344,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MOVRUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "NEARUSDT",
+      "winBars": 87843,
+      "h1Bars": 2928,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "MUBARAKUSDT",
+      "winBars": 48963,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "NEOUSDT",
+      "winBars": 92166,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "NFPUSDT",
+      "winBars": 47523,
+      "h1Bars": 2136,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "NEIROUSDT",
+      "winBars": 54723,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "NKNUSDT",
+      "winBars": 46083,
+      "h1Bars": 1779,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "NILUSDT",
+      "winBars": 92166,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "NMRUSDT",
+      "winBars": 51843,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "NOTUSDT",
+      "winBars": 144009,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "OGNUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ONDOUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "OGUSDT",
+      "winBars": 51843,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ONEUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "OXTUSDT",
+      "winBars": 47523,
+      "h1Bars": 1947,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ORCAUSDT",
+      "winBars": 92166,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ONTUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PENDLEUSDT",
+      "winBars": 47523,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PARTIUSDT",
+      "winBars": 92166,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PEOPLEUSDT",
+      "winBars": 50403,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PENGUUSDT",
+      "winBars": 90723,
+      "h1Bars": 2208,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PHAUSDT",
+      "winBars": 46083,
+      "h1Bars": 2208,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PHBUSDT",
+      "winBars": 48963,
+      "h1Bars": 1347,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PIXELUSDT",
+      "winBars": 181446,
+      "h1Bars": 4344,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "winBars": 136806,
+      "h1Bars": 4368,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PLUMEUSDT",
+      "winBars": 79203,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PNUTUSDT",
+      "winBars": 95046,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "POLYXUSDT",
+      "winBars": 48963,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "POLUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PONDUSDT",
+      "winBars": 92166,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PROMUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PORTALUSDT",
+      "winBars": 48963,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PSGUSDT",
+      "winBars": 96483,
+      "h1Bars": 2928,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "RADUSDT",
+      "winBars": 80643,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PYRUSDT",
+      "winBars": 92166,
+      "h1Bars": 2880,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "QTUMUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "RAREUSDT",
+      "winBars": 100806,
+      "h1Bars": 2880,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "RESOLVUSDT",
+      "winBars": 92166,
+      "h1Bars": 2880,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "REZUSDT",
+      "winBars": 161286,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "RAYUSDT",
+      "winBars": 123846,
+      "h1Bars": 4368,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "RENDERUSDT",
+      "winBars": 120966,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PYTHUSDT",
+      "winBars": 93606,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "PUMPUSDT",
+      "winBars": 76323,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "RLCUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ROSEUSDT",
+      "winBars": 67683,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SANTOSUSDT",
+      "winBars": 97926,
+      "h1Bars": 2880,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SANDUSDT",
+      "winBars": 63363,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SAHARAUSDT",
+      "winBars": 93606,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "RONINUSDT",
+      "winBars": 96486,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SFPUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "RVNUSDT",
+      "winBars": 61923,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "RSRUSDT",
+      "winBars": 138249,
+      "h1Bars": 2160,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SEIUSDT",
+      "winBars": 146885,
+      "h1Bars": 744,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SKYUSDT",
+      "winBars": 53283,
+      "h1Bars": 0,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SHIBUSDT",
+      "winBars": 34562,
+      "h1Bars": 0,
+      "m1Ok": 1,
+      "m1Miss": 1
+    },
+    {
+      "symbol": "SLPUSDT",
+      "winBars": 0,
+      "h1Bars": 0,
+      "m1Ok": 0,
+      "m1Miss": 4
+    },
+    {
+      "symbol": "SNXUSDT",
+      "winBars": 0,
+      "h1Bars": 0,
+      "m1Ok": 0,
+      "m1Miss": 2
+    },
+    {
+      "symbol": "SSVUSDT",
+      "winBars": 0,
+      "h1Bars": 0,
+      "m1Ok": 0,
+      "m1Miss": 3
+    },
+    {
+      "symbol": "STGUSDT",
+      "winBars": 0,
+      "h1Bars": 0,
+      "m1Ok": 0,
+      "m1Miss": 4
+    },
+    {
+      "symbol": "SOLUSDT",
+      "winBars": 0,
+      "h1Bars": 0,
+      "m1Ok": 0,
+      "m1Miss": 4
+    },
+    {
+      "symbol": "SOLVUSDT",
+      "winBars": 0,
+      "h1Bars": 0,
+      "m1Ok": 0,
+      "m1Miss": 2
+    },
+    {
+      "symbol": "SPELLUSDT",
+      "winBars": 0,
+      "h1Bars": 0,
+      "m1Ok": 0,
+      "m1Miss": 4
+    },
+    {
+      "symbol": "STORJUSDT",
+      "winBars": 102246,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "STOUSDT",
+      "winBars": 100806,
+      "h1Bars": 2880,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SPKUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "STRAXUSDT",
+      "winBars": 125286,
+      "h1Bars": 4344,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "STRKUSDT",
+      "winBars": 92166,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "STXUSDT",
+      "winBars": 93606,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SUNUSDT",
+      "winBars": 115203,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SUPERUSDT",
+      "winBars": 92166,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SUIUSDT",
+      "winBars": 80643,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SUSHIUSDT",
+      "winBars": 109446,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SXPUSDT",
+      "winBars": 47523,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SYNUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "SYSUSDT",
+      "winBars": 46083,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "TAOUSDT",
+      "winBars": 97926,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "THETAUSDT",
+      "winBars": 92163,
+      "h1Bars": 2928,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "THEUSDT",
+      "winBars": 122406,
+      "h1Bars": 5088,
+      "m1Ok": 5,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "TIAUSDT",
+      "winBars": 116646,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "TLMUSDT",
+      "winBars": 126726,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "TONUSDT",
+      "winBars": 82083,
+      "h1Bars": 2907,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "TRUMPUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "TRUUSDT",
+      "winBars": 24662,
+      "h1Bars": 1395,
+      "m1Ok": 1,
+      "m1Miss": 1
+    },
+    {
+      "symbol": "TRXUSDT",
+      "winBars": 92166,
+      "h1Bars": 3624,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "TSTUSDT",
+      "winBars": 70563,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "TURBOUSDT",
+      "winBars": 167049,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "TWTUSDT",
+      "winBars": 70563,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "UMAUSDT",
+      "winBars": 97926,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "TUTUSDT",
+      "winBars": 93604,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "UNIUSDT",
+      "winBars": 95046,
+      "h1Bars": 3600,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "USUALUSDT",
+      "winBars": 99366,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "VANAUSDT",
+      "winBars": 112326,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "VANRYUSDT",
+      "winBars": 174246,
+      "h1Bars": 4344,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "VIRTUALUSDT",
+      "winBars": 184326,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "WCTUSDT",
+      "winBars": 48963,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "WIFUSDT",
+      "winBars": 46083,
+      "h1Bars": 1464,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "WINUSDT",
+      "winBars": 46083,
+      "h1Bars": 1416,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "WLDUSDT",
+      "winBars": 64803,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "XAIUSDT",
+      "winBars": 50403,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "XECUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "XLMUSDT",
+      "winBars": 184326,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "XRPUSDT",
+      "winBars": 177126,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "XPLUSDT",
+      "winBars": 46083,
+      "h1Bars": 2184,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "XVSUSDT",
+      "winBars": 93606,
+      "h1Bars": 2928,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "YFIUSDT",
+      "winBars": 50403,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "YGGUSDT",
+      "winBars": 92166,
+      "h1Bars": 2880,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ZECUSDT",
+      "winBars": 77763,
+      "h1Bars": 2208,
+      "m1Ok": 3,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ZENUSDT",
+      "winBars": 141129,
+      "h1Bars": 5088,
+      "m1Ok": 6,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ZILUSDT",
+      "winBars": 47523,
+      "h1Bars": 2160,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ZROUSDT",
+      "winBars": 46083,
+      "h1Bars": 2208,
+      "m1Ok": 2,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ZKUSDT",
+      "winBars": 92166,
+      "h1Bars": 4344,
+      "m1Ok": 4,
+      "m1Miss": 0
+    },
+    {
+      "symbol": "ZRXUSDT",
+      "winBars": 79203,
+      "h1Bars": 2184,
+      "m1Ok": 3,
+      "m1Miss": 0
+    }
+  ]
+}

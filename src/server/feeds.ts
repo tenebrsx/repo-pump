@@ -37,6 +37,10 @@ export interface WatchSymbol {
 }
 
 const MAJORS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'];
+export const BINANCE_UNIVERSE_MAX_PAIRS = 100;
+export const BINANCE_MIN_QUOTE_VOL_24H = 1_000_000; // $1M minimum 24h quote volume
+export const BINANCE_MAX_SPREAD_BPS = 30; // 30 bps maximum bid-ask spread
+
 const EXCLUDED_BASES = new Set([
   'USDC',
   'FDUSD',
@@ -52,17 +56,33 @@ const EXCLUDED_BASES = new Set([
   'USD1',
   'XUSD',
   'RLUSD',
+  'BFUSD',
+  'USD0',
+  'RWUSD',
+  'USDE',
+  'U',
   'WBTC',
   'WBETH',
-  'STETH'
+  'STETH',
+  'PAXG',
+  'XAUT'
+]);
+// Tokenized equity / ETF / index tickers listed on Binance Spot (spot-crypto universe only)
+const EXCLUDED_STOCK_BASES = new Set([
+  'SOXLB', 'SOXSB', 'SNXXB', 'NVDAB', 'SNDKB', 'ANTB', 'MSTRB', 'MUB', 'CRCLB',
+  'GOOGLB', 'SPCXB', 'BNCB', 'BNCD', 'INTCB', 'TQQQB', 'QQQB', 'KORUB', 'TSLAB',
+  'NBISB', 'BMNRB', 'EWYB', 'COINB', 'SKHYB', 'MINIMAXB', 'LITEB', 'TSMB', 'MRVLB',
+  'BABAB', 'SKDDB', 'IRENB', 'DRAMB', 'MUUB', 'CRWVB', 'AVGOB', 'MRNAB', 'AXTIB',
+  'AAPLB', 'MSFTB', 'AMZNB', 'METAB', 'PLTRB', 'AMDB', 'NFLXB', 'HOODB', 'GLDB',
+  'SLVB', 'SPYB'
 ]);
 const EXCLUDED_SUFFIX_RE = /(UP|DOWN|BULL|BEAR)USDT$/;
 
-function isValidSpotPair(symbol: string): boolean {
+export function isValidSpotPair(symbol: string): boolean {
   if (!symbol.endsWith('USDT')) return false;
   if (EXCLUDED_SUFFIX_RE.test(symbol)) return false;
   const base = symbol.slice(0, -4);
-  if (EXCLUDED_BASES.has(base)) return false;
+  if (EXCLUDED_BASES.has(base) || EXCLUDED_STOCK_BASES.has(base)) return false;
   if (base.length < 2 || !/^[A-Z0-9]+$/.test(base)) return false;
   return true;
 }
@@ -115,6 +135,8 @@ export class MarketFeedManager extends EventEmitter {
   };
 
   private refreshInFlight = false;
+  private binanceSubscribedStreams = new Set<string>();
+  private binanceSubId = 1;
 
   private customWatchlist: string[] = [];
 
@@ -187,8 +209,9 @@ export class MarketFeedManager extends EventEmitter {
       }
     };
 
-    for (let i = 0; i < symbols.length; i += 4) {
-      const batch = symbols.slice(i, i + 4);
+    for (let i = 0; i < symbols.length; i += 6) {
+      if (this.stopped) break;
+      const batch = symbols.slice(i, i + 6);
       await Promise.allSettled(
         batch.map(async (w) => {
           const [d1, h4] = await Promise.all([
@@ -200,6 +223,9 @@ export class MarketFeedManager extends EventEmitter {
           }
         })
       );
+      if (i + 6 < symbols.length) {
+        await new Promise((r) => setTimeout(r, 150));
+      }
     }
   }
 
@@ -261,8 +287,15 @@ export class MarketFeedManager extends EventEmitter {
             if (!Number.isFinite(qv) || !Number.isFinite(price) || price <= 0) continue;
             binanceSet.add(t.symbol);
 
+            const bid = Number(t.bidPrice);
+            const ask = Number(t.askPrice);
+            const spreadBps =
+              Number.isFinite(bid) && Number.isFinite(ask) && bid > 0 && ask >= bid
+                ? ((ask - bid) / ((ask + bid) / 2)) * 10_000
+                : Infinity;
             const volPct = low > 0 ? ((high - low) / low) * 100 : Math.abs(chg);
-            if (MAJORS.includes(t.symbol) || this.customWatchlist.includes(t.symbol)) {
+            const isPinned = MAJORS.includes(t.symbol) || this.customWatchlist.includes(t.symbol);
+            if (isPinned) {
               binancePairs.push({
                 symbol: t.symbol,
                 source: 'binance',
@@ -271,8 +304,8 @@ export class MarketFeedManager extends EventEmitter {
                 priceChange24h: chg,
                 volatilityPct: volPct
               });
-              this.seedTicker('binance', t.symbol, price, chg, qv, Number(t.bidPrice), Number(t.askPrice), high, low);
-            } else if (qv >= 1_500_000 && volPct >= 3.5) {
+              this.seedTicker('binance', t.symbol, price, chg, qv, bid, ask, high, low);
+            } else if (qv >= BINANCE_MIN_QUOTE_VOL_24H && spreadBps <= BINANCE_MAX_SPREAD_BPS) {
               candidates.push({
                 symbol: t.symbol,
                 source: 'binance',
@@ -281,20 +314,18 @@ export class MarketFeedManager extends EventEmitter {
                 priceChange24h: chg,
                 volatilityPct: volPct
               });
-              this.seedTicker('binance', t.symbol, price, chg, qv, Number(t.bidPrice), Number(t.askPrice), high, low);
+              this.seedTicker('binance', t.symbol, price, chg, qv, bid, ask, high, low);
             }
           }
-          // Rank Binance rotating alt/shitcoin list by volatility * log(volume)
-          candidates.sort((a, b) => {
-            const sa = a.volatilityPct * Math.log10(Math.max(10, a.quoteVolume24h)) + Math.max(0, a.priceChange24h) * 0.6;
-            const sb = b.volatilityPct * Math.log10(Math.max(10, b.quoteVolume24h)) + Math.max(0, b.priceChange24h) * 0.6;
-            return sb - sa;
-          });
-          for (const c of candidates.slice(0, 12)) {
+          // Stage 2: Rank ALL qualifying Binance USDT pairs by 24h quote volume descending
+          candidates.sort((a, b) => b.quoteVolume24h - a.quoteVolume24h);
+          for (const c of candidates) {
+            if (binancePairs.length >= BINANCE_UNIVERSE_MAX_PAIRS) break;
             if (!binancePairs.some((p) => p.symbol === c.symbol)) {
               binancePairs.push(c);
             }
           }
+          binancePairs.sort((a, b) => b.quoteVolume24h - a.quoteVolume24h);
           if (binanceSet.size > 0 && binancePairs.length > 0) {
             binanceOk = true;
           } else {
@@ -599,24 +630,72 @@ export class MarketFeedManager extends EventEmitter {
     const s = source ?? this.resolveSource(symbol);
     this.activeChartSymbol = symbol;
     this.activeChartSource = s;
+    if (s === 'binance') {
+      this.subscribeBinanceChartStreams(symbol);
+    }
     if (this.getCandles(symbol, '1m', s).length < 50) {
       await this.hydrateSymbolKlines(symbol, s, ['1m', '5m', '15m', '1h']);
     }
   }
 
+  private subscribeBinanceStreams(streams: string[]): void {
+    const ws = this.binanceWs;
+    if (!ws || ws.readyState !== WebSocket.OPEN) return;
+    const fresh = streams.filter((st) => !this.binanceSubscribedStreams.has(st));
+    if (fresh.length === 0) return;
+    for (let i = 0; i < fresh.length; i += 50) {
+      const chunk = fresh.slice(i, i + 50);
+      for (const st of chunk) this.binanceSubscribedStreams.add(st);
+      try {
+        ws.send(JSON.stringify({ method: 'SUBSCRIBE', params: chunk, id: this.binanceSubId++ }));
+      } catch {
+        // non-fatal
+      }
+    }
+  }
+
+  private subscribeBinanceChartStreams(symbol: string): void {
+    const sym = symbol.toLowerCase();
+    this.subscribeBinanceStreams([
+      `${sym}@miniTicker`,
+      `${sym}@bookTicker`,
+      `${sym}@kline_1m`,
+      `${sym}@kline_5m`,
+      `${sym}@kline_15m`
+    ]);
+  }
+
   async start(): Promise<void> {
     this.stopped = false;
     await this.discoverUniverse();
+    console.log(
+      `[feeds] Stage 2 universe ready: ${this.watchlist.length} pairs (${this.binanceHealth.symbolsLive} Binance USDT [qv>=$${BINANCE_MIN_QUOTE_VOL_24H / 1e6}M, spread<=${BINANCE_MAX_SPREAD_BPS}bps, max ${BINANCE_UNIVERSE_MAX_PAIRS}], ${this.mexcHealth.symbolsLive} MEXC)`
+    );
 
-    // Hydrate 1h candles for all watchlist symbols + 1m/5m/15m for majors first
-    const jobs = this.watchlist.map(async (w) => {
-      const tfs: Timeframe[] = w.isMajor ? ['1m', '5m', '15m', '1h'] : ['15m', '1h'];
-      await this.hydrateSymbolKlines(w.symbol, w.source, tfs);
-    });
-    await Promise.allSettled(jobs);
-
+    // Connect live WebSockets immediately so tick-by-tick prices flow right away
     this.connectBinanceWs();
     this.connectMexcWs();
+
+    // Hydrate majors synchronously (fast startup), then batch-hydrate the rest throttled
+    const majors = this.watchlist.filter((w) => w.isMajor);
+    const rest = this.watchlist.filter((w) => !w.isMajor);
+    await Promise.allSettled(
+      majors.map((w) => this.hydrateSymbolKlines(w.symbol, w.source, ['1m', '5m', '15m', '1h']))
+    );
+    void (async () => {
+      for (let i = 0; i < rest.length; i += 8) {
+        if (this.stopped) break;
+        const batch = rest.slice(i, i + 8);
+        await Promise.allSettled(
+          batch.map((w) =>
+            this.hydrateSymbolKlines(w.symbol, w.source, w.source === 'mexc' ? ['15m', '1h'] : ['1h'])
+          )
+        );
+        if (i + 8 < rest.length) {
+          await new Promise((r) => setTimeout(r, 120));
+        }
+      }
+    })();
 
     // Health watchdog checks staleness every 3s
     this.healthTimer = setInterval(() => {
@@ -667,10 +746,20 @@ export class MarketFeedManager extends EventEmitter {
       const nextAllKey = merged.map((w) => `${w.source}:${w.symbol}`).sort().join(',');
 
       if ((binanceOk || mexcOk) && prevAllKey !== nextAllKey) {
-        for (const w of merged) {
-          if (!this.klines.has(`${w.source}:${w.symbol}:1h`)) {
-            void this.hydrateSymbolKlines(w.symbol, w.source, ['15m', '1h']);
-          }
+        const added = merged.filter((w) => !this.klines.has(`${w.source}:${w.symbol}:1h`));
+        if (added.length > 0) {
+          void (async () => {
+            for (let i = 0; i < added.length; i += 6) {
+              if (this.stopped) break;
+              await Promise.allSettled(
+                added.slice(i, i + 6).map((w) =>
+                  this.hydrateSymbolKlines(w.symbol, w.source, w.source === 'mexc' ? ['15m', '1h'] : ['1h'])
+                )
+              );
+              if (i + 6 < added.length) await new Promise((r) => setTimeout(r, 120));
+            }
+          })();
+          void this.hydrateHtfCandles(added.map((w) => ({ symbol: w.symbol, source: w.source })));
         }
       }
       // Only reconnect Binance WS when a succeeding Binance refresh changed its symbol set
@@ -701,20 +790,27 @@ export class MarketFeedManager extends EventEmitter {
     const binanceSymbols = this.watchlist.filter((w) => w.source === 'binance').map((w) => w.symbol.toLowerCase());
     if (binanceSymbols.length === 0) return;
 
-    // Subscribe to live mini-tickers + aggTrades + 1m/5m/15m klines for smooth tick-by-tick chart updates
+    // Subscribe via SUBSCRIBE JSON frames after open (avoids giant URL limits at 100 pairs)
     const streams: string[] = [];
     for (const sym of binanceSymbols) {
       streams.push(`${sym}@miniTicker`);
+    }
+    // Real-time bid/ask spread for top 20 by 24h quote volume
+    for (const sym of binanceSymbols.slice(0, 20)) {
+      streams.push(`${sym}@bookTicker`);
+    }
+    // Live 1m/5m/15m klines for top 15 + active chart symbol (all 100 also update active candles per tick)
+    const klineSet = new Set<string>(binanceSymbols.slice(0, 15));
+    if (this.activeChartSource === 'binance') {
+      klineSet.add(this.activeChartSymbol.toLowerCase());
+    }
+    for (const sym of klineSet) {
       streams.push(`${sym}@kline_1m`);
       streams.push(`${sym}@kline_5m`);
       streams.push(`${sym}@kline_15m`);
     }
-    // Also subscribe bookTicker on top 8 for real bid/ask spread
-    for (const sym of binanceSymbols.slice(0, 8)) {
-      streams.push(`${sym}@bookTicker`);
-    }
 
-    const url = `wss://stream.binance.com:9443/stream?streams=${streams.join('/')}`;
+    const url = 'wss://stream.binance.com:9443/stream';
     this.binanceHealth.status = this.binanceHealth.reconnectCount > 0 ? 'reconnecting' : 'disconnected';
 
     try {
@@ -723,8 +819,10 @@ export class MarketFeedManager extends EventEmitter {
 
       ws.on('open', () => {
         this.binanceBackoff = 1500;
+        this.binanceSubscribedStreams.clear();
         this.binanceHealth.status = 'connected';
         this.binanceHealth.lastError = null;
+        this.subscribeBinanceStreams(streams);
       });
 
       ws.on('message', (raw) => {

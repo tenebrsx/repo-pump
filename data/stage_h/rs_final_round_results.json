@@ -1,0 +1,908 @@
+{
+  "stage": "Stage H — Dot Final Bounded RS Round",
+  "runAt": "2026-12-24T02:01:22.207Z",
+  "elapsedSeconds": 12.1,
+  "researchOnly": true,
+  "universeCount": 611,
+  "validityRule": "80+ coins AND 20+ trades per variant to judge; below that INSUFFICIENT_DATA.",
+  "results": {
+    "rs_orig": {
+      "desc": "Original rs_r9_fix6_top2 (14d raw ret, Top-2, weekly, BTC>SMA200, mid/low)",
+      "killOn": {
+        "id": "rs_orig",
+        "trades": 20,
+        "winRatePct": 40,
+        "finalEquity": 12048.38,
+        "totalReturnPct": 20.48,
+        "totalNetUsd": 2048.38,
+        "top1Symbol": "MATICUSDT",
+        "top1NetUsd": 1955.52,
+        "exTop1NetUsd": 92.86,
+        "fundingUsd": 0,
+        "expPct": 8.858,
+        "pf": 1.94,
+        "maxMtmDdPct": 15.11,
+        "maxClosedDdPct": 6.42,
+        "isTrades": 20,
+        "isExpPct": 8.858,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 7,
+            "expPct": -2.826,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 7,
+            "expPct": 28.916,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 6,
+            "expPct": -0.913,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-08-14",
+        "killSwitchDdPct": 15.08,
+        "skippedByCorr": 0,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "FAIL"
+      },
+      "killOff": {
+        "id": "rs_orig",
+        "trades": 346,
+        "winRatePct": 35.3,
+        "finalEquity": 7865.89,
+        "totalReturnPct": -21.34,
+        "totalNetUsd": -2134.11,
+        "top1Symbol": "CHZUSDT",
+        "top1NetUsd": 8513.36,
+        "exTop1NetUsd": -10647.47,
+        "fundingUsd": -5234.89,
+        "expPct": 1.199,
+        "pf": 0.98,
+        "maxMtmDdPct": 76.96,
+        "maxClosedDdPct": 74.8,
+        "isTrades": 192,
+        "isExpPct": 5.554,
+        "oosTrades": 154,
+        "oosExpPct": -4.23,
+        "fresh2426Trades": 140,
+        "fresh2426ExpPct": -4.491,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 133,
+            "expPct": 7.937,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 99,
+            "expPct": -2.148,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 114,
+            "expPct": -3.755,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "skippedByCorr": 5,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "FAIL"
+      }
+    },
+    "rs_1": {
+      "desc": "RS-1: >=180 completed days + trailing 30d median USDT vol top quartile",
+      "killOn": {
+        "id": "rs_1",
+        "trades": 26,
+        "winRatePct": 26.9,
+        "finalEquity": 9485.67,
+        "totalReturnPct": -5.14,
+        "totalNetUsd": -514.33,
+        "top1Symbol": "BTCUSDT",
+        "top1NetUsd": 409.26,
+        "exTop1NetUsd": -923.59,
+        "fundingUsd": 0,
+        "expPct": -1.277,
+        "pf": 0.79,
+        "maxMtmDdPct": 16.12,
+        "maxClosedDdPct": 15,
+        "isTrades": 26,
+        "isExpPct": -1.277,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 14,
+            "expPct": 5.041,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 4,
+            "expPct": -11.731,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 8,
+            "expPct": -7.105,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2020-04-30",
+        "killSwitchDdPct": 16.08,
+        "skippedByCorr": 6,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "FAIL"
+      },
+      "killOff": {
+        "id": "rs_1",
+        "trades": 309,
+        "winRatePct": 35.9,
+        "finalEquity": 8861.69,
+        "totalReturnPct": -11.38,
+        "totalNetUsd": -1138.31,
+        "top1Symbol": "1000PEPEUSDT",
+        "top1NetUsd": 2429.99,
+        "exTop1NetUsd": -3568.3,
+        "fundingUsd": 404.22,
+        "expPct": 0.364,
+        "pf": 0.98,
+        "maxMtmDdPct": 63.01,
+        "maxClosedDdPct": 55.54,
+        "isTrades": 162,
+        "isExpPct": 1.824,
+        "oosTrades": 147,
+        "oosExpPct": -1.244,
+        "fresh2426Trades": 136,
+        "fresh2426ExpPct": -1.741,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 101,
+            "expPct": 4.511,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 96,
+            "expPct": 1.159,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 112,
+            "expPct": -4.056,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "skippedByCorr": 15,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "FAIL"
+      }
+    },
+    "rs_2": {
+      "desc": "RS-2: (ln(P[t-1]/P[t-29])-ln(BTC[t-1]/BTC[t-29]))/28d realized vol (excl. day t)",
+      "killOn": {
+        "id": "rs_2",
+        "trades": 13,
+        "winRatePct": 38.5,
+        "finalEquity": 9399.42,
+        "totalReturnPct": -6.01,
+        "totalNetUsd": -600.58,
+        "top1Symbol": "BTTUSDT",
+        "top1NetUsd": 242.64,
+        "exTop1NetUsd": -843.22,
+        "fundingUsd": 0,
+        "expPct": -3.559,
+        "pf": 0.53,
+        "maxMtmDdPct": 15.76,
+        "maxClosedDdPct": 8.04,
+        "isTrades": 13,
+        "isExpPct": -3.559,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 5,
+            "expPct": -6.178,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 2,
+            "expPct": 24.346,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 6,
+            "expPct": -10.677,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-07-16",
+        "killSwitchDdPct": 15.75,
+        "skippedByCorr": 0,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "INSUFFICIENT_DATA"
+      },
+      "killOff": {
+        "id": "rs_2",
+        "trades": 289,
+        "winRatePct": 39.4,
+        "finalEquity": 16195.81,
+        "totalReturnPct": 61.96,
+        "totalNetUsd": 6195.81,
+        "top1Symbol": "CHZUSDT",
+        "top1NetUsd": 7766.26,
+        "exTop1NetUsd": -1570.45,
+        "fundingUsd": -901.87,
+        "expPct": 2.276,
+        "pf": 1.1,
+        "maxMtmDdPct": 55.3,
+        "maxClosedDdPct": 49.72,
+        "isTrades": 162,
+        "isExpPct": 3.706,
+        "oosTrades": 127,
+        "oosExpPct": 0.453,
+        "fresh2426Trades": 116,
+        "fresh2426ExpPct": 0.672,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 106,
+            "expPct": 6.913,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 90,
+            "expPct": -0.721,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 93,
+            "expPct": -0.108,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "skippedByCorr": 6,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "PASS"
+      }
+    },
+    "rs_3": {
+      "desc": "RS-3: Absolute momentum (close>SMA100 && 28d ret>0; 1->1, 0->cash)",
+      "killOn": {
+        "id": "rs_3",
+        "trades": 16,
+        "winRatePct": 31.3,
+        "finalEquity": 10195.51,
+        "totalReturnPct": 1.96,
+        "totalNetUsd": 195.51,
+        "top1Symbol": "LINKUSDT",
+        "top1NetUsd": 1591.67,
+        "exTop1NetUsd": -1396.16,
+        "fundingUsd": 0,
+        "expPct": 1.491,
+        "pf": 1.11,
+        "maxMtmDdPct": 16.51,
+        "maxClosedDdPct": 7.12,
+        "isTrades": 16,
+        "isExpPct": 1.491,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 4,
+            "expPct": -3.602,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 7,
+            "expPct": 10.69,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 5,
+            "expPct": -7.313,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-08-09",
+        "killSwitchDdPct": 16.47,
+        "skippedByCorr": 0,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 5,
+        "zeroQualDays": 2,
+        "verdict": "INSUFFICIENT_DATA"
+      },
+      "killOff": {
+        "id": "rs_3",
+        "trades": 327,
+        "winRatePct": 37.6,
+        "finalEquity": 5665.75,
+        "totalReturnPct": -43.34,
+        "totalNetUsd": -4334.25,
+        "top1Symbol": "BANDUSDT",
+        "top1NetUsd": 6487.31,
+        "exTop1NetUsd": -10821.56,
+        "fundingUsd": -708.82,
+        "expPct": -0.629,
+        "pf": 0.92,
+        "maxMtmDdPct": 77.37,
+        "maxClosedDdPct": 74.7,
+        "isTrades": 173,
+        "isExpPct": 1.597,
+        "oosTrades": 154,
+        "oosExpPct": -3.129,
+        "fresh2426Trades": 140,
+        "fresh2426ExpPct": -4.296,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 114,
+            "expPct": 4.366,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 97,
+            "expPct": -1.411,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 116,
+            "expPct": -4.884,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "skippedByCorr": 6,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 6,
+        "zeroQualDays": 9,
+        "verdict": "FAIL"
+      }
+    },
+    "rs_4": {
+      "desc": "RS-4: Hold hysteresis (keep while top 10% eligible, fill vacancies weekly)",
+      "killOn": {
+        "id": "rs_4",
+        "trades": 19,
+        "winRatePct": 36.8,
+        "finalEquity": 11848.14,
+        "totalReturnPct": 18.48,
+        "totalNetUsd": 1848.14,
+        "top1Symbol": "MATICUSDT",
+        "top1NetUsd": 1955.52,
+        "exTop1NetUsd": -107.38,
+        "fundingUsd": 0,
+        "expPct": 8.618,
+        "pf": 1.82,
+        "maxMtmDdPct": 16.57,
+        "maxClosedDdPct": 6.37,
+        "isTrades": 19,
+        "isExpPct": 8.618,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 7,
+            "expPct": -2.826,
+            "positive": false
+          },
+          {
+            "fold": 2,
+            "trades": 6,
+            "expPct": 33.808,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 6,
+            "expPct": -3.22,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-08-14",
+        "killSwitchDdPct": 16.53,
+        "skippedByCorr": 0,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "INSUFFICIENT_DATA"
+      },
+      "killOff": {
+        "id": "rs_4",
+        "trades": 247,
+        "winRatePct": 31.2,
+        "finalEquity": 7326.2,
+        "totalReturnPct": -26.74,
+        "totalNetUsd": -2673.8,
+        "top1Symbol": "CHZUSDT",
+        "top1NetUsd": 6056.81,
+        "exTop1NetUsd": -8730.61,
+        "fundingUsd": -3339,
+        "expPct": 0.895,
+        "pf": 0.96,
+        "maxMtmDdPct": 70.9,
+        "maxClosedDdPct": 67.62,
+        "isTrades": 148,
+        "isExpPct": 3.367,
+        "oosTrades": 99,
+        "oosExpPct": -2.802,
+        "fresh2426Trades": 92,
+        "fresh2426ExpPct": -6.58,
+        "wfPassed": 1,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 101,
+            "expPct": 7.14,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 66,
+            "expPct": -1.116,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 80,
+            "expPct": -5.332,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "skippedByCorr": 2,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "FAIL"
+      }
+    },
+    "rs_5": {
+      "desc": "RS-5: Breadth >55% eligible >SMA50 + BTC>SMA200 else block new entries",
+      "killOn": {
+        "id": "rs_5",
+        "trades": 19,
+        "winRatePct": 47.4,
+        "finalEquity": 14337.32,
+        "totalReturnPct": 43.37,
+        "totalNetUsd": 4337.32,
+        "top1Symbol": "MATICUSDT",
+        "top1NetUsd": 1747.78,
+        "exTop1NetUsd": 2589.54,
+        "fundingUsd": 0,
+        "expPct": 16.243,
+        "pf": 5.8,
+        "maxMtmDdPct": 16.21,
+        "maxClosedDdPct": 4.47,
+        "isTrades": 19,
+        "isExpPct": 16.243,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 12,
+            "expPct": 11.615,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 0,
+            "expPct": 0,
+            "positive": false
+          },
+          {
+            "fold": 3,
+            "trades": 7,
+            "expPct": 24.177,
+            "positive": true
+          }
+        ],
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2020-02-24",
+        "killSwitchDdPct": 16.16,
+        "skippedByCorr": 0,
+        "skippedByClus": 0,
+        "skippedByBreadth": 17,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "INSUFFICIENT_DATA"
+      },
+      "killOff": {
+        "id": "rs_5",
+        "trades": 180,
+        "winRatePct": 37.2,
+        "finalEquity": 13474.42,
+        "totalReturnPct": 34.74,
+        "totalNetUsd": 3474.42,
+        "top1Symbol": "CHZUSDT",
+        "top1NetUsd": 8777.91,
+        "exTop1NetUsd": -5303.49,
+        "fundingUsd": -1070.72,
+        "expPct": 2.759,
+        "pf": 1.06,
+        "maxMtmDdPct": 61.32,
+        "maxClosedDdPct": 58.17,
+        "isTrades": 113,
+        "isExpPct": 9.401,
+        "oosTrades": 67,
+        "oosExpPct": -8.444,
+        "fresh2426Trades": 53,
+        "fresh2426ExpPct": -10.245,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 89,
+            "expPct": 10.306,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 49,
+            "expPct": 1.078,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 42,
+            "expPct": -11.274,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "skippedByCorr": 2,
+        "skippedByClus": 0,
+        "skippedByBreadth": 125,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "FAIL"
+      }
+    },
+    "rs_combo_1_3": {
+      "desc": "Combo: RS-1 + RS-3 (pre-registered)",
+      "killOn": {
+        "id": "rs_combo_1_3",
+        "trades": 76,
+        "winRatePct": 40.8,
+        "finalEquity": 14948.26,
+        "totalReturnPct": 49.48,
+        "totalNetUsd": 4948.26,
+        "top1Symbol": "MATICUSDT",
+        "top1NetUsd": 1339.82,
+        "exTop1NetUsd": 3608.44,
+        "fundingUsd": 0,
+        "expPct": 4.75,
+        "pf": 1.69,
+        "maxMtmDdPct": 15.46,
+        "maxClosedDdPct": 14.58,
+        "isTrades": 76,
+        "isExpPct": 4.75,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 3,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 13,
+            "expPct": 0.896,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 21,
+            "expPct": 1.057,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 42,
+            "expPct": 7.789,
+            "positive": true
+          }
+        ],
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2021-04-19",
+        "killSwitchDdPct": 15.43,
+        "skippedByCorr": 6,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 6,
+        "zeroQualDays": 14,
+        "verdict": "FAIL"
+      },
+      "killOff": {
+        "id": "rs_combo_1_3",
+        "trades": 295,
+        "winRatePct": 36.9,
+        "finalEquity": 12042.46,
+        "totalReturnPct": 20.42,
+        "totalNetUsd": 2042.46,
+        "top1Symbol": "HBARUSDT",
+        "top1NetUsd": 2509.86,
+        "exTop1NetUsd": -467.4,
+        "fundingUsd": 463.61,
+        "expPct": 1.174,
+        "pf": 1.04,
+        "maxMtmDdPct": 56.58,
+        "maxClosedDdPct": 44.29,
+        "isTrades": 150,
+        "isExpPct": 2.395,
+        "oosTrades": 145,
+        "oosExpPct": -0.089,
+        "fresh2426Trades": 134,
+        "fresh2426ExpPct": -0.462,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 92,
+            "expPct": 4.95,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 93,
+            "expPct": 1.832,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 110,
+            "expPct": -2.541,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "skippedByCorr": 13,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 12,
+        "zeroQualDays": 16,
+        "verdict": "FAIL"
+      }
+    },
+    "rs_random_top2": {
+      "desc": "Control: Random eligible Top-2 (seed 20261223, same timing/risk)",
+      "killOn": {
+        "id": "rs_random_top2",
+        "trades": 29,
+        "winRatePct": 41.4,
+        "finalEquity": 9388.7,
+        "totalReturnPct": -6.11,
+        "totalNetUsd": -611.3,
+        "top1Symbol": "BCHABCUSDT",
+        "top1NetUsd": 601.02,
+        "exTop1NetUsd": -1212.32,
+        "fundingUsd": 0,
+        "expPct": -1.484,
+        "pf": 0.78,
+        "maxMtmDdPct": 16.37,
+        "maxClosedDdPct": 15.07,
+        "isTrades": 29,
+        "isExpPct": -1.484,
+        "oosTrades": 0,
+        "oosExpPct": 0,
+        "fresh2426Trades": 0,
+        "fresh2426ExpPct": 0,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 10,
+            "expPct": 3.528,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 10,
+            "expPct": 3.321,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 9,
+            "expPct": -12.391,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": true,
+        "killSwitchDate": "2019-08-21",
+        "killSwitchDdPct": 16.34,
+        "skippedByCorr": 0,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "FAIL"
+      },
+      "killOff": {
+        "id": "rs_random_top2",
+        "trades": 435,
+        "winRatePct": 45.7,
+        "finalEquity": 8069.08,
+        "totalReturnPct": -19.31,
+        "totalNetUsd": -1930.92,
+        "top1Symbol": "ETCUSDT",
+        "top1NetUsd": 2885.01,
+        "exTop1NetUsd": -4815.93,
+        "fundingUsd": -80.91,
+        "expPct": -0.088,
+        "pf": 0.95,
+        "maxMtmDdPct": 55.97,
+        "maxClosedDdPct": 55.5,
+        "isTrades": 255,
+        "isExpPct": 1.192,
+        "oosTrades": 180,
+        "oosExpPct": -1.901,
+        "fresh2426Trades": 162,
+        "fresh2426ExpPct": -2.408,
+        "wfPassed": 2,
+        "folds": [
+          {
+            "fold": 1,
+            "trades": 174,
+            "expPct": 1.56,
+            "positive": true
+          },
+          {
+            "fold": 2,
+            "trades": 128,
+            "expPct": 1.148,
+            "positive": true
+          },
+          {
+            "fold": 3,
+            "trades": 133,
+            "expPct": -3.432,
+            "positive": false
+          }
+        ],
+        "killSwitchTriggered": false,
+        "killSwitchDate": null,
+        "killSwitchDdPct": null,
+        "skippedByCorr": 21,
+        "skippedByClus": 0,
+        "skippedByBreadth": 0,
+        "singleQualDays": 0,
+        "zeroQualDays": 0,
+        "verdict": "FAIL"
+      }
+    }
+  },
+  "random5SeedContext": [
+    {
+      "seed": 101,
+      "trades": 435,
+      "finalEquity": 14908.61,
+      "expPct": 1.123,
+      "pf": 1.08,
+      "maxMtmDdPct": 45.74
+    },
+    {
+      "seed": 202,
+      "trades": 434,
+      "finalEquity": 20401.28,
+      "expPct": 1.728,
+      "pf": 1.14,
+      "maxMtmDdPct": 38.59
+    },
+    {
+      "seed": 303,
+      "trades": 439,
+      "finalEquity": 40495.93,
+      "expPct": 3.337,
+      "pf": 1.23,
+      "maxMtmDdPct": 52.03
+    },
+    {
+      "seed": 404,
+      "trades": 432,
+      "finalEquity": 35343.57,
+      "expPct": 2.849,
+      "pf": 1.25,
+      "maxMtmDdPct": 42.04
+    },
+    {
+      "seed": 505,
+      "trades": 446,
+      "finalEquity": 10499.99,
+      "expPct": 0.475,
+      "pf": 1.01,
+      "maxMtmDdPct": 57.17
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-24T04:04:21.146Z",
+  "spotReproduction": {
+    "sampleSize": 40,
+    "pre2025MsCount": 20,
+    "post2025UsCount": 20,
+    "zipsFetchedOk": 74,
+    "zipsChecksumVerified": 74,
+    "exactMatchesWithin01": 40,
+    "matchRatePct": 100,
+    "maxAbsDiff": 0,
+    "mismatches": []
+  },
+  "perpArchive": {
+    "uniqueSymbols": 192,
+    "totalCandidates": 1101,
+    "scoredCandidates": 1099,
+    "unscoredCandidates": 2,
+    "zipsRequested": 960,
+    "zipsOk": 950,
+    "zipsChecksumVerified": 950,
+    "zipsMissing404": 10,
+    "zipsChecksumFailed": 0,
+    "zipsError": 0,
+    "totalGapHoursInsideZips": 0,
+    "missingZipsSample": [
+      "TRADOORUSDT:2026-12",
+      "POWERUSDT:2026-12",
+      "ZETAUSDT:2026-12",
+      "ARCUSDT:2026-12",
+      "EDENUSDT:2026-12",
+      "ICNTUSDT:2026-12",
+      "CYSUSDT:2026-12",
+      "CCUSDT:2026-12",
+      "DIAUSDT:2026-12",
+      "TOWNSUSDT:2026-12"
+    ],
+    "checksumFails": []
+  }
+}
